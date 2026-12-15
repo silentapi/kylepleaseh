@@ -57,11 +57,20 @@ def label_layout(actor_tracks: dict, k: int, cam: dict, width: int, height: int,
     return px, py, size, depth
 
 
+def _overlap(a, b, pad):
+    return not (a[2] + pad <= b[0] or b[2] + pad <= a[0] or a[3] + pad <= b[1] or b[3] + pad <= a[1])
+
+
 def draw_labels(img: Image.Image, labels: list[dict], st: LabelStyle, caption_zone: tuple | None = None) -> list[dict]:
-    """labels: [{text, x, y, size, pop (0..1 progress or None)}]; draws far-to-near; returns QA records."""
+    """labels: [{text, x, y, size, pop (0..1 progress or None)}]; draws far-to-near; returns QA records.
+
+    Label-vs-label collisions: labels are placed nearest-first; a farther label whose box overlaps an
+    already placed one is raised just above it (deterministic, so identical inputs give identical frames).
+    """
     d = ImageDraw.Draw(img)
     qa = []
-    for lb in sorted(labels, key=lambda l: -l["depth"]):
+    placed = []
+    for lb in sorted(labels, key=lambda l: (l["depth"], l["id"])):  # nearest first
         s = lb["size"]
         fill = st.fill
         if lb.get("pop") is not None:
@@ -70,13 +79,32 @@ def draw_labels(img: Image.Image, labels: list[dict], st: LabelStyle, caption_zo
             fill = tuple(int(a + (b - a) * p) for a, b in zip(st.change_fill, st.fill))
         font = _font(str(FONT_DIR / st.font_file), max(8, int(round(s))))
         ow = max(2, int(round(s * st.outline_ratio)))
-        x0, y0, x1, y1 = d.textbbox((lb["x"], lb["y"]), lb["text"], font=font, anchor="ms", stroke_width=ow)
+        x, y = lb["x"], lb["y"]
+        pad = max(4, int(s * 0.08))
+        box = d.textbbox((x, y), lb["text"], font=font, anchor="ms", stroke_width=ow)
+        moved = 0.0
+        for _ in range(len(placed) + 1):
+            hit = [b for b in placed if _overlap(box, b[1], pad)]
+            if not hit:
+                break
+            dy = max(box[3] - min(h[1][1] for h in hit) + pad, 1)
+            y -= dy
+            moved += dy
+            box = d.textbbox((x, y), lb["text"], font=font, anchor="ms", stroke_width=ow)
+        if any(_overlap(box, b[1], 0) for b in placed):
+            qa.append({"label": lb["id"], "issue": "overlaps another label", "bbox": list(box)})
+        if moved:
+            qa.append({"label": lb["id"], "issue": "raised to avoid label overlap", "dy": round(moved, 1)})
+        x0, y0, x1, y1 = box
         if caption_zone and not (x1 < caption_zone[0] or x0 > caption_zone[2] or y1 < caption_zone[1] or y0 > caption_zone[3]):
             qa.append({"label": lb["id"], "issue": "overlaps caption zone", "bbox": [x0, y0, x1, y1]})
         if x1 < 0 or x0 > img.width or y1 < 0 or y0 > img.height:
             qa.append({"label": lb["id"], "issue": "off-screen", "bbox": [x0, y0, x1, y1]})
-        d.text((lb["x"], lb["y"]), lb["text"], font=font, anchor="ms", fill=fill, stroke_width=ow,
-               stroke_fill=st.outline)
+        elif y0 < 0 or x0 < 0 or x1 > img.width:
+            qa.append({"label": lb["id"], "issue": "clipped by frame edge", "bbox": [x0, y0, x1, y1]})
+        placed.append((lb, box, font, ow, fill, x, y))
+    for lb, box, font, ow, fill, x, y in sorted(placed, key=lambda t: -t[0]["depth"]):  # draw far-to-near
+        d.text((x, y), lb["text"], font=font, anchor="ms", fill=fill, stroke_width=ow, stroke_fill=st.outline)
     return qa
 
 

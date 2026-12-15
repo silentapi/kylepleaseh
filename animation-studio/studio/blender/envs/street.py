@@ -42,7 +42,13 @@ def build(params, seed):
         kit.building(f"bldg{bi}", (x + w / 2, 4.4, 0), w, 6.0, floors, rng, pal, collection=C, shop=shop,
                      lit_prob=0.6 if params.get("time") == "night" else 0.2)
         if bi in signs:
-            kit.sign_text(f"signtext{bi}", signs[bi], (x + w / 2, 4.15, 3.25), 0.32, (0.98, 0.95, 0.85), emit=2.0,
+            ty = 4.245  # flush with the shopfront sign board (board front face at y = 4.26)
+            if shop is None:  # plain facade: mount the text on its own board, flush, so it casts no visible shadow
+                tw = 0.2 * len(signs[bi]) + 0.6
+                kit.block(f"signboard{bi}", (tw, 0.06, 0.52), (x + w / 2, 4.37, 3.0), (0.16, 0.20, 0.24), rough=0.6,
+                          bevel=0.01, collection=C)
+                ty = 4.33  # board front face at y = 4.34; text extrude spans 4.325-4.335
+            kit.sign_text(f"signtext{bi}", signs[bi], (x + w / 2, ty, 3.25), 0.32, (0.98, 0.95, 0.85), emit=2.0,
                           collection=C)
         x += w + rng.choice([0.0, 0.0, 0.6])
         bi += 1
@@ -71,7 +77,7 @@ def build(params, seed):
     sun.color = {"day": (1.0, 0.95, 0.88), "dusk": (1.0, 0.6, 0.35), "night": (0.5, 0.6, 1.0)}[t]
     sun.angle = math.radians(2.5)
     so = obj("sun", sun)
-    so.rotation_euler = {"day": (math.radians(50), 0, math.radians(-35)), "dusk": (math.radians(78), 0, math.radians(-60)),
+    so.rotation_euler = {"day": (math.radians(32), 0, math.radians(-30)), "dusk": (math.radians(78), 0, math.radians(-60)),
                          "night": (math.radians(40), 0, math.radians(20))}[t]
     # distant backdrop so vertical frames never show empty void above roofs
     sky = {"day": (0.55, 0.72, 0.92), "dusk": (0.95, 0.6, 0.45), "night": (0.05, 0.07, 0.15)}[t]

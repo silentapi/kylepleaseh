@@ -4,17 +4,17 @@ location: cafe
 purpose: "the confession"
 actors:
   - {id: walter, start: {loc: [0.95, 2.30, 0.0], yaw_deg: 55}}
-  - {id: ines, start: {loc: [2.25, 2.55, 0.0], yaw_deg: -60}}
+  - {id: ines, start: {loc: [2.25, 2.25, 0.0], yaw_deg: -60}}
 lines:
   - {id: w2, speaker: walter, text: "No.", at: 10}
   - {id: w3, speaker: walter, text: "I've been saving it.", gap: 36}
 actions:
-  - {id: lw, actor: walter, action: look_at, start: 0, duration: 16, params: {target: [2.25, 2.55, 1.70]}}
+  - {id: lw, actor: walter, action: look_at, start: 0, duration: 16, params: {target: [2.25, 2.25, 1.70]}}
 props:
-  - {id: gift, kind: box, size: [0.26, 0.26, 0.18], center: [0, 0, 0.09], color: [0.80, 0.10, 0.22], loc: [1.58, 2.50, 1.05]}
-  - {id: ribbon, kind: box, size: [0.27, 0.05, 0.185], center: [0, 0, 0.0925], color: [0.98, 0.84, 0.25], loc: [1.58, 2.50, 1.05]}
+  - {id: gift, kind: box, size: [0.26, 0.26, 0.18], center: [0, 0, 0.09], color: [0.80, 0.10, 0.22], loc: [1.58, 2.50, 0.85]}
+  - {id: ribbon, kind: box, size: [0.27, 0.05, 0.185], center: [0, 0, 0.0925], color: [0.98, 0.84, 0.25], loc: [1.58, 2.50, 0.85]}
 ambience: room_tone
-camera: {preset: close_up, eye: [2.10, 0.95, 1.80], eye_end: [2.02, 1.05, 1.79], target: [0.95, 2.30, 1.62], lens: 50, purpose: "close on Walter, slow creep in"}
+camera: {preset: close_up, eye: [2.10, 0.95, 1.90], eye_end: [2.02, 1.05, 1.89], target: [0.95, 2.30, 1.86], lens: 36, purpose: "close on Walter, slow creep in"}
 lights:
   - {id: key, type: AREA, loc: [3.6, -1.2, 3.0], target: [1.6, 2.4, 1.6], energy: 260, color: [1.0, 0.9, 0.78], size: 2}
   - {id: fill, type: AREA, loc: [-1.0, -1.5, 2.4], target: [1.6, 2.4, 1.5], energy: 110, color: [0.78, 0.85, 1.0], size: 3}

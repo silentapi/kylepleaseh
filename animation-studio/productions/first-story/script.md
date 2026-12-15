@@ -1,9 +1,10 @@
 # Saving It
 
-**Status:** DRAFT. Awaiting owner approval of the script and storyboard. No audio has been generated and no film frames rendered.
+**Status:** DRAFT. Awaiting owner approval of the script and storyboard. No voices have been generated and no film frames rendered; only the storyboard stills exist.
+**Board note:** the board splits beats 6 and 8 into 11 shots: reaction close-up sh08, and the gift and release together in sh09.
 **Premise (BRIEF.md):** In this town everyone has a number above their head for how many times they've farted.
 **Logline:** In a town where every lifetime count is public, the only man with a perfect zero explains on a first date that he has been saving it.
-**Runtime target:** about 50 s, vertical 1080×1920.
+**Runtime:** about 57 s by the storyboard estimate (final timing follows the real voice takes), vertical 1080×1920.
 **Tone:** deadpan. The narration is a solemn civic documentary and never winks. The characters play everything straight.
 
 ---
@@ -39,7 +40,7 @@ Walter Pim walks down the pavement carrying a small gift box. Above his head: **
 > NARRATOR: Zero.
 
 **5. INT. CAFÉ — DAY (two-shot at a standing table)**
-Walter and Ines face each other across a small high table. The gift box sits by Walter's hand.
+Walter and Ines stand at a small standing table. The gift box sits between them.
 > INES: Can I ask you something?
 > WALTER: You want to know about the zero.
 
@@ -51,8 +52,8 @@ Beat.
 
 Ines's eyes go wide.
 
-**7. INT. CAFÉ — CLOSE ON WALTER**
-He slides the gift box across the table to her.
+**7. INT. CAFÉ — TWO-SHOT (board shot 9)**
+He lifts the gift box from the table and offers it to her. She takes it and sets it down in front of her.
 > WALTER: For someone special.
 
 **8. INT. CAFÉ — TWO-SHOT**
@@ -74,7 +75,7 @@ She looks at the box, then at him.
 ## Required elements, by beat
 - **Several characters:** 7 on screen.
 - **Movement:** walks in shots 2 and 4; turns and looks in shots 4 and 9.
-- **Prop interaction:** Walter carries the gift box (shot 4), puts it down, and slides it to Ines (shot 7). Ines picks it up (shot 10).
+- **Prop interaction:** Walter carries the gift box (shot 4). In the café he lifts it and hands it to Ines, who sets it down (shot 9 on the board).
 - **Visible counters with synchronized changes:**
   - Dobbs 2,311 → 2,312, on the SFX frame (shot 2);
   - Walter 0 → 1, the climax (shot 8).

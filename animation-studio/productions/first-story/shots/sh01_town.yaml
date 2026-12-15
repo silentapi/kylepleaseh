@@ -15,6 +15,6 @@ actions:
   - {id: wk, actor: kid, action: walk_to, start: 10, duration: 110, params: {target: [1.4, 2.0, 0.0]}}
   - {id: lh, actor: holt, action: look_at, start: 40, duration: 60, params: {target: [1.4, 2.0, 1.2]}}
 ambience: street_ambience
-camera: {preset: establishing, eye: [0.4, -11.0, 4.2], eye_end: [0.2, -9.2, 3.4], target: [0.0, 2.6, 2.1], target_end: [0.0, 2.4, 1.9], lens: 26, purpose: "establish the street and the numbers"}
+camera: {preset: establishing, eye: [0.4, -8.0, 2.6], eye_end: [0.2, -6.8, 2.3], target: [0.0, 2.4, 1.8], target_end: [0.0, 2.2, 1.7], lens: 26, purpose: "establish the street and the numbers"}
 lights:
   - {id: fill, type: AREA, loc: [0.0, -7.0, 4.5], target: [0.0, 2.0, 1.4], energy: 260, color: [0.85, 0.9, 1.0], size: 6}
