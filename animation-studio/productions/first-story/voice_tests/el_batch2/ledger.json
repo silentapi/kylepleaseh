@@ -1,0 +1,55 @@
+{
+ "chars_by_count": 391,
+ "account_before": 394,
+ "account_after": 394,
+ "calls": [
+  {
+   "name": "huss_Adam_0",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "Huss, huss, huss.",
+   "chars": 17,
+   "t": 1797368306.5719626
+  },
+  {
+   "name": "huss_Adam_1",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "Huss huss huss huss huss.",
+   "chars": 25,
+   "t": 1797368307.3405309
+  },
+  {
+   "name": "huss_Adam_2",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "Huss huss huss huss huss huss.",
+   "chars": 30,
+   "t": 1797368308.3830156
+  },
+  {
+   "name": "huss_Adam_3",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "[breathing heavily] Huss, huss, huss!",
+   "chars": 37,
+   "t": 1797368309.3700116
+  },
+  {
+   "name": "huss_Adam_4",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "Huss, huss, huss, huss.",
+   "chars": 23,
+   "t": 1797368310.247627
+  },
+  {
+   "name": "passage_Adam",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "In this town, everybody has a number above their head. It counts your farts. Mine said zero. So every morning, I trained. Huss huss huss. Beans for breakfast. Huss huss huss. Beans for lunch. Huss huss huss huss huss. And then, at the festival... it happened.",
+   "chars": 259,
+   "t": 1797368314.59301
+  }
+ ]
+}

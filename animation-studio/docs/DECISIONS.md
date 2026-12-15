@@ -86,3 +86,19 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   - Higgsfield's preset preview MP3s are public. They were downloaded to scratch for scoring and are not committed.
   - The `show_plans_and_credits` call only displayed prices.
 - **Open:** the owner must choose the paid voice option (if any) and say whether to override "never spend on asset generation" for characters or GPU rendering.
+
+## D-013 — 2026-12-15 — ElevenLabs test batch (owner-approved, about 2,000 characters)
+- **Approval:** the owner replied "yes spend that" to a request for about 2,000 ElevenLabs credits for a voice and HUSS test.
+- **Spend:**
+  - Characters sent: **1,371**, on model `eleven_v4`, in 21 calls (round 1: 980; round 2: 391). Ledgers: `productions/first-story/voice_tests/el_batch*/ledger.json`.
+  - The account meter read 394 of 40,000 afterwards. It appears to lag, or to bill differently.
+  - The script enforced a hard cap.
+- **Voices:** ElevenLabs stock premade voices only (Callum, Roger, Daniel, Brian, Adam). No cloning.
+- **Result:** Adam, resampled ×1.35 (speed and pitch together, like CapCut with "keep pitch" off), is the best match.
+  - Passage similarity: 0.76 / 0.89 / 0.88 against references 1 / 2 / 3. References 2 and 3 score 0.93 against each other, so that is the ceiling.
+  - Pace 3.27 words/s (references: 2.8–3.5).
+  - Pitch median 208 Hz, 10–90% range 154–331 Hz.
+  - ASR transcribes our huss as "Hush, hush, hush", exactly as it transcribes the reference.
+- **HUSS text:** the best wordings are "Huss, huss, huss, huss." and "Huss huss huss huss huss." Bracketed tags and "Hss." wordings are worse.
+- **Proposal (pending the owner's ear):** narrator = ElevenLabs Adam, eleven_v4, post-resampled ×1.35. The HUSS is said in the narration itself, in runs of 3–6.
+- **Files:** the generated test audio (ours, commercial licence on Starter) is committed under `voice_tests/`. The comparison clip contains a reference excerpt, so it is not committed.

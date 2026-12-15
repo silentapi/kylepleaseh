@@ -96,3 +96,4 @@ Evidence: `reports/m2/`.
   - The biggest audio gap is delivery, not timbre.
   - Most of the visual gap can be closed for free: avatar shape, textures, hair, AO, set density, cameras.
 - Waiting on owner decisions: story change, paid voice option, asset-spend override.
+- 2026-12-15: approved ElevenLabs test batch run (1,371 characters). Adam ×1.35 is the closest to the references (D-013). Comparison clip sent to the owner. Waiting on the owner's listen before writing revision 3.
