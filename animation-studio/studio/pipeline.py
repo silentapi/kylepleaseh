@@ -207,12 +207,19 @@ def composite(prod_id: str, mode: str, profile: str, frames: dict[str, list[int]
 def sfx_path(sound_id: str) -> Path:
     from studio.audio import synth
     from studio.audio.mix import write_wav
-    p = STUDIO_ROOT / ".cache" / "sfx" / f"{sound_id.replace(':', '_')}_g{synth.GENERATOR_VERSION}.wav"
+    from studio.audio.chant import CHANT_VERSION
+    ver = CHANT_VERSION if sound_id.startswith("chant") else synth.GENERATOR_VERSION
+    p = STUDIO_ROOT / ".cache" / "sfx" / f"{sound_id.replace(':', '_')}_g{ver}.wav"
     if not p.exists():
         name, *args = sound_id.split(":")
-        gen = synth.GENERATORS[name]
+        gen = synth.GENERATORS.get(name)
         if name == "fart":
             a = gen(args[0] if args else "classic", int(args[1]) if len(args) > 1 else 0)
+        elif name == "chant":  # chant:<reps>:<seed> -> crowd of local TTS voices chanting HUSS on a beat
+            from studio.audio.chant import chant
+            a = chant("Huss!", int(args[0]) if args else 3, int(args[1]) if len(args) > 1 else 0)
+        elif name in ("huss", "crowd_huss"):  # huss:<reps>:<seed>
+            a = gen(int(args[0]) if args else 3, int(args[1]) if len(args) > 1 else 0)
         else:
             a = gen(seed=int(args[0]) if args else 0)
         write_wav(p, a)
