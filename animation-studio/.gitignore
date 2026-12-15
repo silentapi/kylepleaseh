@@ -11,3 +11,6 @@ productions/*/composited/
 productions/*/compiled/*/specs/
 productions/*/audio/mix_*/
 productions/*/compiled/estimate/
+productions/*/revisions/*/renders/
+productions/*/revisions/*/composited/
+productions/*/revisions/*/compiled/
