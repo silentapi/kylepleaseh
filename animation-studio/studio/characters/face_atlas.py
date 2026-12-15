@@ -29,7 +29,7 @@ MOUTH_CELLS = ["X", "A", "B", "C", "D", "E", "F", "G", "H"]
 EYE_CELLS = ["open", "half", "closed", "wide", "squint", "look_left", "look_right", "look_up", "angry", "sad"]
 BROW_CELLS = ["neutral", "raised", "angry", "sad", "skeptical", "none"]
 
-ATLAS_VERSION = "1.0.0"
+ATLAS_VERSION = "1.1.0"  # 1.1.0: thicker mouth/brow strokes (1.0.0 lines vanished at 540x960)
 
 
 def _strip(n: int) -> Image.Image:
@@ -39,16 +39,16 @@ def _strip(n: int) -> Image.Image:
 def _mouth(d: ImageDraw.ImageDraw, ox: int, shape: str) -> None:
     cx, cy = ox + CELL // 2, CELL // 2
     w = 70  # half width of a neutral mouth
-    lw = 12
+    lw = 20
     if shape == "X":
         d.line([(cx - w, cy), (cx + w, cy)], fill=INK, width=lw)
     elif shape == "A":
         d.line([(cx - w + 6, cy), (cx + w - 6, cy)], fill=INK, width=lw + 4)
-        d.line([(cx - 20, cy + 14), (cx + 20, cy + 14)], fill=INK, width=4)  # pressure crease
+        d.line([(cx - 22, cy + 22), (cx + 22, cy + 22)], fill=INK, width=8)  # pressure crease
     elif shape == "B":
         d.rounded_rectangle([cx - w, cy - 16, cx + w, cy + 16], radius=10, fill=MOUTH_DARK, outline=INK, width=lw - 4)
         d.rectangle([cx - w + 10, cy - 8, cx + w - 10, cy + 8], fill=TEETH)
-        d.line([(cx - w + 10, cy), (cx + w - 10, cy)], fill=INK, width=3)
+        d.line([(cx - w + 10, cy), (cx + w - 10, cy)], fill=INK, width=5)
     elif shape == "C":
         d.ellipse([cx - w, cy - 34, cx + w, cy + 34], fill=MOUTH_DARK, outline=INK, width=lw - 4)
         d.rectangle([cx - w + 22, cy - 30, cx + w - 22, cy - 18], fill=TEETH)
@@ -126,7 +126,7 @@ def _brows(d: ImageDraw.ImageDraw, ox: int, state: str) -> None:
             pts = [(inner, cy - (30 if side > 0 else 0)), (outer, cy - (30 if side > 0 else 0) - 6)]
         else:
             raise ValueError(state)
-        d.line(pts, fill=INK, width=14)
+        d.line(pts, fill=INK, width=22)
 
 
 def build_atlases(out_dir: str | Path) -> dict[str, dict]:

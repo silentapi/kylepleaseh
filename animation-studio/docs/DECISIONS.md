@@ -38,3 +38,12 @@ Frames are integers with half-open `[start, end)` intervals; audio positions are
 
 ## D-008 — 2026-12-15 — Local TTS: Kokoro 0.9.4 in an isolated Python 3.12 venv
 Kokoro needs spaCy, which has no wheel for Python 3.13, so it lives in `/opt/studio-deps/tts-kokoro` (Python 3.12, torch 2.15.0+cpu) and runs as a subprocess. Weights: `hexgrad/Kokoro-82M` (Apache-2.0) from Hugging Face. On first run misaki downloaded `en_core_web_sm` 3.8.0 (MIT) at runtime; it is now installed and pinned. Piper (GPL-3) is kept as a subprocess-only fallback and not vendored.
+
+## D-009 — 2026-12-15 — Rig 1.1.0 face planes, atlas 1.1.0, look and shadow settings
+Found by inspecting the first M2 lineup render (`reports/m2/`):
+- **Squashed faces (bug).** Rig 1.0.0 mapped square atlas cells onto 0.9×0.36 face planes, squashing every glyph 2.5× vertically. In rig `block_person@1.1.0` the face layers are square, and their layout now lives in `rig.FACE_LAYERS`. That layout is part of `rig_spec()`, so the host and Blender read the same numbers. 1.0.0 was never used by a production. The schema now accepts only 1.1.0.
+- **Hair cap.** The cap is thinner (0.20 of head height, from 0.89 to 1.09) and the face layers moved down (eyes 0.55, mouth 0.23, brows 0.75), because the cap hid neutral and raised brows in the close-up test.
+- **Atlas 1.1.0.** Mouth and brow strokes are thicker: the 1.0.0 neutral mouth almost disappeared at 540×960. The 1.0.0 atlas files stay on disk unchanged.
+- **Colour.** All pipeline profiles use AgX with the "AgX - Punchy" look. Plain AgX desaturated the toy colours; Standard clipped the highlights. A three-way comparison was rendered and inspected.
+- **Shadow grain.** EEVEE soft shadows were grainy. With `shadow_ray_count=3, shadow_step_count=12`, high-frequency floor noise dropped from 4.83 to 2.70 (pixel std of a Laplacian on a floor crop, 540×960, 8 samples). Going from 8 to 16 samples alone only reached 3.44.
+- **Fixture lighting.** The fixture rim light sat behind the backdrop wall and caused glow and grain at the feet. It was moved in front of the wall, dimmed and aimed at head height. That fixed the fixture; the film's lighting is its own decision.

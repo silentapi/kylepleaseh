@@ -69,3 +69,21 @@ def test_blinks_present_but_not_on_closed_or_half_eyes():
     assert EYE_CELLS.index("closed") in hero
     d = s["actors"][3]["tracks"]["face"]["eyes"]  # starts "half" (not blinkable)
     assert set(d) == {EYE_CELLS.index("half")}
+
+
+def test_walk_free_arm_can_carry_while_other_arm_swings():
+    import copy
+    s = copy.deepcopy(shot())
+    s["actions"] = [{"id": "w", "actor": "hero", "action": "walk_to", "start": 0, "duration": 50,
+                     "params": {"target": "mid", "free_arms": ["r"]}},
+                    {"id": "carry", "actor": "hero", "action": "hold", "start": 0, "duration": 50,
+                     "params": {"hand": "r", "pitch_deg": -40, "blend_in": 0}}]
+    s["prop_events"] = []
+    hero = next(a for a in build_shot_spec(s, seed=7)["actors"] if a["id"] == "hero")
+    sr = [v[0] for v in hero["tracks"]["joints"]["shoulder_r"][:50]]
+    sl = [v[0] for v in hero["tracks"]["joints"]["shoulder_l"][:50]]
+    assert max(abs(x - math.radians(-40)) for x in sr) < 1e-9  # carried arm stays exactly on the hold pose
+    assert max(sl) - min(sl) > 0.2                             # free (other) arm still swings
+    with pytest.raises(ChannelConflict):  # without free_arms the hold conflicts with the walk
+        check_conflicts([ActionInstance("w", "x", "walk_to", 0, 30, {"target": (1, 0, 0)}),
+                         ActionInstance("h", "x", "hold", 0, 30, {"hand": "r"})])

@@ -10,3 +10,4 @@ secrets/
 productions/*/composited/
 productions/*/compiled/*/specs/
 productions/*/audio/mix_*/
+productions/*/compiled/estimate/

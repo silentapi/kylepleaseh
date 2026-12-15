@@ -1,0 +1,46 @@
+schema_version: 1
+id: sh09_gift
+location: cafe
+purpose: "climax: the gift, the silence, 0 -> 1"
+tail: 40
+actors:
+  - {id: walter, start: {loc: [0.95, 2.30, 0.0], yaw_deg: 55}}
+  - {id: ines, start: {loc: [2.25, 2.55, 0.0], yaw_deg: -60}}
+lines:
+  - {id: w4, speaker: walter, text: "For someone special.", at: 10}
+actions:
+  - {id: lw, actor: walter, action: look_at, start: 0, duration: 16, params: {target: [2.25, 2.55, 1.70]}}
+  - {id: li, actor: ines, action: look_at, start: 0, duration: 16, params: {target: [0.95, 2.30, 1.70]}}
+  - {id: reach, actor: walter, action: hold, start: {line: w4, word: 0, edge: start}, duration: 12, params: {hand: l, pitch_deg: -50, blend_in: 10}}
+  - {id: offer, actor: walter, action: hold, start: {line: w4, word: -1, edge: start}, duration: 16, params: {hand: l, pitch_deg: -70, blend_in: 14}}
+  - {id: take, actor: ines, action: hold, start: {line: w4, word: -1, edge: start}, duration: 16, params: {hand: r, pitch_deg: -60, blend_in: 14}}
+  - {id: drop_w, actor: walter, action: pose_arm, start: {line: w4, word: -1, edge: end, offset: 10}, duration: 14, params: {hand: l, pitch_deg: 0, blend_in: 12}}
+  - {id: keep_i, actor: ines, action: hold, start: {line: w4, word: -1, edge: end, offset: 10}, duration: 14, params: {hand: r, pitch_deg: -38, blend_in: 12}}
+  - {id: stoic, actor: walter, action: expression, start: {line: w4, word: -1, edge: end, offset: 40}, duration: 30, params: {eyes: half}}
+  - {id: still, actor: ines, action: expression, start: {line: w4, word: -1, edge: end, offset: 46}, duration: 30, params: {eyes: wide, brows: none}}
+prop_events:
+  - {prop: gift, at: {line: w4, word: 0, edge: start, offset: 12}, type: attach, actor: walter, socket: hand_l, snap: false}
+  - {prop: ribbon, at: {line: w4, word: 0, edge: start, offset: 12}, type: attach, actor: walter, socket: hand_l, snap: false}
+  - {prop: gift, at: {line: w4, word: -1, edge: end, offset: 8}, type: detach}
+  - {prop: ribbon, at: {line: w4, word: -1, edge: end, offset: 8}, type: detach}
+  - {prop: gift, at: {line: w4, word: -1, edge: end, offset: 8}, type: attach, actor: ines, socket: hand_r, snap: false}
+  - {prop: ribbon, at: {line: w4, word: -1, edge: end, offset: 8}, type: attach, actor: ines, socket: hand_r, snap: false}
+events:
+  - id: the_release
+    at: {line: w4, word: -1, edge: end, offset: 44}
+    effects:
+      - {type: play_sound, sound: "fart:rumble:7", gain_db: 2}
+  - id: walter_tick
+    at: {line: w4, word: -1, edge: end, offset: 50}
+    effects:
+      - {type: increment_state, actor: walter, key: count, amount: 1}
+      - {type: play_sound, sound: "chime:0", gain_db: -10}
+props:
+  - {id: gift, kind: box, size: [0.26, 0.26, 0.18], center: [0, 0, 0.09], color: [0.80, 0.10, 0.22], loc: [1.58, 2.50, 1.05]}
+  - {id: ribbon, kind: box, size: [0.27, 0.05, 0.185], center: [0, 0, 0.0925], color: [0.98, 0.84, 0.25], loc: [1.58, 2.50, 1.05]}
+ambience: room_tone
+camera: {preset: two_shot, eye: [1.6, -1.2, 1.72], eye_end: [1.6, -0.9, 1.75], target: [1.6, 2.4, 1.55], target_end: [1.6, 2.4, 1.65], lens: 34, purpose: "two-shot; the counter change must read"}
+lights:
+  - {id: key, type: AREA, loc: [3.6, -1.2, 3.0], target: [1.6, 2.4, 1.6], energy: 260, color: [1.0, 0.9, 0.78], size: 2}
+  - {id: fill, type: AREA, loc: [-1.0, -1.5, 2.4], target: [1.6, 2.4, 1.5], energy: 110, color: [0.78, 0.85, 1.0], size: 3}
+  - {id: rim, type: AREA, loc: [1.6, 5.0, 3.2], target: [1.6, 2.4, 1.9], energy: 120, color: [1.0, 0.95, 0.85], size: 1.5}

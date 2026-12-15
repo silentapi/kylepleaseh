@@ -38,6 +38,8 @@ def apply_profile(profile):
     if eng == "EEVEE":
         r.engine = "BLENDER_EEVEE_NEXT"
         scene.eevee.taa_render_samples = profile["samples"]
+        for k, v in sorted(profile.get("eevee", {}).items()):
+            setattr(scene.eevee, k, v)
     elif eng == "CYCLES":
         r.engine = "CYCLES"
         scene.cycles.device = "CPU"
@@ -50,6 +52,8 @@ def apply_profile(profile):
         raise ValueError("unknown engine " + eng)
     scene.render.use_motion_blur = False
     scene.view_settings.view_transform = profile.get("view_transform", "AgX")
+    scene.view_settings.look = profile.get("look", "None")
+    scene.view_settings.exposure = profile.get("exposure", 0.0)
 
 
 def main():

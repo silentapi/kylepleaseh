@@ -183,7 +183,7 @@ def build_actor(actor, rig, atlases, frame_start, collection=None):
     hair = ap.get("hair")
     if hair:
         if hair["style"] == "cap":
-            m = box_mesh(f"{aid}.hair", (hs[0] * 1.06, hs[1] * 1.06, hs[2] * 0.32), (0, 0.0, hs[2] * 0.92), bevel=0.02)
+            m = box_mesh(f"{aid}.hair", (hs[0] * 1.06, hs[1] * 1.06, hs[2] * 0.20), (0, 0.0, hs[2] * 0.99), bevel=0.02)
         elif hair["style"] == "flat":
             m = box_mesh(f"{aid}.hair", (hs[0] * 1.04, hs[1] * 1.08, hs[2] * 0.22), (0, 0.02, hs[2] * 1.0), bevel=0.015)
         elif hair["style"] == "tophat":
@@ -200,14 +200,12 @@ def build_actor(actor, rig, atlases, frame_start, collection=None):
             obj(f"{aid}.hair", m, parent=head, collection=collection)
     # flat face decals in front of the head (-Y face), stacked offsets to avoid z-fighting
     face_y = -hs[1] / 2 - rig["face_plane_offset"]
-    face_layers = [("eyes", 0.0, (0.0, hs[2] * 0.58), (hs[0] * 0.9, hs[2] * 0.36)),
-                   ("brows", -0.0008, (0.0, hs[2] * 0.80), (hs[0] * 0.9, hs[2] * 0.36)),
-                   ("mouth", -0.0004, (0.0, hs[2] * 0.26), (hs[0] * 0.62, hs[2] * 0.36))]
     face_objs = {}
-    for layer, dy, (cx, cz), (w, h) in face_layers:
+    for fl in rig["face_layers"]:
+        layer, dy, (cx, cz), side = fl["name"], -fl["dy"], fl["center"], fl["side"]
         a = atlases[layer]
         n = len(a["cells"])
-        pm = plane_mesh(f"{aid}.{layer}", w, h)
+        pm = plane_mesh(f"{aid}.{layer}", side, side)
         mt = atlas_material(f"{aid}.{layer}", a["path"], n)
         pm.materials.append(mt)
         fo = obj(f"{aid}.{layer}", pm, parent=head, loc=(cx, face_y + dy, cz), collection=collection)

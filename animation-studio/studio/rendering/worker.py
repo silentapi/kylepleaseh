@@ -40,6 +40,9 @@ class RenderProfile(Strict):
     seed: int = 0
     denoise: bool = True
     view_transform: str = "AgX"
+    look: str = "None"
+    exposure: float = Field(default=0.0, ge=-5, le=5)
+    eevee: dict[str, int | float | bool] = Field(default_factory=dict)  # scene.eevee attribute overrides
 
 
 class RenderJob(Strict):

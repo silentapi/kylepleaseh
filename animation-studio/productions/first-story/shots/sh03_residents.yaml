@@ -1,0 +1,17 @@
+schema_version: 1
+id: sh03_residents
+location: high_street
+purpose: "large honest numbers are the norm"
+actors:
+  - {id: baker, start: {loc: [-1.35, 2.2, 0.0], yaw_deg: 0}}
+  - {id: kid, start: {loc: [0.0, 2.0, 0.0], yaw_deg: 5}}
+  - {id: holt, start: {loc: [1.35, 2.2, 0.0], yaw_deg: -5}}
+lines:
+  - {id: n3, speaker: narrator, text: "Most numbers here are large. Honest. Earned.", at: 12}
+actions:
+  - {id: lk, actor: kid, action: look_at, start: 50, duration: 40, params: {target: [1.35, 2.2, 1.9]}}
+  - {id: proud, actor: holt, action: expression, start: {line: n3, word: -1, edge: start}, duration: 40, params: {brows: raised}}
+ambience: street_ambience
+camera: {preset: custom, eye: [-2.0, -3.6, 1.9], eye_end: [1.8, -3.6, 2.0], target: [-1.35, 2.2, 1.75], target_end: [1.35, 2.2, 1.85], lens: 34, purpose: "slow truck past three residents"}
+lights:
+  - {id: fill, type: AREA, loc: [0.0, -7.0, 4.5], target: [0.0, 2.0, 1.4], energy: 260, color: [0.85, 0.9, 1.0], size: 6}

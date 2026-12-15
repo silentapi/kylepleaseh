@@ -1,6 +1,7 @@
 """Interior room: floor, three walls (open toward -Y for the camera), window with daylight,
 door, furniture by layout. Params: width, depth, height, layout ("cafe" | "office" | "home"),
-wall_color, floor_color, palette."""
+wall_color, floor_color, palette,
+high_tables [[x, y], ...] (standing tables, top at 1.05 m: the rig cannot sit)."""
 CODE_DEPS = ["lib/build.py", "lib/kit.py", "envs/palettes.py"]
 import math
 import random
@@ -36,6 +37,8 @@ def build(params, seed):
     so = obj("daylight", sun, loc=(-W / 4, D - 0.4, 2.0))
     so.rotation_euler = (math.radians(-90), 0, 0)  # local -Z rotated by -90deg about X -> -Y (into the room)
     kit.door("door", 1.0, 2.2, (W / 3, D - 0.05, 0), rng.choice(pal["doors"]), trim, collection=C)
+    for i, (hx, hy) in enumerate(params.get("high_tables", [])):
+        kit.table(f"htable{i}", (hx, hy, 0), w=0.75, d=0.75, h=1.05, collection=C)
     layout = params.get("layout", "home")
     if layout == "cafe":
         kit.block("counter", (3.6, 0.8, 1.05), (W / 2 - 2.4, D - 2.0, 0), (0.35, 0.22, 0.12), collection=C)

@@ -1,0 +1,24 @@
+schema_version: 1
+id: sh02_dobbs
+location: high_street
+purpose: "prove the rule: a number changes exactly on the sound"
+actors:
+  - {id: dobbs, start: {loc: [-3.4, 1.8, 0.0], yaw_deg: 90}}
+lines:
+  - {id: n2, speaker: narrator, text: "It counts one thing. It has never been wrong.", at: 70}
+actions:
+  - {id: w1, actor: dobbs, action: walk_to, start: 0, duration: 46, params: {target: [-0.2, 1.8, 0.0]}}
+  - {id: t1, actor: dobbs, action: turn_to, start: 46, duration: 8, params: {yaw_deg: 20}}
+  - {id: ex, actor: dobbs, action: expression, start: 54, duration: 30, params: {eyes: half}}
+  - {id: t2, actor: dobbs, action: turn_to, start: 96, duration: 8, params: {yaw_deg: 90}}
+  - {id: w2, actor: dobbs, action: walk_to, start: 104, duration: 60, params: {target: [3.6, 1.8, 0.0]}}
+events:
+  - id: dobbs_tick
+    at: 56
+    effects:
+      - {type: increment_state, actor: dobbs, key: count, amount: 1}
+      - {type: play_sound, sound: "fart:classic:2", gain_db: -2}
+ambience: street_ambience
+camera: {preset: medium, eye: [0.0, -4.6, 1.9], eye_end: [0.1, -4.3, 1.9], target: [0.0, 1.8, 1.75], lens: 38, purpose: "medium on Dobbs; the counter tick is the subject"}
+lights:
+  - {id: fill, type: AREA, loc: [0.0, -7.0, 4.5], target: [0.0, 2.0, 1.4], energy: 260, color: [0.85, 0.9, 1.0], size: 6}

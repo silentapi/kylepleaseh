@@ -1,0 +1,21 @@
+schema_version: 1
+id: sh10_street_turn
+location: high_street
+purpose: "the town heard it"
+min_frames: 110
+actors:
+  - {id: baker, start: {loc: [-1.8, 1.6, 0.0], yaw_deg: 0}}
+  - {id: kid, start: {loc: [-0.4, 1.3, 0.0], yaw_deg: 10}}
+  - {id: dobbs, start: {loc: [1.0, 1.7, 0.0], yaw_deg: -10}}
+  - {id: holt, start: {loc: [2.4, 1.5, 0.0], yaw_deg: -5}}
+lines:
+  - {id: n5, speaker: narrator, text: "Forty-one years.", at: 54}
+actions:
+  - {id: tb, actor: baker, action: turn_to, start: 4, duration: 14, params: {yaw_deg: 175}}
+  - {id: tk, actor: kid, action: turn_to, start: 10, duration: 14, params: {yaw_deg: 185}}
+  - {id: td, actor: dobbs, action: turn_to, start: 14, duration: 14, params: {yaw_deg: 180}}
+  - {id: th, actor: holt, action: turn_to, start: 26, duration: 22, params: {yaw_deg: 178}}
+ambience: street_ambience
+camera: {preset: wide, eye: [0.3, -7.5, 2.0], eye_end: [0.3, -7.0, 2.0], target: [0.3, 3.0, 2.0], lens: 26, purpose: "residents turn their backs to us, toward the cafe"}
+lights:
+  - {id: fill, type: AREA, loc: [0.0, -7.0, 4.5], target: [0.0, 2.0, 1.4], energy: 260, color: [0.85, 0.9, 1.0], size: 6}

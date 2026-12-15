@@ -1,4 +1,4 @@
-"""Standard rigid six-part block rig (block_person@1.0.0) — host-side definition + forward kinematics.
+"""Standard rigid six-part block rig (block_person@1.1.0) — host-side definition + forward kinematics.
 
 Conventions (docs/DECISIONS.md D-005):
 - meters, Blender world Z up, character faces -Y (toward a default front camera).
@@ -18,7 +18,7 @@ import math
 from dataclasses import dataclass
 
 RIG_ID = "block_person"
-RIG_VERSION = "1.0.0"
+RIG_VERSION = "1.1.0"
 
 STUD = 0.35
 LIMB_W = STUD          # arm/leg width (x) and depth (y)
@@ -53,13 +53,24 @@ SOCKETS = {
 }
 FACE_PLANE_OFFSET = 0.002  # face decal sits this far in front of the head surface (avoid z-fighting)
 COUNTER_HEIGHT = 0.35       # overhead label anchor above head_top
+# Face decal layers: (name, extra -Y offset, center (x, z) and side length as fractions of HEAD).
+# Planes are SQUARE because atlas cells are square: a non-square plane distorts every glyph
+# (1.0.0 used 0.9x0.36 planes, which squashed eyes/mouths 2.5x vertically). Listed back-to-front.
+FACE_LAYERS = (
+    ("eyes", 0.0, (0.0, 0.55), 0.90),
+    ("mouth", 0.0004, (0.0, 0.23), 0.62),
+    ("brows", 0.0008, (0.0, 0.75), 0.90),
+)
 
 
 def rig_spec() -> dict:
     return {"id": RIG_ID, "version": RIG_VERSION, "stud": STUD,
             "parts": {p: {"pivot": GEOMETRY[p][0], "center": GEOMETRY[p][1], "size": GEOMETRY[p][2]} for p in PARTS},
             "joints": JOINT_PART, "sockets": {k: {"part": v[0], "offset": v[1]} for k, v in SOCKETS.items()},
-            "face_plane_offset": FACE_PLANE_OFFSET, "counter_height": COUNTER_HEIGHT, "forward": "-Y", "up": "+Z"}
+            "face_plane_offset": FACE_PLANE_OFFSET,
+            "face_layers": [{"name": n, "dy": dy, "center": [cx * HEAD, cz * HEAD], "side": side * HEAD}
+                            for n, dy, (cx, cz), side in FACE_LAYERS],
+            "counter_height": COUNTER_HEIGHT, "forward": "-Y", "up": "+Z"}
 
 
 # ---------------------------------------------------------------- tiny linear algebra (no numpy dependency)

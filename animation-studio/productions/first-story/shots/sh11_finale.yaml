@@ -1,0 +1,29 @@
+schema_version: 1
+id: sh11_finale
+location: cafe
+purpose: "payoff"
+tail: 60
+actors:
+  - {id: walter, start: {loc: [0.95, 2.30, 0.0], yaw_deg: 55}}
+  - {id: ines, start: {loc: [2.25, 2.55, 0.0], yaw_deg: -60}}
+lines:
+  - {id: i3, speaker: ines, text: "Worth the wait.", at: 30}
+  - {id: n6, speaker: narrator, text: "Little Harrow still talks about it.", gap: 22}
+props:
+  - {id: gift, kind: box, size: [0.26, 0.26, 0.18], center: [0, 0, -0.06], color: [0.80, 0.10, 0.22], loc: [2.0, 2.2, 1.2]}
+  - {id: ribbon, kind: box, size: [0.27, 0.05, 0.185], center: [0, 0, -0.0575], color: [0.98, 0.84, 0.25], loc: [2.0, 2.2, 1.2]}
+prop_events:
+  - {prop: gift, at: 0, type: attach, actor: ines, socket: hand_r, snap: true}
+  - {prop: ribbon, at: 0, type: attach, actor: ines, socket: hand_r, snap: true}
+actions:
+  - {id: hold_i, actor: ines, action: hold, start: 0, duration: 16, params: {hand: r, pitch_deg: -38, blend_in: 0}}
+  - {id: li, actor: ines, action: look_at, start: 0, duration: 24, params: {target: [1.9, 2.1, 1.25]}}
+  - {id: li2, actor: ines, action: look_at, start: 24, duration: 16, params: {target: [0.95, 2.30, 1.70]}}
+  - {id: lw, actor: walter, action: look_at, start: 0, duration: 16, params: {target: [2.25, 2.55, 1.70]}}
+  - {id: soft, actor: ines, action: expression, start: 0, duration: 16, params: {eyes: half}}
+camera: {preset: two_shot, eye: [1.6, -1.0, 1.75], eye_end: [1.6, -2.0, 1.85], target: [1.6, 2.4, 1.65], target_end: [1.6, 2.4, 1.75], lens: 34, purpose: "slow pull back; both numbers visible: 1 and 6,004"}
+ambience: room_tone
+lights:
+  - {id: key, type: AREA, loc: [3.6, -1.2, 3.0], target: [1.6, 2.4, 1.6], energy: 260, color: [1.0, 0.9, 0.78], size: 2}
+  - {id: fill, type: AREA, loc: [-1.0, -1.5, 2.4], target: [1.6, 2.4, 1.5], energy: 110, color: [0.78, 0.85, 1.0], size: 3}
+  - {id: rim, type: AREA, loc: [1.6, 5.0, 3.2], target: [1.6, 2.4, 1.9], energy: 120, color: [1.0, 0.95, 0.85], size: 1.5}

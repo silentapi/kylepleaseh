@@ -15,6 +15,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 ID = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{0,47}$")]
+PROD_ID = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_-]{0,47}$")]  # production ids name directories (may use '-')
 Color = tuple[float, float, float]
 
 
@@ -78,7 +79,7 @@ class LabelDef(Strict):
 class CastMember(Strict):
     id: ID
     name: str
-    rig: Literal["block_person@1.0.0"] = "block_person@1.0.0"
+    rig: Literal["block_person@1.1.0"] = "block_person@1.1.0"
     appearance: Appearance
     voice: Voice | None = None
     initial_state: dict[str, int] = {}
@@ -100,7 +101,7 @@ class Location(Strict):
 
 class Production(Strict):
     schema_version: Literal[1]
-    id: ID
+    id: PROD_ID
     title: str
     fps: Literal[30] = 30
     resolution: tuple[int, int] = (1080, 1920)
@@ -285,11 +286,12 @@ class StoryboardShot(Strict):
     purpose: str
     est_seconds: float = Field(gt=0, le=30)
     beat: str
+    still_frame: int | None = Field(default=None, ge=0)  # shot-local frame for the board still (default: first line)
 
 
 class Storyboard(Strict):
     schema_version: Literal[1]
-    production: ID
+    production: PROD_ID
     premise: str
     logline: str
     shots: list[StoryboardShot]

@@ -24,11 +24,13 @@ from studio.common.tools import STUDIO_ROOT, tool_path, tool_versions
 from studio.schemas.models import Production, Shot, Storyboard, load
 
 PROD_ROOT = STUDIO_ROOT / "productions"
+# D-009: AgX Punchy keeps toy colours saturated; 3 shadow rays x 12 steps removes most soft-shadow grain.
+LOOK = {"view_transform": "AgX", "look": "AgX - Punchy", "eevee": {"shadow_ray_count": 3, "shadow_step_count": 12}}
 PROFILES = {
-    "storyboard": {"name": "storyboard", "engine": "EEVEE", "samples": 16, "width": 540, "height": 960},
-    "draft": {"name": "draft", "engine": "EEVEE", "samples": 4, "width": 360, "height": 640},
-    "preview": {"name": "preview", "engine": "EEVEE", "samples": 8, "width": 540, "height": 960},
-    "final": {"name": "final", "engine": "EEVEE", "samples": 16, "width": 1080, "height": 1920},
+    "storyboard": {"name": "storyboard", "engine": "EEVEE", "samples": 16, "width": 540, "height": 960, **LOOK},
+    "draft": {"name": "draft", "engine": "EEVEE", "samples": 4, "width": 360, "height": 640, **LOOK},
+    "preview": {"name": "preview", "engine": "EEVEE", "samples": 8, "width": 540, "height": 960, **LOOK},
+    "final": {"name": "final", "engine": "EEVEE", "samples": 16, "width": 1080, "height": 1920, **LOOK},
 }
 PATTERN = "frame_{frame:05d}.png"
 
@@ -293,8 +295,10 @@ def storyboard(prod_id: str) -> dict:
     res = compile_(prod_id, "estimate")
     tl = read_json(d / "compiled" / "estimate" / "timeline.json")
     pick = {}
-    for s, sh in zip(tl["shots"], shots):
-        pick[s["id"]] = [min(s["frames"] - 1, max(0, (s["lines"][0]["start"] + 8) if s["lines"] else s["frames"] // 2))]
+    for s, sbs in zip(tl["shots"], sb.shots):
+        default = (s["lines"][0]["start"] + 8) if s["lines"] else s["frames"] // 2
+        f = sbs.still_frame if sbs.still_frame is not None else default
+        pick[s["id"]] = [min(s["frames"] - 1, max(0, f))]
     render_shots(prod_id, "estimate", "storyboard", pick)
     composite(prod_id, "estimate", "storyboard", pick)
     b = board_dir(d)
@@ -310,7 +314,7 @@ def storyboard(prod_id: str) -> dict:
         tile = Image.new("RGB", (still.width, still.height + 210), (22, 22, 26))
         tile.paste(still, (0, 0))
         dr = ImageDraw.Draw(tile)
-        dr.text((12, still.height + 8), f"{i + 1}. {s['id']}  ~{s['frames'] / 30:.1f}s", font=font, fill=(255, 214, 60))
+        dr.text((12, still.height + 8), f"{i + 1}. {s['id']}  ~{s['frames'] / 30:.1f}s  (still @ local frame {pick[s['id']][0]})", font=font, fill=(255, 214, 60))
         y = still.height + 40
         import textwrap
         for txt in [sbs.beat] + [f"{l['speaker'].upper()}: {l['text']}" for l in s["lines"]]:

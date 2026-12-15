@@ -60,7 +60,10 @@ class ActionInstance:
 def claimed_channels(a: ActionInstance) -> tuple[str, ...]:
     p = a.params
     if a.action == "walk_to":
-        return ("root", "legs", "arm_l", "arm_r")
+        free = set(p.get("free_arms", ()))  # e.g. ["r"]: that arm is left to a concurrent hold (carrying)
+        if not free <= {"l", "r"}:
+            raise ActionError(f"{a.id}: free_arms must be a subset of ['l', 'r']")
+        return ("root", "legs") + tuple("arm_" + s for s in ("l", "r") if s not in free)
     if a.action == "turn_to":
         return ("root", "legs")
     if a.action == "look_at":
@@ -80,7 +83,7 @@ def claimed_channels(a: ActionInstance) -> tuple[str, ...]:
     raise ActionError(f"unknown action {a.action!r}")
 
 
-ACTION_VERSIONS = {"walk_to": "1.0.0", "turn_to": "1.0.0", "look_at": "1.0.0", "talk": "1.0.0", "point": "1.0.0",
+ACTION_VERSIONS = {"walk_to": "1.1.0", "turn_to": "1.0.0", "look_at": "1.0.0", "talk": "1.0.0", "point": "1.0.0",
                    "hold": "1.0.0", "pose_arm": "1.0.0", "expression": "1.0.0", "lean": "1.0.0", "release": "1.0.0",
                    "attach_prop": "1.0.0"}
 
@@ -289,8 +292,11 @@ def _apply(a: ActionInstance, pr: dict, fr: int, st: ActorState, held: dict) -> 
         st.root_z = wf.root_z
         st.joints["hip_l"] = [wf.hip_l, 0.0, 0.0]
         st.joints["hip_r"] = [wf.hip_r, 0.0, 0.0]
-        st.joints["shoulder_l"] = [wf.shoulder_l, 0.0, 0.0]
-        st.joints["shoulder_r"] = [wf.shoulder_r, 0.0, 0.0]
+        free = set(p.get("free_arms", ()))
+        if "l" not in free:
+            st.joints["shoulder_l"] = [wf.shoulder_l, 0.0, 0.0]
+        if "r" not in free:
+            st.joints["shoulder_r"] = [wf.shoulder_r, 0.0, 0.0]
     elif a.action == "turn_to":
         x = smoothstep((k + 1) / n)
         st.yaw = angle_lerp(pr["yaw0"], pr["yaw"], x)
