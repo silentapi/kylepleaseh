@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/google/fonts",
+  "revision": "99c71a05dd6b (main, 2026-12-15)",
+  "acquired": "2026-12-15",
+  "fonts": [
+    {
+      "file": "LuckiestGuy-Regular.ttf",
+      "family": "Luckiest Guy",
+      "license": "Apache-2.0",
+      "license_file": "LuckiestGuy-LICENSE.txt",
+      "sha256": "cfbdd68a039f92df51cf3721506af6242e64594c6325fe0bedbeff3fe385d980"
+    },
+    {
+      "file": "Anton-Regular.ttf",
+      "family": "Anton",
+      "license": "OFL-1.1",
+      "license_file": "Anton-OFL.txt",
+      "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab"
+    }
+  ]
+}
