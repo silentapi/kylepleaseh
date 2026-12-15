@@ -8,3 +8,33 @@ Binding owner requirements are in IMPLEMENTATION_SPEC.md. Proposed engineering c
 - **Voices:** use local TTS (Kokoro/Piper) for now. Build the ElevenLabs adapter against a mock provider. No API key is configured.
 - **Installs:** blanket operator approval to install pinned dependencies inside this container (Blender official tarball, Rhubarb, OFL fonts, apt and pip packages), logged here. Anything on operator machines or anything paid still needs explicit approval.
 - **Media:** code, manifests, checksums and small evidence images go in Git. Preview and final MP4s are sent to the operator as files. Frame sequences stay in the container, with manifests committed.
+
+## D-002 — 2026-12-15 — Blender 4.5.17 LTS, official tarball
+- **Decision:** pin Blender 4.5.17 LTS (linux-x64, SHA-256 `b7d09d1a…ca0b8d`, verified against blender.org's `.sha256`), installed at `/opt/studio-deps`.
+- **Alternatives:** 5.3.1 (latest). 4.5 is the current LTS line, with bug-fix support and a stable Python API. The 5.x line removed the legacy `action.fcurves` API; our baking code uses the 4.4+ slotted-action channelbag API, so a later move to 5.x is mostly mechanical.
+- **Evidence:** `reports/m0/hardware.txt`, `reports/m0/benchmark_results.jsonl`.
+
+## D-003 — 2026-12-15 — EEVEE through Mesa llvmpipe (software GL) on this CPU-only host
+- **Evidence:** EEVEE fails headless without `libEGL`. With apt `libegl1 libegl-mesa0 libgl1-mesa-dri` it renders via llvmpipe. Blender logs harmless `EGL_BAD_MATCH` lines; images verified by inspection. Cycles CPU and Workbench work out of the box.
+- **Decision:** EEVEE is the default engine (fastest in the benchmark, see M0 report); Cycles CPU is the documented alternative. Renderer choice is part of the render-profile hash.
+- **Consequence:** pixel identity is only expected on the same host/driver stack; llvmpipe version is recorded in reports.
+
+## D-004 — 2026-12-15 — Integer timeline and rounding
+Frames are integers with half-open `[start, end)` intervals; audio positions are integer samples at 48 kHz (1600 samples/frame at 30 fps). Rounding: sample→frame for an event start = floor; audio duration→frames = ceil (never truncate audio); exact decimal seconds→samples = round half up on a `Fraction`. Implemented in `studio/common/timeline.py`, property-tested.
+
+## D-005 — 2026-12-15 — Rig: parented rigid meshes with pivot empties (not an armature)
+- **Decision:** `block_person@1.0.0` = root empty → pelvis empty (lean) → torso/arms/head meshes with origins at their pivots; legs parent to the root (no lean). 1 stud = 0.35 m, height ≈ 1.82 m, forward −Y, Z up. Sockets: hand_l/r, head_top, face, back.
+- **Why:** with the bake-player design (D-006) every joint is one Euler channel on one object; an armature adds a pose layer we don't need. The spec's "choose after fixture comparison" is answered by a single check: forward kinematics on the host must match Blender exactly. That is tested in `tests/test_rig_blender.py`.
+
+## D-006 — 2026-12-15 — Host computes all animation; Blender is a bake player
+- **Decision:** actions, gait, face cells, prop attachment and camera moves are evaluated on the host into per-frame tracks. The Blender scene keys every frame with CONSTANT interpolation. No drivers, handlers, constraints or simulation at render time.
+- **Why:** frame independence (render frame N alone == after N−1), foot-slip/penetration/contact tests in pure Python without Blender, deterministic hashes, and `--disable-autoexec` stays safe.
+- **Gait:** position-driven scissor walk with heel-to-toe rolling stance; zero stance slip by construction (verified by an FK test that has a negative control).
+
+## D-007 — 2026-12-15 — Overhead counters are compositing overlays, not 3D text
+- **Decision:** counters and other labels are drawn per frame after rendering, from the host-projected `head_top` socket (same pinhole math as Blender, verified). Occlusion uses declared occluders.
+- **Why:** always camera-facing and readable, crisp text at any resolution, exact state change at the event frame, collision avoidance with captions, and a label/style change does not re-render Blender (cache-friendly). Mirrors the billboard-GUI convention of the genre.
+- **Risk:** labels are not lit by the scene; acceptable for the style. Occlusion by environment geometry has to be declared.
+
+## D-008 — 2026-12-15 — Local TTS: Kokoro 0.9.4 in an isolated Python 3.12 venv
+Kokoro needs spaCy, which has no wheel for Python 3.13, so it lives in `/opt/studio-deps/tts-kokoro` (Python 3.12, torch 2.15.0+cpu) and runs as a subprocess. Weights: `hexgrad/Kokoro-82M` (Apache-2.0) from Hugging Face. On first run misaki downloaded `en_core_web_sm` 3.8.0 (MIT) at runtime; it is now installed and pinned. Piper (GPL-3) is kept as a subprocess-only fallback and not vendored.
