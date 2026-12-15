@@ -126,3 +126,33 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   - A first attempt in the Kokoro venv was rolled back; Kokoro still imports fine.
   - matplotlib 3.10.0 in the Kokoro venv, for analysis plots.
 - **Not used:** no reference audio was fed to ElevenLabs. The guide performance is our own synthesis (`voice_tests/el_batch4_sts/huss_perf.py`).
+
+## D-015 — 2026-12-15 — HUSS solved by model choice: the older ElevenLabs models voice it naturally
+- **Owner:** cannot record a guide, wants us to get "as close as u can to theirs and still sound natural". The owner approved **2,000 more credits** for testing.
+- **Reference targets**, measured per syllable on clean reference runs:
+
+| measure | target |
+|---|---|
+| spacing | 0.22–0.24 s |
+| voiced vowel | about 0.064 s |
+| "s" | about 0.12 s |
+| pitch | about 238 Hz |
+| vowel spectral centroid | about 2,400 Hz |
+| breath floor between syllables | about 20% of peak |
+
+  Tool: `voice_tests/syl2.py` and `huss_fscore.py`. Two real reference runs score 0.19–0.24 apart.
+- **Dead ends** (all recorded, nothing deleted):
+  - DSP reshaping of Voice Changer syllables (`huss_v3.py`) reached 0.31 on the feature metric. It sounded smeared, and ASR heard "burp", "nuts" and "that's", so the metric alone is not trusted.
+  - Voice Changer with a breath-filled guide: the breath was removed as noise and "h" turned into "f" ("fizz").
+- **Finding:** Eleven **v4 and v3 whisper** "huss". **Multilingual v2, Flash 2.5 and Turbo 2.5 voice it naturally.**
+  - After the 1.35× resample, ASR hears "Hush, hush, hush, hush!", exactly as it hears the reference.
+  - Spacing is about 0.21 s, with breath between syllables (floor 0.10–0.15).
+  - The best take, `mv2_h0` ("Huss huss huss huss." on eleven_multilingual_v2), scores 1.6–1.7 on the feature metric with no processing. The whispered takes scored about 3.9.
+  - This suggests the originals were made on the older default model.
+- **Narration:** Adam on v4 and on Multilingual v2 score the same on voice similarity (about 0.88). v4 has the wider pitch range (154–331 Hz, against 117–191 Hz), which is closer to the references.
+- **Proposal:**
+  - narration on v4 or Multilingual v2 (owner to pick by ear);
+  - HUSS runs generated as separate Multilingual v2 clips ("Huss huss huss huss." or "Huss, huss, huss.");
+  - both resampled 1.35×.
+  - A hybrid demo splices Multilingual v2 huss into the v4 narration (`hybrid.py`).
+- **Spend of the second approval:** Voice Changer 10.5 s (about 175 credits) plus TTS 809 characters, about 984 of 2,000. The account meter reads 946 of 40,000 (it lags or bills differently).

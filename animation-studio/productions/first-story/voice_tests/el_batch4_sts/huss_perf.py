@@ -24,15 +24,26 @@ def syll(rng, f0a, f0b, vdur=0.13, hdur=0.03, sdur=0.09, form=(640, 1190, 2390))
     s = 0.45 * s / (np.abs(s).max() + 1e-9); st = nh + nv - int(0.03 * SR)
     out[st:st + ns] += s[:n - st]
     return out
-def run(seed, n=4, ioi=0.225, speed=1.35, f0=(175, 235), lead=0.3, **sk):
+def run(seed, n=4, ioi=0.225, speed=1.35, f0=(175, 235), lead=0.3, bed=0.0, **sk):
     rng = np.random.default_rng(seed); g = ioi * speed
     L = int((lead + n * g + 0.4) * SR); y = np.zeros(L)
     for k in range(n):
         a = f0[0] / speed * (1 + rng.normal(0, 0.03)); b = f0[1] / speed * (1 + rng.normal(0, 0.03))
         x = syll(rng, a, b, **sk) * (1 - 0.06 * k); t0 = int((lead + k * g) * SR); y[t0:t0 + len(x)] += x
+    if bed:
+        nz = sosfilt(butter(2, [300, 6000], "band", fs=SR, output="sos"), rng.standard_normal(L))
+        env = np.zeros(L); env[int((lead - 0.05) * SR):int((lead + n * g) * SR)] = 1
+        k = int(0.05 * SR); env = np.convolve(env, np.ones(k) / k, "same")
+        y = y / np.abs(y).max() + bed * env * nz / np.abs(nz).max()
     return 0.8 * y / np.abs(y).max()
 if __name__ == "__main__":
     out = sys.argv[1]; parts = []
+    if len(sys.argv) > 2 and sys.argv[2] == "v3":
+        V = [dict(hdur=0.05, vdur=0.09, sdur=0.17, bed=0.15), dict(hdur=0.06, vdur=0.08, sdur=0.20, bed=0.25),
+             dict(hdur=0.04, vdur=0.10, sdur=0.15, bed=0.10), dict(hdur=0.05, vdur=0.09, sdur=0.18, bed=0.20)]
+        for seed, v in enumerate(V):
+            parts += [run(seed + 20, 4, ioi=0.23, speed=1.55, f0=(200, 250), **v), np.zeros(int(0.5 * SR))]
+        sf.write(out, np.concatenate(parts), SR); print("wrote", out); sys.exit()
     V = [dict(f0=(230, 300), vdur=0.09, sdur=0.12, form=(600, 1450, 2500)),
          dict(f0=(240, 310), vdur=0.08, sdur=0.13, form=(520, 1750, 2550)),
          dict(f0=(220, 290), vdur=0.10, sdur=0.11, form=(650, 1300, 2450)),
