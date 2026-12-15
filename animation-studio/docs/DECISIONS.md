@@ -74,3 +74,15 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   - Mayor Bigsby: am_fenrir.
   Voice files are fetched by Kokoro from hexgrad/Kokoro-82M (Apache-2.0).
 - Look: production `render` uses the Standard view transform, pill badges and pop captions. The fx are composited under the badges so the numbers stay readable through clouds.
+
+## D-012 — 2026-12-15 — Gap research, paid-option survey, HUSS meaning corrected
+- **Owner's words:** "visual looks halfway there and the audio is barely a quarter of the way there … find the way to make the voices almost identical and visual style almost identical. let's investigate paid options".
+- **Status:** the revision 2 storyboard is treated as **not approved**.
+- **Correction:** in the source meme, "huss huss huss" is a voiced exertion pant (training breathing, in bursts of three) under a deadpan first-person narrator. It is not a fart word, and the narrator is not an announcer. Revision 3 should reflect this. Details: `docs/research/paid_options.md`.
+- **Voice matching:** match the voice *type* only. No cloning of the reference creator's voice, or anyone's without consent. Speaker-embedding scores: best paid preset 0.73, best free Kokoro voice (af_jessica) 0.69, current narrator 0.60.
+- **Install:** `resemblyzer==0.1.4` into `/opt/studio-deps/tts-kokoro`, used only for voice-similarity scoring (blanket install OK, D-001).
+- **No money spent.**
+  - Higgsfield cost quotes are free and submit no job.
+  - Higgsfield's preset preview MP3s are public. They were downloaded to scratch for scoring and are not committed.
+  - The `show_plans_and_credits` call only displayed prices.
+- **Open:** the owner must choose the paid voice option (if any) and say whether to override "never spend on asset generation" for characters or GPU rendering.

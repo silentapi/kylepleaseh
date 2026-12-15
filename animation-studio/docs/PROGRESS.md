@@ -88,3 +88,11 @@ Evidence: `reports/m2/`.
   2. Then: local Kokoro voices (free, no paid gate), Rhubarb lip sync, preview render (about 4–5 h at around 9 s/frame).
   3. Then owner approval of the preview, then the final render.
 - M3–M6 still need their dedicated evidence runs: environment stills, the fixture_m5 voiced end-to-end run, failure injections. The engine pieces exist and are unit-tested.
+
+## 2026-12-15 — Gap research after owner feedback (rev 2 not approved)
+- Report: `docs/research/paid_options.md`. Evidence: `docs/research/voice_scores_*.txt` and `score_voices.py`.
+- Main findings:
+  - The HUSS meaning was wrong: it is an exertion pant, delivered by a deadpan narrator.
+  - The biggest audio gap is delivery, not timbre.
+  - Most of the visual gap can be closed for free: avatar shape, textures, hair, AO, set density, cameras.
+- Waiting on owner decisions: story change, paid voice option, asset-spend override.

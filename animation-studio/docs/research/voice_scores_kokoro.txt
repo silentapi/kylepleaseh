@@ -1,0 +1,29 @@
+ref v1~v2 similarity: 0.802
+voice           simV1  simV2  F0med F0 p10-90
+kokoro_af_jessica  0.648  0.738    205  149-272
+kokoro_am_fenrir  0.699  0.647    138   96-201
+kokoro_af_kore  0.717  0.620    141   96-211
+kokoro_af_sarah  0.675  0.659    199  150-267
+kokoro_bf_alice  0.683  0.640    220  154-278
+kokoro_af_sky   0.667  0.650    155  126-206
+kokoro_af_bella  0.647  0.663    207  173-260
+kokoro_bm_fable  0.721  0.589    111   70-148
+kokoro_am_echo  0.686  0.612    105   79-139
+kokoro_am_puck  0.672  0.625    104   79-184
+kokoro_af_nova  0.641  0.652    155  121-193
+kokoro_bf_emma  0.668  0.604    178   93-217
+kokoro_af_alloy  0.676  0.591    140   86-171
+kokoro_af_nicole  0.643  0.615    155  139-184
+kokoro_af_heart  0.603  0.648    198  164-256
+kokoro_af_river  0.675  0.562    174  151-217
+kokoro_am_liam  0.624  0.612    123   93-175
+kokoro_am_adam  0.641  0.586    118   70-144
+kokoro_bf_lily  0.640  0.584    189  142-247
+kokoro_bm_george  0.607  0.584    139   80-170
+kokoro_am_eric  0.624  0.567    157  108-198
+kokoro_bm_lewis  0.618  0.548     81   71-114
+kokoro_af_aoede  0.599  0.559    178  153-245
+kokoro_am_michael  0.588  0.548    116   82-154
+kokoro_bf_isabella  0.559  0.567    205  173-249
+kokoro_bm_daniel  0.585  0.539    128   90-147
+kokoro_am_onyx  0.574  0.523     87   74-100
