@@ -104,3 +104,27 @@ The repository already has an ElevenLabs adapter, built against a mock. It needs
    - a human voice actor
    - stay free with Kokoro af_jessica
 3. Override the "never spend on asset generation" rule for characters or GPU rendering? (Recommended: not yet.)
+
+## 5. Update, same day: ElevenLabs connected; third reference analysed
+- **Owner's statement:** the meme's creator publicly encourages people to make videos "like that with the public use voice he uses". That voice has not been named in any source I found.
+- **Community guess:** a widely repeated claim (unconfirmed, originally from a Reddit thread) is that it is a **stock ElevenLabs premade voice ("Adam"), sped up 1.3–1.4× with pitch preservation off**. Sources: husshussai.com, clipremake.com, tryatrend.com.
+- **What that means for us:** stock premade voices are licensed to every paid plan, so no cloning is needed and none will be done.
+- **Account:** ElevenLabs Starter is active, with a 40,000-credit monthly limit. The key is held by the environment proxy and is not in Git or the logs.
+- **Free test.** I used ElevenLabs' public preview clips: different text, no credits spent. Each was resampled ×1.30, ×1.35 and ×1.40 (speed and pitch up together) and scored as in section 2, now against three references.
+  - Reference 2 and reference 3 score 0.93 against each other: the same voice.
+  - Every premade voice jumps from about 0.60 to **0.80–0.85** once sped up. **The speed-up is the main ingredient.**
+
+| candidate | sim ref1 | sim ref2 | sim ref3 |
+|---|---|---|---|
+| Callum ×1.40 | 0.73 | 0.84 | 0.82 |
+| Roger ×1.30 | 0.75 | 0.80 | 0.83 |
+| Daniel ×1.30 | 0.75 | 0.82 | 0.81 |
+| Brian ×1.35 | 0.71 | 0.80 | 0.82 |
+| Adam ×1.30 (the community guess) | 0.70 | 0.75 | n/a |
+
+- **HUSS delivery, measured in reference 3** (onset detection, with music underneath):
+  - Syllables land about **0.20 s apart** (about 5 per second), e.g. 5.66, 5.87, 6.06, 6.26 s.
+  - They come in runs of 3–6, separated by gaps of about 0.55 s.
+  - In the closing run the transcriber hears "hush, hush, hush, hush, hush, hush".
+  - Our revision 2 synth used 0.28 s spacing, which is too slow.
+- **Reference 3's visual style** is closer to our engine than the first two: classic blocky avatars, bright suburb, dark night street, a disco floor, one-word captions and yellow "HUSS!" pop words. Its characters dribble basketballs while hussing.
