@@ -74,9 +74,17 @@ class Voice(Strict):
     settings: dict[str, float | str] = {}
 
 
+class LabelTone(Strict):
+    min: int | None = None   # inclusive
+    max: int | None = None   # inclusive
+    fill: Literal["black", "green", "red", "gold"]
+
+
 class LabelDef(Strict):
     key: ID
     format: str = "{}"
+    tones: list[LabelTone] = []      # first matching rule colours the badge (pill style)
+    roll_frames: int = Field(default=0, ge=0, le=120)  # >0: value counts up/down over this many frames on change
 
 
 class CastMember(Strict):
@@ -161,20 +169,30 @@ class ShotActor(Strict):
 class Action(Strict):
     id: ID
     actor: ID
-    action: Literal["walk_to", "turn_to", "look_at", "point", "hold", "pose_arm", "expression", "lean"]
+    action: Literal["walk_to", "turn_to", "look_at", "point", "hold", "pose_arm", "expression", "lean", "hop", "wiggle",
+                    "cheer"]
     start: Time
     duration: int = Field(ge=1, le=3600)
     params: dict[str, Any] = {}
 
 
 class Effect(Strict):
-    type: Literal["increment_state", "set_state", "play_sound"]
+    type: Literal["increment_state", "set_state", "play_sound", "camera_shake", "fx", "caption"]
     actor: ID | None = None
     key: ID | None = None
     amount: int | None = None
     value: int | None = None
     sound: str | None = None   # procedural generator id, e.g. "fart:classic:3"
     gain_db: float = 0.0
+    # camera_shake: decaying rotational jitter of `strength` degrees over `frames`
+    # fx: composited 2D effect `fx` anchored to `actor` for `frames`
+    # caption: big pop word (`text`) mid-frame for `frames`, e.g. the yellow "HUSS!"
+    strength: float = 1.5
+    frames: int | None = Field(default=None, ge=1, le=300)
+    fx: Literal["huss_cloud", "sparkle", "confetti", "stink_lines"] | None = None
+    size: float = 1.0
+    text: str | None = Field(default=None, max_length=24)
+    color: Literal["yellow", "white", "green", "red"] = "yellow"
 
     @model_validator(mode="after")
     def _shape(self):
@@ -187,6 +205,10 @@ class Effect(Strict):
                 raise ValueError("set_state needs value")
         if self.type == "play_sound" and not self.sound:
             raise ValueError("play_sound needs sound")
+        if self.type == "fx" and not (self.fx and self.actor):
+            raise ValueError("fx needs fx and actor")
+        if self.type == "caption" and not self.text:
+            raise ValueError("caption needs text")
         return self
 
 

@@ -6,6 +6,7 @@ is explicit, versioned and JSON. The renderer never computes animation.
 from __future__ import annotations
 
 import math
+import random
 from pathlib import Path
 
 from studio.animation.actions import ActionInstance, check_conflicts, compile_actor_tracks, compile_prop_tracks
@@ -53,6 +54,26 @@ def camera_tracks(cam: dict, n_frames: int, actor_tracks: dict) -> dict:
     return out
 
 
+def apply_shakes(tracks: dict, shakes: list[dict], seed: int) -> dict:
+    """Add decaying rotational jitter (comic impact shake) to baked camera rotations, in place.
+
+    Each shake: {frame, frames, strength (deg)}. Deterministic: two incommensurate sines per axis with
+    seeded phases, amplitude decaying linearly to 0. Location is untouched, so framing recovers exactly.
+    """
+    for i, sh in enumerate(shakes):
+        rng = random.Random(f"{seed}:shake:{i}:{sh['frame']}")
+        ph = [rng.uniform(0, 2 * math.pi) for _ in range(4)]
+        amp = math.radians(sh["strength"])
+        for k in range(sh["frame"], min(sh["frame"] + sh["frames"], len(tracks["rot"]))):
+            j = k - sh["frame"]
+            dec = 1.0 - j / sh["frames"]
+            rx = amp * dec * (0.6 * math.sin(2.1 * j + ph[0]) + 0.4 * math.sin(3.7 * j + ph[1]))
+            rz = amp * dec * (0.6 * math.sin(2.6 * j + ph[2]) + 0.4 * math.sin(4.3 * j + ph[3]))
+            r = tracks["rot"][k]
+            tracks["rot"][k] = [r[0] + rx, r[1], r[2] + rz]
+    return tracks
+
+
 def build_shot_spec(shot: dict, seed: int, fps: int = 30) -> dict:
     n = shot["frames"]
     actions = [ActionInstance(**a) for a in shot.get("actions", [])]
@@ -70,5 +91,6 @@ def build_shot_spec(shot: dict, seed: int, fps: int = 30) -> dict:
     return {"fps": fps, "frame_start": shot.get("frame_start", 1), "frames": n, "seed": seed, "rig": rig_spec(),
             "atlases": ensure_atlases(), "environment": shot["environment"], "actors": actors, "props": props,
             "lights": shot["lights"], "world_color": shot.get("world_color", (0.03, 0.035, 0.05)), "world_strength": shot.get("world_strength", 1.0),
-            "camera": {"tracks": camera_tracks(shot["camera"], n, actor_tracks), "dof_fstop": shot["camera"].get("dof_fstop")},
+            "camera": {"tracks": apply_shakes(camera_tracks(shot["camera"], n, actor_tracks), shot.get("shakes", []), seed),
+                       "dof_fstop": shot["camera"].get("dof_fstop")},
             "final_states": {k: v["final_state"] for k, v in actor_tracks.items()}}

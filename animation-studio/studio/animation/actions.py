@@ -78,6 +78,12 @@ def claimed_channels(a: ActionInstance) -> tuple[str, ...]:
         return tuple(c for c in ("eyes", "brows") if c in p)
     if a.action == "lean":
         return ("lean",)
+    if a.action == "hop":
+        return ("root", "legs")
+    if a.action == "wiggle":
+        return ("lean",)
+    if a.action == "cheer":
+        return ("arm_l", "arm_r")
     if a.action in ("release", "attach_prop"):
         return ()
     raise ActionError(f"unknown action {a.action!r}")
@@ -85,7 +91,7 @@ def claimed_channels(a: ActionInstance) -> tuple[str, ...]:
 
 ACTION_VERSIONS = {"walk_to": "1.1.0", "turn_to": "1.0.0", "look_at": "1.0.0", "talk": "1.0.0", "point": "1.0.0",
                    "hold": "1.0.0", "pose_arm": "1.0.0", "expression": "1.0.0", "lean": "1.0.0", "release": "1.0.0",
-                   "attach_prop": "1.0.0"}
+                   "attach_prop": "1.0.0", "hop": "1.0.0", "wiggle": "1.0.0", "cheer": "1.0.0"}
 
 
 def check_conflicts(actions: list[ActionInstance]) -> None:
@@ -271,6 +277,10 @@ def _prepare(a: ActionInstance, st: ActorState, markers: dict) -> dict:
         return {}
     if a.action == "lean":
         return {"l0": st.lean, "l1": math.radians(p.get("pitch_deg", 0.0))}
+    if a.action == "wiggle":
+        return {"l0": st.lean}
+    if a.action == "cheer":
+        return {"j0": {s: list(st.joints["shoulder_" + s]) for s in ("l", "r")}}
     return {}
 
 
@@ -341,6 +351,28 @@ def _apply(a: ActionInstance, pr: dict, fr: int, st: ActorState, held: dict) -> 
             st.brows = BROW_CELLS.index(p["brows"])
     elif a.action == "lean":
         st.lean = lerp(pr["l0"], pr["l1"], w)
+    elif a.action == "hop":
+        # `hops` parabolic jumps of `height` m spread evenly over the action; legs tuck while airborne
+        hops, h = int(p.get("hops", 1)), float(p.get("height", 0.25))
+        ph = (k / n) * hops
+        x = ph - int(ph)
+        st.root_z = 4 * h * x * (1 - x)
+        tuck = 0.35 * math.sin(math.pi * x)
+        st.joints["hip_l"], st.joints["hip_r"] = [-tuck, 0.0, 0.0], [-tuck, 0.0, 0.0]
+    elif a.action == "wiggle":
+        # comic butt-wiggle / shudder: body pitch oscillates around the held lean, decaying at the end
+        amp = math.radians(p.get("amp_deg", 7.0))
+        rate = p.get("rate_hz", 6.0)
+        env = min(1.0, (k + 1) / 3) * min(1.0, (n - k) / 4)
+        st.lean = pr["l0"] + amp * env * math.sin(2 * math.pi * rate * k / 30.0)
+    elif a.action == "cheer":
+        # both arms up, pumping out of phase; roll spreads them into a V
+        rate = p.get("rate_hz", 2.5)
+        for i, side in enumerate(("l", "r")):
+            pump = 0.25 * math.sin(2 * math.pi * rate * k / 30.0 + i * math.pi)
+            goal = [-math.pi + 0.3 + pump, (0.35 if side == "l" else -0.35), 0.0]
+            j0 = pr["j0"][side]
+            st.joints["shoulder_" + side] = [lerp(j0[j], goal[j], w) for j in range(3)]
 
 
 def _on_end(a: ActionInstance, pr: dict | None, st: ActorState, held: dict) -> None:
@@ -349,9 +381,12 @@ def _on_end(a: ActionInstance, pr: dict | None, st: ActorState, held: dict) -> N
         st.root_z = 0.0
         st.joints["hip_l"] = [0.0, 0.0, 0.0]
         st.joints["hip_r"] = [0.0, 0.0, 0.0]
-    if a.action == "turn_to":
+    if a.action in ("turn_to", "hop"):
+        st.root_z = 0.0
         st.joints["hip_l"] = [0.0, 0.0, 0.0]
         st.joints["hip_r"] = [0.0, 0.0, 0.0]
+    if a.action == "wiggle" and pr:
+        st.lean = pr["l0"]
     if p.get("hold_after", a.action in ("look_at", "point", "hold", "pose_arm", "expression", "lean")):
         for c in claimed_channels(a):
             if c in ("eyes", "arm_l", "arm_r", "head", "brows", "lean"):

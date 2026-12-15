@@ -186,13 +186,18 @@ def composite(prod_id: str, mode: str, profile: str, frames: dict[str, list[int]
         g0 = s["global_start"]
         st_local = {a: {k: v[g0:g0 + s["frames"]] for k, v in ks.items()} for a, ks in tl["state_timeline"].items()}
         in_shot = {a["id"] for a in spec["actors"]}
-        defs = [{"actor": c.id, "key": lb.key, "format": lb.format} for c in prod.cast for lb in c.labels if c.id in in_shot]
+        defs = [{"actor": c.id, "key": lb.key, "format": lb.format, "tones": [t.model_dump() for t in lb.tones],
+                 "roll_frames": lb.roll_frames} for c in prod.cast for lb in c.labels if c.id in in_shot]
         if not shot_by_id[s["id"]].labels_visible:
             defs = []
         sub = dict(spec)
         sel = frames.get(s["id"]) if frames else None
+        fxs = [f for f in tl.get("fx", []) if f["shot"] == s["id"]]
         r = composite_sequence(d / "renders" / f"{profile}_{mode}" / s["id"], out, PATTERN, spec["frame_start"], sub,
-                               st_local, defs, LabelStyle(), only=sel)
+                               st_local, defs, LabelStyle(style=prod.render.get("label_style", "text")), only=sel,
+                               fx=fxs, seed=prod.seed,
+                               caption_zone_frac=(0.12, 0.50, 0.88, 0.62) if prod.render.get("caption_style") == "pop"
+                               else (0.08, 0.62, 0.92, 0.80))
         qa += [{"shot": s["id"], **q} for q in r["qa"]]
     atomic_write_json(d / "reports" / f"labels_qa_{profile}_{mode}.json", {"issues": qa})
     return {"dir": str(out), "label_issues": len(qa)}
@@ -252,8 +257,10 @@ def mix_and_captions(prod_id: str, mode: str = "actual") -> dict:
     rev = hash_obj(tl)[:12]
     out = d / "audio" / f"mix_{mode}_{rev}"
     rep = mix(n, clips, out)
+    from studio.audio.captions import CaptionStyle, pop_style
     words = [Word(w["text"], w["start"], w["end"], w["speaker"]) for w in tl["caption_words"]]
-    cap = write_captions(words, d / "captions" / f"{mode}_{rev}", 1080, 1920, 30)
+    cst = pop_style() if prod.render.get("caption_style") == "pop" else CaptionStyle()
+    cap = write_captions(words, d / "captions" / f"{mode}_{rev}", 1080, 1920, 30, cst, tl.get("pop_captions", []))
     return {"mix": rep, "captions": cap, "rev": rev}
 
 

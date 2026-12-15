@@ -181,7 +181,9 @@ def compile_production(prod: Production, shots: list[Shot], audio: dict[str, dic
                      "markers": dict(shot.markers), "actors": actors,
                      "props": [p.model_dump(exclude_none=True) for p in shot.props],
                      "prop_events": pevs, "actions": acts, "camera": cam, "lights": lights,
-                     "world_color": shot.world_color}
+                     "world_color": shot.world_color, "world_strength": shot.world_strength,
+                     "shakes": [{"frame": e["frame"], "frames": ef["frames"] or 12, "strength": ef["strength"]}
+                                for e in evs for ef in e["effects"] if ef["type"] == "camera_shake"]}
         spec = build_shot_spec(shot_dict, prod.seed, fps)
         for aid, fs in spec["final_states"].items():
             actor_final[aid] = {"loc": tuple(fs["loc"]), "yaw_deg": fs["yaw_deg"], "eyes": fs["eyes"], "brows": fs["brows"]}
@@ -203,7 +205,7 @@ def compile_production(prod: Production, shots: list[Shot], audio: dict[str, dic
     # ---------------------------------------------------------------- state timeline (global, per frame)
     timeline = state_timeline(prod, all_events, total)
     # ---------------------------------------------------------------- audio clips + caption words
-    clips, words = [], []
+    clips, words, fxs, pops = [], [], [], []
     for cs in compiled:
         for lt in cs.lines:
             words += [{"text": w["text"], "start": cs.global_start + w["start"], "end": cs.global_start + w["end"],
@@ -216,13 +218,22 @@ def compile_production(prod: Production, shots: list[Shot], audio: dict[str, dic
                 if ef["type"] == "play_sound":
                     clips.append({"stem": "sfx", "sound": ef["sound"], "gain_db": ef["gain_db"],
                                   "at_sample": (cs.global_start + e["frame"]) * spf, "event": e["id"]})
+                elif ef["type"] == "fx":
+                    fxs.append({"shot": cs.id, "frame": e["frame"], "global_frame": cs.global_start + e["frame"],
+                                "fx": ef["fx"], "actor": ef["actor"], "frames": ef["frames"] or 24,
+                                "size": ef["size"], "event": e["id"]})
+                elif ef["type"] == "caption":
+                    gf = cs.global_start + e["frame"]
+                    pops.append({"start": gf, "end": gf + (ef["frames"] or 18), "text": ef["text"],
+                                 "color": ef["color"], "event": e["id"]})
     result = {"schema_version": 1, "production": prod.id, "mode": mode, "fps": fps, "total_frames": total,
               "shots": [{"id": c.id, "global_start": c.global_start, "frames": c.frames,
                          "frame_start": c.spec["frame_start"], "spec_hash": hash_obj(c.spec),
                          "lines": [{"id": l.id, "speaker": l.speaker, "text": l.text, "start": l.start, "frames": l.frames,
                                     "clip_key": (l.clip or {}).get("key")} for l in c.lines],
                          "events": c.events, "snapshot_in": c.state_snapshot_in} for c in compiled],
-              "state_timeline": timeline, "audio_clips": clips, "caption_words": words}
+              "state_timeline": timeline, "audio_clips": clips, "caption_words": words,
+              "fx": fxs, "pop_captions": pops}
     return {"timeline": result, "specs": {c.id: c.spec for c in compiled}}
 
 

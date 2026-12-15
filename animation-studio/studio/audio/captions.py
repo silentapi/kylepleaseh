@@ -40,6 +40,19 @@ class CaptionStyle:
     max_chars: int = 22
     highlight_scale: int = 112
     uppercase: bool = True
+    mode: str = "phrase"      # "phrase" (karaoke highlight) or "pop" (one word at a time, mid-frame, scale-in)
+    pop_y: float = 0.56       # pop mode: word centre as a fraction of frame height
+    pop_ms: int = 90          # scale-in duration
+    sfx_size: int = 150
+    sfx_y: float = 0.40
+
+
+SFX_COLORS = {"yellow": "FFD60A", "white": "FFFFFF", "green": "7CE03A", "red": "FF3B3B"}
+
+
+def pop_style(**kw) -> CaptionStyle:
+    """TikTok-style: one big word at a time in the middle of the frame."""
+    return CaptionStyle(**{"size": 96, "outline_w": 9, "shadow": 4, "max_words": 1, "mode": "pop", **kw})
 
 
 def _bgr(rgb_hex: str) -> str:
@@ -98,7 +111,8 @@ def build_events(words: list[Word], st: CaptionStyle, hold_frames: int = 6) -> l
     return events
 
 
-def to_ass(events: list[dict], st: CaptionStyle, width: int, height: int, fps: int) -> str:
+def to_ass(events: list[dict], st: CaptionStyle, width: int, height: int, fps: int,
+           pops: list[dict] | None = None) -> str:
     hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
@@ -110,12 +124,25 @@ YCbCr Matrix: TV.709
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{st.font},{st.size},&H00{_bgr(st.primary)},&H00{_bgr(st.highlight)},&H00{_bgr(st.outline)},&H80000000,0,0,0,0,100,100,2,0,1,{st.outline_w},{st.shadow},2,{st.margin_lr},{st.margin_lr},{st.margin_v},1
+Style: Sfx,{st.font},{st.sfx_size},&H00{_bgr(SFX_COLORS["yellow"])},&H00FFFFFF,&H00{_bgr(st.outline)},&H80000000,0,0,0,0,100,100,4,0,1,{st.outline_w + 3},{st.shadow + 2},5,40,40,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
+    for p in pops or []:  # SFX words (layer 1, above speech): overshoot pop-in, slight tilt
+        t = escape_ass(p["text"].upper())
+        c = SFX_COLORS.get(p.get("color", "yellow"), SFX_COLORS["yellow"])
+        tag = (f"{{\\pos({width // 2},{int(height * st.sfx_y)})\\frz{p.get('tilt', 6)}\\c&H{_bgr(c)}&"
+               f"\\fscx30\\fscy30\\t(0,110,\\fscx125\\fscy125)\\t(110,200,\\fscx100\\fscy100)}}")
+        lines.append(f"Dialogue: 1,{_ts(_cs(p['start'], fps))},{_ts(_cs(p['end'], fps))},Sfx,,0,0,0,,{tag}{t}")
     for e in events:
+        if st.mode == "pop":
+            t = escape_ass(e["words"][e["active"]].upper() if st.uppercase else e["words"][e["active"]])
+            tag = (f"{{\\an5\\pos({width // 2},{int(height * st.pop_y)})\\fscx135\\fscy135"
+                   f"\\t(0,{st.pop_ms},\\fscx100\\fscy100)}}")
+            lines.append(f"Dialogue: 0,{_ts(_cs(e['start'], fps))},{_ts(_cs(e['end'], fps))},Cap,,0,0,0,,{tag}{t}")
+            continue
         runs = []
         for i, w in enumerate(e["words"]):
             t = escape_ass(w.upper() if st.uppercase else w)
@@ -142,11 +169,11 @@ def to_srt(words: list[Word], st: CaptionStyle, fps: int) -> str:
 
 
 def write_captions(words: list[Word], out_dir: Path, width: int, height: int, fps: int,
-                   st: CaptionStyle | None = None) -> dict:
+                   st: CaptionStyle | None = None, pops: list[dict] | None = None) -> dict:
     st = st or CaptionStyle()
     ev = build_events(words, st)
     out_dir.mkdir(parents=True, exist_ok=True)
-    atomic_write_bytes(out_dir / "captions.ass", to_ass(ev, st, width, height, fps).encode("utf-8"))
+    atomic_write_bytes(out_dir / "captions.ass", to_ass(ev, st, width, height, fps, pops).encode("utf-8"))
     atomic_write_bytes(out_dir / "captions.srt", to_srt(words, st, fps).encode("utf-8"))
     atomic_write_json(out_dir / "captions_timing.json", {"fps": fps, "events": ev,
                                                           "words": [w.__dict__ for w in words], "style": st.__dict__})
