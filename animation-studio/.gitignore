@@ -1,0 +1,9 @@
+.cache/
+__pycache__/
+*.egg-info/
+productions/*/renders/
+productions/*/previews/*.mp4
+productions/*/output/*.mp4
+productions/*/audio/**/*.wav
+.env
+secrets/

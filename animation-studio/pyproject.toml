@@ -1,0 +1,23 @@
+[project]
+name = "studio"
+version = "0.1.0"
+description = "AI-directed block animation studio (headless Blender pipeline)"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.14,<3", "typer>=0.29,<1", "PyYAML>=6.0,<7", "pillow>=13,<14", "numpy>=2.5,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=9.2,<10", "hypothesis>=6.173,<7"]
+
+[project.scripts]
+studio = "studio.cli.main:app"
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["studio*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["blender: needs the pinned Blender binary (slow)"]
