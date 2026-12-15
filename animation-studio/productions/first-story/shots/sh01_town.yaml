@@ -1,20 +1,61 @@
 schema_version: 1
 id: sh01_town
-location: high_street
-purpose: "establishing: Little Harrow high street; numbers over every head"
-min_frames: 140
+location: street
+purpose: 'hook: the world and its numbers'
+min_frames: 45
+tail: 10
 actors:
-  - {id: baker, start: {loc: [-4.5, 1.4, 0.0], yaw_deg: 90}}
-  - {id: kid, start: {loc: [4.2, 2.4, 0.0], yaw_deg: -90}}
-  - {id: holt, start: {loc: [2.6, 3.4, 0.0], yaw_deg: 10}}
-  - {id: dobbs, start: {loc: [-2.2, 3.3, 0.0], yaw_deg: -15}}
+- id: bunt
+  start:
+    loc: [2.3, 1.1, 0.0]
+    yaw_deg: 80
+- id: gus
+  start:
+    loc: [7.1, 0.8, 0.0]
+    yaw_deg: -90
+- id: rio
+  start:
+    loc: [4.8, 1.5, 0.0]
+    yaw_deg: 10
+- id: nana
+  start:
+    loc: [3.6, 0.4, 0.0]
+    yaw_deg: 20
 lines:
-  - {id: n1, speaker: narrator, text: "In the town of Little Harrow, every citizen carries a number.", at: 14}
+- {id: n1, speaker: narrator, text: 'In my town, everybody has a number over their head.', at: 6}
 actions:
-  - {id: wb, actor: baker, action: walk_to, start: 0, duration: 130, params: {target: [-0.4, 1.4, 0.0]}}
-  - {id: wk, actor: kid, action: walk_to, start: 10, duration: 110, params: {target: [1.4, 2.0, 0.0]}}
-  - {id: lh, actor: holt, action: look_at, start: 40, duration: 60, params: {target: [1.4, 2.0, 1.2]}}
-ambience: street_ambience
-camera: {preset: establishing, eye: [0.4, -8.0, 2.6], eye_end: [0.2, -6.8, 2.3], target: [0.0, 2.4, 1.8], target_end: [0.0, 2.2, 1.7], lens: 26, purpose: "establish the street and the numbers"}
+- id: w1
+  actor: bunt
+  action: walk_to
+  start: 0
+  duration: 70
+  params:
+    target: [3.9, 1.0, 0]
+- id: w2
+  actor: gus
+  action: walk_to
+  start: 0
+  duration: 70
+  params:
+    target: [5.7, 0.8, 0]
+events: []
+camera:
+  preset: custom
+  eye: [4.5, -6.2, 1.5]
+  target: [4.5, 1.0, 2.0]
+  lens: 24
+  purpose: wide street, slow push
+  eye_end: [4.5, -5.0, 1.45]
+  dof_fstop: 4.0
 lights:
-  - {id: fill, type: AREA, loc: [0.0, -7.0, 4.5], target: [0.0, 2.0, 1.4], energy: 260, color: [0.85, 0.9, 1.0], size: 6}
+- id: fill
+  type: AREA
+  loc: [2.25, -7.7, 2.5]
+  target: [4.5, 1.0, 1.3]
+  energy: 220
+  color: [1.0, 0.95, 0.9]
+  size: 4
+world_color: [0.42, 0.62, 1.0]
+world_strength: 0.9
+labels_visible: true
+ambience: street_ambience

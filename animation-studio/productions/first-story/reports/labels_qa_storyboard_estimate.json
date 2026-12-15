@@ -1,97 +1,135 @@
 {
   "issues": [
     {
-      "dy": 35.7,
-      "frame": 91,
+      "dy": 44.0,
+      "frame": 41,
       "issue": "raised to avoid label overlap",
-      "label": "holt.count",
+      "label": "bunt.count",
       "shot": "sh01_town"
     },
     {
-      "dy": 37.8,
-      "frame": 91,
+      "dy": 48.0,
+      "frame": 613,
       "issue": "raised to avoid label overlap",
-      "label": "dobbs.count",
-      "shot": "sh01_town"
+      "label": "gus.count",
+      "shot": "sh06_stare"
     },
     {
       "bbox": [
-        -178.5669364190088,
-        371.52744447037554,
-        -36.56693641900881,
-        443.52744447037554
+        -141,
+        392,
+        10,
+        462
       ],
-      "frame": 497,
-      "issue": "off-screen",
-      "label": "baker.count",
-      "shot": "sh03_residents"
-    },
-    {
-      "bbox": [
-        456.5126734062459,
-        395.3862835699462,
-        546.5126734062459,
-        435.3862835699462
-      ],
-      "frame": 633,
+      "frame": 1138,
       "issue": "clipped by frame edge",
-      "label": "holt.count",
-      "shot": "sh04_walter"
+      "label": "dot.count",
+      "shot": "sh12_festival"
     },
     {
-      "dy": 58.2,
-      "frame": 633,
+      "bbox": [
+        567,
+        398,
+        642,
+        462
+      ],
+      "frame": 1138,
+      "issue": "off-screen",
+      "label": "pip.count",
+      "shot": "sh12_festival"
+    },
+    {
+      "dy": 73.0,
+      "frame": 1138,
       "issue": "raised to avoid label overlap",
-      "label": "dobbs.count",
-      "shot": "sh04_walter"
+      "label": "bunt.count",
+      "shot": "sh12_festival"
     },
     {
       "bbox": [
-        -792.6197131577185,
-        100.81379951313562,
-        -737.6197131577185,
-        185.81379951313562
+        -102,
+        345,
+        -4,
+        388
       ],
-      "frame": 964,
+      "frame": 1138,
       "issue": "off-screen",
-      "label": "walter.count",
-      "shot": "sh06_ines_close"
+      "label": "bunt.count",
+      "shot": "sh12_festival"
+    },
+    {
+      "dy": 67.0,
+      "frame": 1138,
+      "issue": "raised to avoid label overlap",
+      "label": "nana.count",
+      "shot": "sh12_festival"
     },
     {
       "bbox": [
-        1355.168311047325,
-        43.83375149061493,
-        1539.168311047325,
-        136.83375149061493
+        538,
+        351,
+        648,
+        394
       ],
-      "frame": 1112,
-      "issue": "off-screen",
-      "label": "ines.count",
-      "shot": "sh07_walter_close"
-    },
-    {
-      "bbox": [
-        -907.5774590641315,
-        67.01533279237293,
-        -852.5774590641315,
-        152.01533279237293
-      ],
-      "frame": 1179,
-      "issue": "off-screen",
-      "label": "walter.count",
-      "shot": "sh08_ines_react"
-    },
-    {
-      "bbox": [
-        369.5485179526205,
-        256.30452652259385,
-        553.5485179526205,
-        349.30452652259385
-      ],
-      "frame": 1337,
+      "frame": 1138,
       "issue": "clipped by frame edge",
-      "label": "ines.count",
-      "shot": "sh09_gift"
+      "label": "nana.count",
+      "shot": "sh12_festival"
+    },
+    {
+      "bbox": [
+        290,
+        423,
+        509,
+        483
+      ],
+      "frame": 1682,
+      "issue": "overlaps caption zone",
+      "label": "pip.count",
+      "shot": "sh19_compare"
+    },
+    {
+      "bbox": [
+        7,
+        435,
+        226,
+        493
+      ],
+      "frame": 1682,
+      "issue": "overlaps caption zone",
+      "label": "bigsby.count",
+      "shot": "sh19_compare"
+    },
+    {
+      "dy": 88.0,
+      "frame": 1752,
+      "issue": "raised to avoid label overlap",
+      "label": "bunt.count",
+      "shot": "sh20_cheer"
+    },
+    {
+      "bbox": [
+        -9,
+        351,
+        64,
+        384
+      ],
+      "frame": 1752,
+      "issue": "clipped by frame edge",
+      "label": "bunt.count",
+      "shot": "sh20_cheer"
+    },
+    {
+      "bbox": [
+        471,
+        440,
+        553,
+        472
+      ],
+      "frame": 1752,
+      "issue": "clipped by frame edge",
+      "label": "nana.count",
+      "shot": "sh20_cheer"
     }
   ]
 }

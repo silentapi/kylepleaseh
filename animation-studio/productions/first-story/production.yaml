@@ -1,54 +1,65 @@
 schema_version: 1
 id: first-story
-title: "Saving It"
-seed: 2026
-world: {town: "Little Harrow", palette: sunny_town}
-narrator: {provider: kokoro, voice: bm_george}
+title: "HUSS"
+seed: 2027
+world: {town: "Puffington", palette: candy_town}
+narrator: {provider: kokoro, voice: am_eric, settings: {speed: 1.12}}
+render: {view_transform: Standard, look: "None", exposure: 0.0, label_style: pill, caption_style: pop}
 cast:
-  - id: walter
-    name: Walter Pim
-    appearance: {skin: [0.93, 0.76, 0.60], shirt: [0.80, 0.60, 0.20], pants: [0.30, 0.22, 0.14], shoes: [0.12, 0.08, 0.06],
-                 hair: {style: flat, color: [0.24, 0.15, 0.08]}}
-    voice: {provider: kokoro, voice: am_michael}
+  - id: pip
+    name: Pip
+    appearance: {skin: [1.0, 0.80, 0.22], shirt: [1.0, 0.30, 0.02], pants: [0.10, 0.20, 0.60], shoes: [0.95, 0.95, 0.95],
+                 hair: {style: spiky, color: [0.05, 0.75, 0.95]}, accessories: [glasses], accessory_color: [0.90, 0.10, 0.15]}
+    voice: {provider: kokoro, voice: am_eric, settings: {speed: 1.12}}
     initial_state: {count: 0}
-    labels: [{key: count, format: "{:,}"}]
-  - id: ines
-    name: Ines Marrow
-    appearance: {skin: [0.55, 0.36, 0.24], shirt: [0.08, 0.52, 0.52], pants: [0.12, 0.14, 0.28], shoes: [0.55, 0.12, 0.12],
-                 hair: {style: cap, color: [0.05, 0.04, 0.04]}}
-    voice: {provider: kokoro, voice: af_heart}
-    initial_state: {count: 6004}
-    labels: [{key: count, format: "{:,}"}]
-  - id: dobbs
-    name: Mr. Dobbs
-    appearance: {skin: [0.95, 0.80, 0.68], shirt: [0.24, 0.26, 0.30], pants: [0.16, 0.17, 0.20], shoes: [0.05, 0.05, 0.05],
-                 arms: shirt, hair: {style: tophat, color: [0.06, 0.06, 0.07]}}
-    initial_state: {count: 2311}
-    labels: [{key: count, format: "{:,}"}]
-  - id: baker
-    name: The Baker
-    appearance: {skin: [0.85, 0.62, 0.45], shirt: [0.94, 0.92, 0.86], pants: [0.45, 0.40, 0.36], shoes: [0.2, 0.15, 0.1],
-                 hair: {style: flat, color: [0.62, 0.45, 0.25]}}
-    initial_state: {count: 9870}
-    labels: [{key: count, format: "{:,}"}]
-  - id: holt
-    name: Grandmother Holt
-    appearance: {skin: [0.90, 0.74, 0.64], shirt: [0.46, 0.24, 0.56], pants: [0.25, 0.20, 0.30], shoes: [0.3, 0.1, 0.2],
-                 arms: shirt, hair: {style: flat, color: [0.82, 0.82, 0.84]}}
+    labels: &badge [{key: count, format: "{:,}", roll_frames: 36,
+                     tones: [{max: 0, fill: red}, {min: 1000000, fill: gold}, {min: 10000, fill: green}]}]
+  - id: dot
+    name: Dot
+    appearance: {skin: [1.0, 0.80, 0.22], shirt: [0.55, 0.25, 1.0], pants: [0.20, 0.75, 0.90], shoes: [1.0, 0.85, 0.10],
+                 hair: {style: bun, color: [0.95, 0.40, 0.10]}, accessories: [headphones],
+                 accessory_color: [0.98, 0.98, 0.98], accessory_color2: [0.10, 0.80, 0.40]}
+    voice: {provider: kokoro, voice: af_sky, settings: {speed: 1.1}}
+    initial_state: {count: 3310}
+    labels: *badge
+  - id: bigsby
+    name: Mayor Bigsby
+    appearance: {skin: [0.95, 0.78, 0.62], shirt: [0.08, 0.55, 0.20], pants: [0.08, 0.30, 0.12], shoes: [0.05, 0.05, 0.05],
+                 arms: shirt, hair: {style: tophat, color: [0.06, 0.06, 0.07]}, accessories: [bowtie],
+                 accessory_color2: [1.0, 0.80, 0.05]}
+    voice: {provider: kokoro, voice: am_fenrir, settings: {speed: 1.05}}
+    initial_state: {count: 1000000}
+    labels: *badge
+  - id: bunt
+    name: Mrs. Bunt
+    appearance: {skin: [0.62, 0.42, 0.28], shirt: [1.0, 0.30, 0.60], pants: [0.98, 0.98, 0.96], shoes: [1.0, 0.30, 0.60],
+                 hair: {style: long, color: [0.08, 0.05, 0.04]}}
+    initial_state: {count: 4201}
+    labels: *badge
+  - id: gus
+    name: Gus
+    appearance: {skin: [0.85, 0.62, 0.45], shirt: [0.15, 0.35, 0.85], pants: [0.10, 0.18, 0.45], shoes: [0.10, 0.08, 0.06],
+                 arms: shirt, hair: {style: cap, color: [0.15, 0.35, 0.85]}}
+    initial_state: {count: 77005}
+    labels: *badge
+  - id: rio
+    name: Rio
+    appearance: {skin: [0.45, 0.30, 0.20], shirt: [0.55, 0.95, 0.10], pants: [0.15, 0.15, 0.20], shoes: [1.0, 0.25, 0.20],
+                 arms: shirt, hair: {style: afro, color: [0.10, 0.07, 0.05]}}
+    initial_state: {count: 12880}
+    labels: *badge
+  - id: nana
+    name: Nana Pell
+    appearance: {skin: [0.95, 0.80, 0.70], shirt: [0.70, 0.55, 0.95], pants: [0.40, 0.30, 0.55], shoes: [0.95, 0.40, 0.60],
+                 arms: shirt, hair: {style: swoop, color: [0.95, 0.95, 0.97]}, accessories: [glasses],
+                 accessory_color: [0.95, 0.75, 0.10]}
     initial_state: {count: 88413}
-    labels: [{key: count, format: "{:,}"}]
-  - id: kid
-    name: The Kid
-    appearance: {skin: [1.0, 0.80, 0.22], shirt: [0.86, 0.18, 0.14], pants: [0.14, 0.24, 0.55], shoes: [0.9, 0.9, 0.9],
-                 hair: {style: cap, color: [0.95, 0.78, 0.30]}}
-    initial_state: {count: 412}
-    labels: [{key: count, format: "{:,}"}]
+    labels: *badge
 locations:
-  - id: high_street
-    module: street
-    params: {palette: sunny_town, time: day, shops: 3, length: 40,
-             signs: [{text: "BAKERY", building_index: 4}, {text: "CAFE", building_index: 5}]}
-  - id: cafe
-    module: room
-    params: {layout: cafe, palette: sunny_town, width: 10, depth: 8, high_tables: [[1.6, 2.45]], daylight: 500}
-music: {generator: solemn_theme, gain_db: -14}
+  - id: street
+    module: suburb
+    params: {palette: candy_town, time: day, length: 60, house_colors: [0, 1, 2, 3, 4, 5, 6]}
+  - id: plaza
+    module: suburb
+    params: {palette: candy_town, time: day, length: 60, plaza: true, house_colors: [3, 0, 5, 1, 4, 2]}
+music: {generator: bouncy_theme, gain_db: -16}

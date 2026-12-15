@@ -1,0 +1,33 @@
+{
+  "attempts": [
+    {
+      "attempt": 0,
+      "cpu_s": 47.57,
+      "elapsed_s": 13.978,
+      "error_class": null,
+      "exit_code": 0,
+      "frame_seconds": [
+        12.97
+      ],
+      "frames": [
+        1449,
+        1449
+      ],
+      "frames_done": 1,
+      "peak_child_rss_mb": 1912.6,
+      "stderr_log": "chunk_01449_01449_a0_1797311824.stderr.log",
+      "stdout_log": "chunk_01449_01449_a0_1797311824.stdout.log",
+      "timed_out": false
+    }
+  ],
+  "failed": [],
+  "manifest": "/home/user/kylepleaseh/animation-studio/productions/first-story/renders/storyboard_estimate/sh10_street_turn/frame_manifest.json",
+  "reasons": {
+    "1449": "stale (scene or profile changed)"
+  },
+  "rendered": [
+    1449
+  ],
+  "skipped_valid": [],
+  "status": "ok"
+}

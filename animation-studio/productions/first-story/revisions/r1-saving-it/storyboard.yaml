@@ -1,0 +1,16 @@
+schema_version: 1
+production: first-story
+premise: "In this town everyone has a number above their head for how many times they've farted."
+logline: "In a town where every lifetime count is public, the only man with a perfect zero explains on a first date that he has been saving it."
+shots:
+  - {shot: sh01_town, purpose: "establish the world and the numbers", est_seconds: 5, beat: "Little Harrow high street; numbers above every head.", still_frame: 90}
+  - {shot: sh02_dobbs, purpose: "prove the rule: a number changes, on cue", est_seconds: 6, beat: "Mr. Dobbs stops, ticks 2,311 -> 2,312, walks on.", still_frame: 72}
+  - {shot: sh03_residents, purpose: "big honest numbers; set the norm", est_seconds: 5, beat: "Baker 9,870, Kid 412, Grandmother Holt 88,413.", still_frame: 120}
+  - {shot: sh04_walter, purpose: "introduce the anomaly", est_seconds: 7, beat: "Walter Pim walks by carrying a gift. Zero. Everyone turns.", still_frame: 110}
+  - {shot: sh05_cafe_two, purpose: "the date; the question", est_seconds: 6, beat: "Ines asks. Walter already knows.", still_frame: 120}
+  - {shot: sh06_ines_close, purpose: "her disbelief", est_seconds: 3, beat: "Not once? Not ever?", still_frame: 30}
+  - {shot: sh07_walter_close, purpose: "the confession", est_seconds: 5, beat: "No. ... I've been saving it.", still_frame: 100}
+  - {shot: sh08_ines_react, purpose: "reaction", est_seconds: 2, beat: "Ines's eyes go wide.", still_frame: 30}
+  - {shot: sh09_gift, purpose: "the gift and the release (climax)", est_seconds: 9, beat: "For someone special. He offers the box; she takes it. Silence. Then: 0 -> 1.", still_frame: 140}
+  - {shot: sh10_street_turn, purpose: "the town heard it", est_seconds: 4, beat: "Outside, everyone turns toward the cafe. Forty-one years.", still_frame: 80}
+  - {shot: sh11_finale, purpose: "payoff", est_seconds: 6, beat: "Worth the wait. Little Harrow still talks about it.", still_frame: 90}

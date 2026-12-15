@@ -1,0 +1,20 @@
+schema_version: 1
+id: sh01_town
+location: high_street
+purpose: "establishing: Little Harrow high street; numbers over every head"
+min_frames: 140
+actors:
+  - {id: baker, start: {loc: [-4.5, 1.4, 0.0], yaw_deg: 90}}
+  - {id: kid, start: {loc: [4.2, 2.4, 0.0], yaw_deg: -90}}
+  - {id: holt, start: {loc: [2.6, 3.4, 0.0], yaw_deg: 10}}
+  - {id: dobbs, start: {loc: [-2.2, 3.3, 0.0], yaw_deg: -15}}
+lines:
+  - {id: n1, speaker: narrator, text: "In the town of Little Harrow, every citizen carries a number.", at: 14}
+actions:
+  - {id: wb, actor: baker, action: walk_to, start: 0, duration: 130, params: {target: [-0.4, 1.4, 0.0]}}
+  - {id: wk, actor: kid, action: walk_to, start: 10, duration: 110, params: {target: [1.4, 2.0, 0.0]}}
+  - {id: lh, actor: holt, action: look_at, start: 40, duration: 60, params: {target: [1.4, 2.0, 1.2]}}
+ambience: street_ambience
+camera: {preset: establishing, eye: [0.4, -8.0, 2.6], eye_end: [0.2, -6.8, 2.3], target: [0.0, 2.4, 1.8], target_end: [0.0, 2.2, 1.7], lens: 26, purpose: "establish the street and the numbers"}
+lights:
+  - {id: fill, type: AREA, loc: [0.0, -7.0, 4.5], target: [0.0, 2.0, 1.4], energy: 260, color: [0.85, 0.9, 1.0], size: 6}

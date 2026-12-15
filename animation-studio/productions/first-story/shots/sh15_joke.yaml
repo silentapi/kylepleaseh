@@ -1,0 +1,49 @@
+schema_version: 1
+id: sh15_joke
+location: plaza
+purpose: the setup
+min_frames: 45
+tail: 10
+actors:
+- id: dot
+  start:
+    loc: [-0.4, 2.4, 0.0]
+    yaw_deg: 45
+- id: pip
+  start:
+    loc: [0.45, 2.6, 0.0]
+    yaw_deg: -40
+lines:
+- {id: d2, speaker: dot, text: 'Hey Pip. What''s brown and sticky?', at: 4}
+actions:
+- id: ln
+  actor: dot
+  action: lean
+  start: 0
+  duration: 10
+  params: {pitch_deg: 6}
+- id: ex
+  actor: dot
+  action: expression
+  start: 0
+  duration: 20
+  params: {brows: raised}
+events: []
+camera:
+  preset: custom
+  eye: [0.05, -0.6, 1.7]
+  target: [0.0, 2.5, 1.85]
+  lens: 34
+  purpose: two-shot, both cheated to camera, Dot leans in
+  dof_fstop: 2.8
+lights:
+- id: fill
+  type: AREA
+  loc: [0.025, -2.1, 2.7]
+  target: [0.0, 2.5, 1.3]
+  energy: 220
+  color: [1.0, 0.95, 0.9]
+  size: 4
+world_color: [0.42, 0.62, 1.0]
+world_strength: 0.9
+labels_visible: true

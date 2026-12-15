@@ -1,0 +1,71 @@
+schema_version: 1
+id: sh20_cheer
+location: plaza
+purpose: the town celebrates
+min_frames: 45
+tail: 10
+actors:
+- id: pip
+  start:
+    loc: [0.0, 3.2, 0.0]
+    yaw_deg: 0
+- id: bunt
+  start:
+    loc: [-2.6, 5.2, 0.0]
+    yaw_deg: 25
+- id: gus
+  start:
+    loc: [-1.2, 5.9, 0.0]
+    yaw_deg: 10
+- id: rio
+  start:
+    loc: [1.2, 5.9, 0.0]
+    yaw_deg: -10
+- id: nana
+  start:
+    loc: [2.6, 5.2, 0.0]
+    yaw_deg: -25
+- id: dot
+  start:
+    loc: [-1.1, 2.7, 0.0]
+    yaw_deg: 20
+lines:
+- {id: n13, speaker: narrator, text: Turns out I wasn't broken. I was saving it., at: 8}
+actions:
+- id: hp
+  actor: pip
+  action: hop
+  start: 4
+  duration: 60
+  params: {hops: 4, height: 0.3}
+- {id: cp, actor: pip, action: cheer, start: 4, duration: 60}
+- {id: c_bunt, actor: bunt, action: cheer, start: 2, duration: 70}
+- {id: c_gus, actor: gus, action: cheer, start: 5, duration: 70}
+- {id: c_rio, actor: rio, action: cheer, start: 8, duration: 70}
+- {id: c_nana, actor: nana, action: cheer, start: 11, duration: 70}
+- {id: c_dot, actor: dot, action: cheer, start: 14, duration: 70}
+events:
+- id: cf
+  at: 2
+  effects:
+  - {type: fx, fx: confetti, actor: pip, frames: 90}
+  - {type: play_sound, sound: cheer, gain_db: -2.0}
+camera:
+  preset: custom
+  eye: [0.0, -1.8, 1.6]
+  target: [0.0, 4.0, 2.0]
+  lens: 24
+  purpose: wide celebration, slow push
+  eye_end: [0.0, -1.0, 1.6]
+  dof_fstop: 5.6
+lights:
+- id: fill
+  type: AREA
+  loc: [0.0, -3.3, 2.6]
+  target: [0.0, 4.0, 1.3]
+  energy: 220
+  color: [1.0, 0.95, 0.9]
+  size: 4
+world_color: [0.42, 0.62, 1.0]
+world_strength: 0.9
+labels_visible: true

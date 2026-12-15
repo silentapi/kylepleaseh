@@ -1,0 +1,9 @@
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+Fra:497 Mem:214.98M (Peak 218.02M) | Time:00:03.22 | Rendering 1 / 16 samples
+Fra:497 Mem:214.98M (Peak 218.02M) | Time:00:13.58 | Rendering 16 / 16 samples
+Saved: '/home/user/kylepleaseh/animation-studio/productions/first-story/renders/storyboard_estimate/sh03_residents/frame_00497.png.partial.png'
+Time: 00:13.73 (Saving: 00:00.13)
+
+FRAME_DONE {"frame": 497, "path": "/home/user/kylepleaseh/animation-studio/productions/first-story/renders/storyboard_estimate/sh03_residents/frame_00497.png", "seconds": 13.866}
+
+Blender quit

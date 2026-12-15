@@ -62,3 +62,15 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   - an upbeat music bed;
   - hero accessories (hair styles, glasses).
 - **Not copied:** the references' characters (purple-hoodie hero, the "Sahur" giant, the rock monster), plots, art and audio. The HUSS sound is re-created by our own synthesizer and TTS, not sampled.
+
+## D-011 — 2026-12-15 — Revision 2 "HUSS": story, voices, sound design
+- Story: Pip, the only kid on zero, fails three times (beans, soda, jumping). At the Huss Festival his sister's joke sets off a triple HUSS that rolls his badge from 0 to 1,000,001, one more than the mayor. Button: "Anyway. Huss you later."
+- Everything in it is original: no money mechanic, mentor, eggs or rock gag, and not the references' sign-off line.
+- Mandatory HUSS (owner): an original synthesized sound effect (`synth.huss`: breath, back vowel, sibilant, 0.28 s apart, from measurements of the reference). The spoken and chanted line uses local Kokoro voices. No reference audio is copied or sampled.
+- Crowd chant: a 9-voice Kokoro phrase, cut at word timings and placed on a 0.42 s grid, plus a synthesized breath layer (`studio/audio/chant.py`). Version 1.5.0 is the best of 6 variants scored by ASR.
+- Voices (all local and free):
+  - narrator and Pip: am_eric at 1.12×;
+  - Dot: af_sky;
+  - Mayor Bigsby: am_fenrir.
+  Voice files are fetched by Kokoro from hexgrad/Kokoro-82M (Apache-2.0).
+- Look: production `render` uses the Standard view transform, pill badges and pop captions. The fx are composited under the badges so the numbers stay readable through clouds.

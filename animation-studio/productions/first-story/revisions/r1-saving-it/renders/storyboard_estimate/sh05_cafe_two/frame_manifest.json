@@ -1,0 +1,32 @@
+{
+  "frames": {
+    "843": {
+      "height": 960,
+      "path": "frame_00843.png",
+      "profile_hash": "d02becb7f9e08e195971037d78d19c397927657d243218b7d4f5b4ad3a48f231",
+      "scene_hash": "a696fe5b9388048ea1468f008733a229e894bd9d24bb38c66742eb83801af0ec",
+      "sha256": "b3580f63100097d21b3917f0cebd17231a6a36edc51fac21261e2a22d072fffd",
+      "width": 540
+    }
+  },
+  "job_id": "first-story.sh05_cafe_two.storyboard",
+  "pattern": "frame_{frame:05d}.png",
+  "profile": {
+    "denoise": true,
+    "eevee": {
+      "shadow_ray_count": 3,
+      "shadow_step_count": 12
+    },
+    "engine": "EEVEE",
+    "exposure": 0.0,
+    "height": 960,
+    "look": "AgX - Punchy",
+    "name": "storyboard",
+    "samples": 16,
+    "seed": 0,
+    "view_transform": "AgX",
+    "width": 540
+  },
+  "profile_hash": "d02becb7f9e08e195971037d78d19c397927657d243218b7d4f5b4ad3a48f231",
+  "scene_hash": "a696fe5b9388048ea1468f008733a229e894bd9d24bb38c66742eb83801af0ec"
+}

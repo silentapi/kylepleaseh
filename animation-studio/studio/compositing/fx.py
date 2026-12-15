@@ -18,7 +18,7 @@ from studio.animation.actions import pose_from_tracks
 from studio.cameras.camera import project
 from studio.characters.rig import TORSO, part_point, socket_world
 
-FX_VERSION = "1.0.0"
+FX_VERSION = "1.1.0"  # 1.1.0: huss cloud billows sideways and shrinks out
 CANDY = [(255, 64, 129), (255, 214, 0), (0, 200, 255), (120, 230, 60), (190, 90, 255), (255, 140, 20)]
 
 
@@ -81,25 +81,29 @@ def draw_fx(img: Image.Image, fx: dict, k: int, spec: dict, seed: int) -> None:
         return
     m = _px_per_m(cam, k, depth, w, h) * fx.get("size", 1.0)
     if kind == "huss_cloud":
-        # puffs burst out sideways/up and swell, then fade over the last 40%
-        fade = 1.0 if t < 0.6 else max(0.0, 1 - (t - 0.6) / 0.4)
+        # puffs billow out to BOTH SIDES of the hips (the actor's body stays visible between them), rise only a
+        # little, swell, then shrink away over the last 35% (fading big translucent discs read as ghost circles)
+        shrink = 1.0 if t < 0.65 else max(0.0, 1 - (t - 0.65) / 0.35)
         for i in range(18):
             delay = rng.uniform(0, 0.25)
-            ang = rng.uniform(-math.pi * 0.95, -math.pi * 0.05) + (math.pi if rng.random() < 0.15 else 0)
-            spd = rng.uniform(0.45, 1.05)
+            side = -1 if i % 2 else 1
+            ang = rng.uniform(-0.55, 0.35)  # radians from horizontal; negative = upward on screen
+            spd = rng.uniform(0.35, 0.95)
             tt = max(0.0, t - delay) / (1 - delay)
             if tt <= 0:
                 continue
-            dist = spd * ease(tt) * m
-            x = px + math.cos(ang) * dist
-            y = py + math.sin(ang) * dist * 0.8 - 0.25 * m * tt
-            r = (0.08 + 0.22 * ease(tt) * rng.uniform(0.7, 1.2)) * m
-            al = int(235 * fade)
+            dist = (0.18 + spd * ease(tt)) * m
+            x = px + side * math.cos(ang) * dist
+            y = py + math.sin(ang) * dist * 0.7 - 0.12 * m * tt
+            r = (0.07 + 0.17 * ease(tt) * rng.uniform(0.7, 1.2)) * m * shrink
+            if r < 1:
+                continue
+            al = 240
             g = rng.choice([(122, 220, 52), (150, 235, 70), (96, 196, 40)])
             d.ellipse((x - r, y - r, x + r, y + r), fill=g + (al,), outline=(40, 110, 20, al), width=max(2, int(r * 0.12)))
             hl = r * 0.35  # highlight blob
             d.ellipse((x - r * 0.45 - hl / 2, y - r * 0.45 - hl / 2, x - r * 0.45 + hl / 2, y - r * 0.45 + hl / 2),
-                      fill=(225, 255, 190, int(al * 0.8)))
+                      fill=(225, 255, 190, 200))
     elif kind == "stink_lines":
         for i in range(3):
             x0 = px + (i - 1) * 0.12 * m

@@ -1,0 +1,33 @@
+{
+  "attempts": [
+    {
+      "attempt": 0,
+      "cpu_s": 87.08,
+      "elapsed_s": 24.282,
+      "error_class": null,
+      "exit_code": 0,
+      "frame_seconds": [
+        23.417
+      ],
+      "frames": [
+        1179,
+        1179
+      ],
+      "frames_done": 1,
+      "peak_child_rss_mb": 1919.6,
+      "stderr_log": "chunk_01179_01179_a0_1797311557.stderr.log",
+      "stdout_log": "chunk_01179_01179_a0_1797311557.stdout.log",
+      "timed_out": false
+    }
+  ],
+  "failed": [],
+  "manifest": "/home/user/kylepleaseh/animation-studio/productions/first-story/renders/storyboard_estimate/sh08_ines_react/frame_manifest.json",
+  "reasons": {
+    "1179": "stale (scene or profile changed)"
+  },
+  "rendered": [
+    1179
+  ],
+  "skipped_valid": [],
+  "status": "ok"
+}

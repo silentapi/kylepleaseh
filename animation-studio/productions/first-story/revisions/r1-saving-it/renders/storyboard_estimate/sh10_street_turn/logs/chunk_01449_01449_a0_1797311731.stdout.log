@@ -1,0 +1,9 @@
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+Fra:1449 Mem:217.22M (Peak 220.29M) | Time:00:03.12 | Rendering 1 / 16 samples
+Fra:1449 Mem:217.22M (Peak 220.29M) | Time:00:13.50 | Rendering 16 / 16 samples
+Saved: '/home/user/kylepleaseh/animation-studio/productions/first-story/renders/storyboard_estimate/sh10_street_turn/frame_01449.png.partial.png'
+Time: 00:13.62 (Saving: 00:00.11)
+
+FRAME_DONE {"frame": 1449, "path": "/home/user/kylepleaseh/animation-studio/productions/first-story/renders/storyboard_estimate/sh10_street_turn/frame_01449.png", "seconds": 13.747}
+
+Blender quit

@@ -1,0 +1,9 @@
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+Fra:843 Mem:90.76M (Peak 91.67M) | Time:00:03.88 | Rendering 1 / 16 samples
+Fra:843 Mem:90.76M (Peak 91.67M) | Time:00:24.06 | Rendering 16 / 16 samples
+Saved: '/home/user/kylepleaseh/animation-studio/productions/first-story/renders/storyboard_estimate/sh05_cafe_two/frame_00843.png.partial.png'
+Time: 00:24.21 (Saving: 00:00.14)
+
+FRAME_DONE {"frame": 843, "path": "/home/user/kylepleaseh/animation-studio/productions/first-story/renders/storyboard_estimate/sh05_cafe_two/frame_00843.png", "seconds": 24.233}
+
+Blender quit

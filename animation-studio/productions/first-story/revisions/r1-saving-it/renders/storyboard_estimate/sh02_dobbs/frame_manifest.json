@@ -1,0 +1,32 @@
+{
+  "frames": {
+    "246": {
+      "height": 960,
+      "path": "frame_00246.png",
+      "profile_hash": "d02becb7f9e08e195971037d78d19c397927657d243218b7d4f5b4ad3a48f231",
+      "scene_hash": "488e8c7bb8a5448dc8a1fa5646fca541d370c53efea9994047d8c63399f727a1",
+      "sha256": "0e50270bb0766bb07c1914e65a276c57b8cb7d17c0bf01b6ca6dc662b385f85b",
+      "width": 540
+    }
+  },
+  "job_id": "first-story.sh02_dobbs.storyboard",
+  "pattern": "frame_{frame:05d}.png",
+  "profile": {
+    "denoise": true,
+    "eevee": {
+      "shadow_ray_count": 3,
+      "shadow_step_count": 12
+    },
+    "engine": "EEVEE",
+    "exposure": 0.0,
+    "height": 960,
+    "look": "AgX - Punchy",
+    "name": "storyboard",
+    "samples": 16,
+    "seed": 0,
+    "view_transform": "AgX",
+    "width": 540
+  },
+  "profile_hash": "d02becb7f9e08e195971037d78d19c397927657d243218b7d4f5b4ad3a48f231",
+  "scene_hash": "488e8c7bb8a5448dc8a1fa5646fca541d370c53efea9994047d8c63399f727a1"
+}

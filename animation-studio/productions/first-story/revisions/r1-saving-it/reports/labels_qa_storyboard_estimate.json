@@ -1,0 +1,97 @@
+{
+  "issues": [
+    {
+      "dy": 35.7,
+      "frame": 91,
+      "issue": "raised to avoid label overlap",
+      "label": "holt.count",
+      "shot": "sh01_town"
+    },
+    {
+      "dy": 37.8,
+      "frame": 91,
+      "issue": "raised to avoid label overlap",
+      "label": "dobbs.count",
+      "shot": "sh01_town"
+    },
+    {
+      "bbox": [
+        -178.5669364190088,
+        371.52744447037554,
+        -36.56693641900881,
+        443.52744447037554
+      ],
+      "frame": 497,
+      "issue": "off-screen",
+      "label": "baker.count",
+      "shot": "sh03_residents"
+    },
+    {
+      "bbox": [
+        456.5126734062459,
+        395.3862835699462,
+        546.5126734062459,
+        435.3862835699462
+      ],
+      "frame": 633,
+      "issue": "clipped by frame edge",
+      "label": "holt.count",
+      "shot": "sh04_walter"
+    },
+    {
+      "dy": 58.2,
+      "frame": 633,
+      "issue": "raised to avoid label overlap",
+      "label": "dobbs.count",
+      "shot": "sh04_walter"
+    },
+    {
+      "bbox": [
+        -792.6197131577185,
+        100.81379951313562,
+        -737.6197131577185,
+        185.81379951313562
+      ],
+      "frame": 964,
+      "issue": "off-screen",
+      "label": "walter.count",
+      "shot": "sh06_ines_close"
+    },
+    {
+      "bbox": [
+        1355.168311047325,
+        43.83375149061493,
+        1539.168311047325,
+        136.83375149061493
+      ],
+      "frame": 1112,
+      "issue": "off-screen",
+      "label": "ines.count",
+      "shot": "sh07_walter_close"
+    },
+    {
+      "bbox": [
+        -907.5774590641315,
+        67.01533279237293,
+        -852.5774590641315,
+        152.01533279237293
+      ],
+      "frame": 1179,
+      "issue": "off-screen",
+      "label": "walter.count",
+      "shot": "sh08_ines_react"
+    },
+    {
+      "bbox": [
+        369.5485179526205,
+        256.30452652259385,
+        553.5485179526205,
+        349.30452652259385
+      ],
+      "frame": 1337,
+      "issue": "clipped by frame edge",
+      "label": "ines.count",
+      "shot": "sh09_gift"
+    }
+  ]
+}

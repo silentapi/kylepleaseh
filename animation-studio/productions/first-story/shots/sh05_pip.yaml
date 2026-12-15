@@ -1,0 +1,44 @@
+schema_version: 1
+id: sh05_pip
+location: street
+purpose: introduce the hero and his problem
+min_frames: 45
+tail: 10
+actors:
+- id: pip
+  start:
+    loc: [18.0, 1.0, 0.0]
+    yaw_deg: 0
+lines:
+- {id: n5, speaker: narrator, text: 'And me? Pip. Zero.', at: 14}
+actions:
+- id: sh
+  actor: pip
+  action: expression
+  start: 0
+  duration: 30
+  params: {eyes: half, brows: skeptical}
+events:
+- id: rs
+  at: 2
+  effects:
+  - {type: play_sound, sound: record_scratch}
+  - {type: camera_shake, strength: 1.0, frames: 8}
+camera:
+  preset: custom
+  eye: [18.2, -2.5, 1.4]
+  target: [18.0, 1.0, 1.75]
+  lens: 32
+  purpose: medium, centred
+  dof_fstop: 2.8
+lights:
+- id: fill
+  type: AREA
+  loc: [9.1, -4.0, 2.5]
+  target: [18.0, 1.0, 1.3]
+  energy: 220
+  color: [1.0, 0.95, 0.9]
+  size: 4
+world_color: [0.42, 0.62, 1.0]
+world_strength: 0.9
+labels_visible: true

@@ -1,0 +1,53 @@
+schema_version: 1
+id: sh07_dot
+location: street
+purpose: the sibling dig
+min_frames: 45
+tail: 10
+actors:
+- id: dot
+  start:
+    loc: [-4.5, 1.0, 0.0]
+    yaw_deg: 0
+lines:
+- {id: d1, speaker: dot, text: Your butt is broken!, at: 6}
+actions:
+- id: pt
+  actor: dot
+  action: point
+  start: 2
+  duration: 30
+  params: {target: pip}
+- id: lg
+  actor: dot
+  action: expression
+  start: 0
+  duration: 30
+  params: {eyes: squint, brows: raised}
+- id: hp
+  actor: dot
+  action: hop
+  start: {line: d1, word: -1, edge: end, offset: 0}
+  duration: 12
+  params: {hops: 1, height: 0.15}
+events: []
+camera:
+  preset: custom
+  eye: [-4.8, -2.4, 1.5]
+  target: [-4.5, 1.0, 1.8]
+  lens: 34
+  purpose: medium on Dot
+  dof_fstop: 2.8
+lights:
+- id: fill
+  type: AREA
+  loc: [-2.4, -3.9, 2.5]
+  target: [-4.5, 1.0, 1.3]
+  energy: 220
+  color: [1.0, 0.95, 0.9]
+  size: 4
+world_color: [0.42, 0.62, 1.0]
+world_strength: 0.9
+labels_visible: true
+markers:
+  pip: [-3.0, -1.5, 1.4]

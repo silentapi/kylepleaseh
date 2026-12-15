@@ -1,0 +1,32 @@
+{
+  "frames": {
+    "1569": {
+      "height": 960,
+      "path": "frame_01569.png",
+      "profile_hash": "d02becb7f9e08e195971037d78d19c397927657d243218b7d4f5b4ad3a48f231",
+      "scene_hash": "7e3c1a1e4960bee150a4e918c3189e6e3f8d8f4d8d55134580c456e65b23ca53",
+      "sha256": "1bb73c9d2f84aa045adc0e1f936b7feb3863cc975bbbfc10c5c0785bcdd8275c",
+      "width": 540
+    }
+  },
+  "job_id": "first-story.sh11_finale.storyboard",
+  "pattern": "frame_{frame:05d}.png",
+  "profile": {
+    "denoise": true,
+    "eevee": {
+      "shadow_ray_count": 3,
+      "shadow_step_count": 12
+    },
+    "engine": "EEVEE",
+    "exposure": 0.0,
+    "height": 960,
+    "look": "AgX - Punchy",
+    "name": "storyboard",
+    "samples": 16,
+    "seed": 0,
+    "view_transform": "AgX",
+    "width": 540
+  },
+  "profile_hash": "d02becb7f9e08e195971037d78d19c397927657d243218b7d4f5b4ad3a48f231",
+  "scene_hash": "7e3c1a1e4960bee150a4e918c3189e6e3f8d8f4d8d55134580c456e65b23ca53"
+}

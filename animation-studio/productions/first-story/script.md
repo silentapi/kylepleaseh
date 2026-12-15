@@ -1,86 +1,56 @@
-# Saving It
+# HUSS — script, revision 2
 
-**Status:** DRAFT. Awaiting owner approval of the script and storyboard. No voices have been generated and no film frames rendered; only the storyboard stills exist.
-**Board note:** the board splits beats 6 and 8 into 11 shots: reaction close-up sh08, and the gift and release together in sh09.
-**Premise (BRIEF.md):** In this town everyone has a number above their head for how many times they've farted.
-**Logline:** In a town where every lifetime count is public, the only man with a perfect zero explains on a first date that he has been saving it.
-**Runtime:** about 57 s by the storyboard estimate (final timing follows the real voice takes), vertical 1080×1920.
-**Tone:** deadpan. The narration is a solemn civic documentary and never winks. The characters play everything straight.
+**Premise (BRIEF):** In this town everyone has a number above their head for how many times they've farted.
 
----
+**Logline:** In a town where everyone's lifetime fart count floats over their head (and a big number makes
+you cool), the only kid stuck on zero gets one shot at the Huss Festival, and it turns out he's been saving it.
+
+**Style (D-010, owner direction):** silly, fast and colourful. Candy-coloured suburb, pill badges over every
+head (red at zero, green at 10,000 and up, gold at a million), one-word pop captions mid-frame, a yellow
+**HUSS!** on every huss, green huss clouds, a bouncy music bed, cuts every 1.5 to 3 s, and a first-person,
+upbeat, deadpan narrator (Pip). The **HUSS** sound effect and the **"HUSS! HUSS! HUSS!"** line are mandatory
+and come back three times: the rule (sh02), the festival chant (sh12) and the payoff (sh18).
+
+**Revision 1** ("Saving It", a quiet café date) was not approved; it is kept under `revisions/r1-saving-it/`.
 
 ## Cast
-| Character | Count | Who they are | Voice (local Kokoro) |
+| id | name | look | starting count |
 |---|---|---|---|
-| Narrator | none | grave, unhurried, British | bm_george |
-| Walter Pim | **0** | 41 years old, buttoned-up, gentle; carries a small gift box | am_michael |
-| Ines Marrow | 6,004 | his date: warm, direct, curious | af_heart |
-| Mr. Dobbs | 2,311 | top hat; ticks up in public without breaking stride | none |
-| Baker | 9,870 | flour-white shirt | none |
-| Grandmother Holt | 88,413 | holds the town record and is not ashamed | none |
-| Kid | 412 | small for the role | none |
+| pip | Pip (narrator, hero) | orange tee, spiky cyan hair, red glasses | **0** |
+| dot | Dot, his big sister | purple top, orange bun, headphones | 3,310 |
+| bigsby | Mayor Bigsby | green suit, top hat, gold bowtie | **1,000,000** |
+| bunt | Mrs. Bunt, neighbour | pink dress, long black hair | 4,201 |
+| gus | Gus the mail carrier | blue uniform, cap | 77,005 |
+| rio | Rio, teen next door | lime hoodie, afro | 12,880 |
+| nana | Nana Pell | lilac cardigan, white swoop | 88,413 |
 
-## Script
+## Beats
+| shot | what you see | sound / words |
+|---|---|---|
+| sh01_town | Wide candy street, neighbours strolling, a badge over every head. | PIP (V.O.): "In my town, everybody has a number over their head." |
+| sh02_bunt | Mrs. Bunt stops, wiggles. Green cloud. **HUSS!** Her badge ticks 4,201 → 4,202. | HUSS sfx. PIP: "Every time you huss, it goes up." |
+| sh03_lineup | Rio, Gus and Nana, chests out, green badges. Rio hops. | PIP: "Huss means fart. And here, bigger is cooler." |
+| sh04_mayor | Town plaza. Mayor Bigsby, gold badge **1,000,000**, sparkles, confetti. | PIP: "Mayor Bigsby? One million. Legend." |
+| sh05_pip | Pip on the sidewalk. Red badge: **0**. | Record scratch. PIP: "And me? Pip. Zero." |
+| sh06_stare | The neighbours turn and stare at Pip. | Gasp. PIP: "Not one huss. Ever." |
+| sh07_dot | Dot points and laughs. | DOT: "Your butt is broken!" |
+| sh08_beans | Pip strains, wiggling. Stink lines... nothing. Badge stays 0. | PIP: "So I tried beans." |
+| sh09_soda | Pip burps. White **BURP**. Badge stays 0. | Burp. PIP: "Soda. Burps don't count." |
+| sh10_jump | Pip bounces three times. Boing, boing, boing. Still 0. | PIP: "Jumping jacks. Nothing." |
+| sh11_sad | High angle, Pip alone on the curb, sad. | PIP: "Then came the Huss Festival." |
+| sh12_festival | Plaza packed, bunting. Everyone cheers and chants; clouds pop, badges tick. | Crowd chant **"HUSS! HUSS! HUSS! HUSS!"** with a yellow **HUSS!** on each beat. |
+| sh13_call | The mayor points straight at Pip. | BIGSBY: "And now... the kid with ZERO!" |
+| sh14_watch | Close on Pip, eyes wide. | PIP: "Everybody was watching." |
+| sh15_joke | Dot leans in. | DOT: "Hey Pip. What's brown and sticky?" |
+| sh16_what | Pip, confused. | PIP: "What?" |
+| sh17_stick | Dot, deadpan. | DOT: "A stick." |
+| sh18_payoff | Pip cracks up, and then: **HUSS! HUSS! HUSS!** Giant clouds, camera shake, his badge rolls 0 → **1,000,001**. | PIP: "HUSS! HUSS! HUSS!" + HUSS sfx ×3 + slot roll. |
+| sh19_compare | Two-shot: the mayor's gold 1,000,000 beside Pip's gold 1,000,001. Mayor's jaw drops. | PIP: "One million... and one." |
+| sh20_cheer | The crowd cheers, confetti, Pip bounces. | Cheer. PIP: "Turns out I wasn't broken. I was saving it." |
+| sh21_button | Pip to camera, a tiny cloud puffs. 1,000,002. | PIP: "Anyway. Huss you later." Small HUSS. |
 
-**1. EXT. HIGH STREET — DAY (wide)**
-A tidy little high street. Townsfolk walk; a number floats above every head.
-> NARRATOR: In the town of Little Harrow, every citizen carries a number.
-
-**2. EXT. HIGH STREET — DAY (medium)**
-Mr. Dobbs walks into frame and stops. A short, polite *pfft*. His number pops from **2,311** to **2,312**. He looks straight ahead and walks on.
-> NARRATOR: It counts one thing. It has never been wrong.
-
-**3. EXT. HIGH STREET — DAY (slow push past three residents)**
-The Baker at 9,870. The Kid at 412. Grandmother Holt at **88,413**, standing proud.
-> NARRATOR: Most numbers here are large. Honest. Earned.
-
-**4. EXT. HIGH STREET — DAY (wide)**
-Walter Pim walks down the pavement carrying a small gift box. Above his head: **0**. Everyone he passes turns to look.
-> NARRATOR: Except one. Walter Pim. Forty-one years old.
-> NARRATOR: Zero.
-
-**5. INT. CAFÉ — DAY (two-shot at a standing table)**
-Walter and Ines stand at a small standing table. The gift box sits between them.
-> INES: Can I ask you something?
-> WALTER: You want to know about the zero.
-
-**6. INT. CAFÉ — CLOSE ON INES, THEN WALTER**
-> INES: Not once? Not ever?
-> WALTER: No.
-Beat.
-> WALTER: I've been saving it.
-
-Ines's eyes go wide.
-
-**7. INT. CAFÉ — TWO-SHOT (board shot 9)**
-He lifts the gift box from the table and offers it to her. She takes it and sets it down in front of her.
-> WALTER: For someone special.
-
-**8. INT. CAFÉ — TWO-SHOT**
-Silence. Then a long, deep, structural sound (heavy *fart* SFX, a rumble, cups rattling). Walter's number pops **0 → 1**. He stays perfectly composed. Ines stays very still.
-
-**9. EXT. HIGH STREET — DAY (wide, café front)**
-Every resident outside turns toward the café. Grandmother Holt slowly lifts her head.
-> NARRATOR: Forty-one years.
-
-**10. INT. CAFÉ — CLOSE ON INES**
-She looks at the box, then at him.
-> INES: …Worth the wait.
-> NARRATOR: Little Harrow still talks about it.
-
-*Solemn theme rises; out.*
-
----
-
-## Required elements, by beat
-- **Several characters:** 7 on screen.
-- **Movement:** walks in shots 2 and 4; turns and looks in shots 4 and 9.
-- **Prop interaction:** Walter carries the gift box (shot 4). In the café he lifts it and hands it to Ines, who sets it down (shot 9 on the board).
-- **Visible counters with synchronized changes:**
-  - Dobbs 2,311 → 2,312, on the SFX frame (shot 2);
-  - Walter 0 → 1, the climax (shot 8).
-- **Narration and dialogue:** narrator, Walter and Ines.
-- **Facial visemes:** Rhubarb-driven lip sync on the speaking close-ups (shots 5–7 and 10).
-- **Cinematic cuts:** wide, medium, push, two-shot, close-ups, cutaway.
-- **Captions:** word-highlighted.
-- **Effects, ambience and music:** SFX, street and café ambience, solemn theme.
+## Originality notes
+Pip, Dot, Mayor Bigsby and the neighbours are new characters. The festival, the beans/soda/jumping attempts,
+the joke payoff and the closing pun are invented for this film. The references' characters, money mechanic,
+mentor scenes, specific gags and sign-off line are not used. "What's brown and sticky? A stick." is a
+traditional public-domain riddle.

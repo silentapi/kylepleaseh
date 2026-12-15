@@ -1,0 +1,33 @@
+{
+  "attempts": [
+    {
+      "attempt": 0,
+      "cpu_s": 46.66,
+      "elapsed_s": 14.416,
+      "error_class": null,
+      "exit_code": 0,
+      "frame_seconds": [
+        13.128
+      ],
+      "frames": [
+        91,
+        91
+      ],
+      "frames_done": 1,
+      "peak_child_rss_mb": 1912.9,
+      "stderr_log": "chunk_00091_00091_a0_1797311134.stderr.log",
+      "stdout_log": "chunk_00091_00091_a0_1797311134.stdout.log",
+      "timed_out": false
+    }
+  ],
+  "failed": [],
+  "manifest": "/home/user/kylepleaseh/animation-studio/productions/first-story/renders/storyboard_estimate/sh01_town/frame_manifest.json",
+  "reasons": {
+    "91": "missing"
+  },
+  "rendered": [
+    91
+  ],
+  "skipped_valid": [],
+  "status": "ok"
+}

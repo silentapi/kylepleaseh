@@ -1,0 +1,39 @@
+schema_version: 1
+id: sh16_what
+location: plaza
+purpose: beat
+min_frames: 30
+tail: 10
+actors:
+- id: pip
+  start:
+    loc: [0.0, 2.6, 0.0]
+    yaw_deg: -15
+lines:
+- {id: p1, speaker: pip, text: 'What?', at: 4}
+actions:
+- id: ex
+  actor: pip
+  action: expression
+  start: 0
+  duration: 20
+  params: {brows: skeptical}
+events: []
+camera:
+  preset: custom
+  eye: [0.3, 0.5, 1.75]
+  target: [0.0, 2.6, 1.82]
+  lens: 44
+  purpose: close on Pip
+  dof_fstop: 2.0
+lights:
+- id: fill
+  type: AREA
+  loc: [0.15, -1.0, 2.75]
+  target: [0.0, 2.6, 1.3]
+  energy: 220
+  color: [1.0, 0.95, 0.9]
+  size: 4
+world_color: [0.42, 0.62, 1.0]
+world_strength: 0.9
+labels_visible: true

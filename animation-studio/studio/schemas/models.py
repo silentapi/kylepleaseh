@@ -170,7 +170,7 @@ class Action(Strict):
     id: ID
     actor: ID
     action: Literal["walk_to", "turn_to", "look_at", "point", "hold", "pose_arm", "expression", "lean", "hop", "wiggle",
-                    "cheer"]
+                    "cheer", "talk"]  # manual talk = held mouth shape, e.g. params {cues: [[0, 30, "D"]]} for a jaw drop
     start: Time
     duration: int = Field(ge=1, le=3600)
     params: dict[str, Any] = {}

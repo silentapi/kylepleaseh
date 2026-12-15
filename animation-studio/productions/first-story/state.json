@@ -54,6 +54,42 @@
       "from": "storyboard_ready",
       "time": "2026-12-15T05:18:03Z",
       "to": "storyboard_ready"
+    },
+    {
+      "evidence": {
+        "reason": "owner style direction D-010: revision 1 (Saving It) not approved; archived at revisions/r1-saving-it",
+        "revision": 2
+      },
+      "from": "storyboard_ready",
+      "time": "2026-12-15T15:16:53Z",
+      "to": "concept"
+    },
+    {
+      "evidence": {
+        "digest": "3dc1c44adef54630581ed76a04784ce9b4fbc8c5a75f5ba63959ba2f55b3b773",
+        "est_seconds": 65.0
+      },
+      "from": "concept",
+      "time": "2026-12-15T15:25:25Z",
+      "to": "storyboard_ready"
+    },
+    {
+      "evidence": {
+        "digest": "d657c96f40bd7c2f994277453e91c97f03e30b70437029e2e4f0b161c7b85677",
+        "est_seconds": 65.0
+      },
+      "from": "storyboard_ready",
+      "time": "2026-12-15T15:32:23Z",
+      "to": "storyboard_ready"
+    },
+    {
+      "evidence": {
+        "digest": "6b37a23373a742ae114e5f85f5a2929a9f39caf4fbcbdd531c9ac19840fbebde",
+        "est_seconds": 65.0
+      },
+      "from": "storyboard_ready",
+      "time": "2026-12-15T15:33:29Z",
+      "to": "storyboard_ready"
     }
   ],
   "stage": "storyboard_ready"

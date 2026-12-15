@@ -1,0 +1,32 @@
+{
+  "frames": {
+    "1449": {
+      "height": 960,
+      "path": "frame_01449.png",
+      "profile_hash": "d02becb7f9e08e195971037d78d19c397927657d243218b7d4f5b4ad3a48f231",
+      "scene_hash": "19120da7976a41898bb32af2a58d364b32ebe7ae09bf25853e29a0afcd96b60d",
+      "sha256": "802d701f5a5270188c1a40953e984dc742107397fcbf360e44987ef94b583761",
+      "width": 540
+    }
+  },
+  "job_id": "first-story.sh10_street_turn.storyboard",
+  "pattern": "frame_{frame:05d}.png",
+  "profile": {
+    "denoise": true,
+    "eevee": {
+      "shadow_ray_count": 3,
+      "shadow_step_count": 12
+    },
+    "engine": "EEVEE",
+    "exposure": 0.0,
+    "height": 960,
+    "look": "AgX - Punchy",
+    "name": "storyboard",
+    "samples": 16,
+    "seed": 0,
+    "view_transform": "AgX",
+    "width": 540
+  },
+  "profile_hash": "d02becb7f9e08e195971037d78d19c397927657d243218b7d4f5b4ad3a48f231",
+  "scene_hash": "19120da7976a41898bb32af2a58d364b32ebe7ae09bf25853e29a0afcd96b60d"
+}

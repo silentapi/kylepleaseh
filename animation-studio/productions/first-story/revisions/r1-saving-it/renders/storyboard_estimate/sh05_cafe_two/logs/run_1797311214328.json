@@ -1,0 +1,33 @@
+{
+  "attempts": [
+    {
+      "attempt": 0,
+      "cpu_s": 83.2,
+      "elapsed_s": 23.396,
+      "error_class": null,
+      "exit_code": 0,
+      "frame_seconds": [
+        22.598
+      ],
+      "frames": [
+        843,
+        843
+      ],
+      "frames_done": 1,
+      "peak_child_rss_mb": 1912.9,
+      "stderr_log": "chunk_00843_00843_a0_1797311190.stderr.log",
+      "stdout_log": "chunk_00843_00843_a0_1797311190.stdout.log",
+      "timed_out": false
+    }
+  ],
+  "failed": [],
+  "manifest": "/home/user/kylepleaseh/animation-studio/productions/first-story/renders/storyboard_estimate/sh05_cafe_two/frame_manifest.json",
+  "reasons": {
+    "843": "missing"
+  },
+  "rendered": [
+    843
+  ],
+  "skipped_valid": [],
+  "status": "ok"
+}
