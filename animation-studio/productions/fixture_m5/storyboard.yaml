@@ -1,0 +1,7 @@
+schema_version: 1
+production: fixture_m5
+premise: "Technical fixture: two residents with overhead counters (not a creative film)."
+logline: "Counters tick on cue across a cut."
+shots:
+  - {shot: shot_001, purpose: "establish counters; walk; dialogue", est_seconds: 5, beat: "Ada walks in, greets Bo; her counter ticks."}
+  - {shot: shot_002, purpose: "reaction close-up", est_seconds: 2.5, beat: "Bo answers; his counter ticks; Ada's eyes widen."}

@@ -92,3 +92,11 @@ def test_approval_requires_quote_and_is_append_only(env):
     assert ap.require("p", "preview", {"x": "1"})
     with pytest.raises(ap.ApprovalError, match="stale"):
         ap.require("p", "preview", {"x": "2"})
+
+
+def test_fixture_harness_refused_for_real_productions(env):
+    tts, ap, pl = env
+    with pytest.raises(ap.ApprovalError):
+        ap.record_fixture("storyboard", "first_story", "r1", {"x": "1"}, {})
+    rec = ap.record_fixture("storyboard", "fixture_m5", "r1", {"x": "1"}, {})
+    assert rec["operator"] == "test-harness" and "NOT a human approval" in rec["operator_statement"]

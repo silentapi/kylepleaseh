@@ -1,5 +1,6 @@
 """Generic baked-shot scene: environment module + actors + props + camera + lights.
 All animated values are host-computed per-frame tracks (see lib/build.py)."""
+CODE_DEPS = ["lib/build.py"]
 import importlib
 
 import bpy

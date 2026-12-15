@@ -22,7 +22,7 @@ from studio.common.io import atomic_write_json, hash_obj, read_json
 from studio.common.tools import STUDIO_ROOT
 
 KINDS = ("storyboard", "voice_batch", "preview")
-STORE = Path(os.environ.get("STUDIO_APPROVALS", STUDIO_ROOT / "approvals"))
+STORE = Path(os.environ.get("STUDIO_APPROVALS", STUDIO_ROOT / "productions"))
 
 
 class ApprovalError(PermissionError):
@@ -42,7 +42,7 @@ def record(kind: str, production: str, revision: str, digests: dict[str, str], s
             "operator_statement": operator_statement, "recorded_by": "agent transcription (see trust model)",
             "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     body["id"] = f"{kind}-{hash_obj({k: v for k, v in body.items() if k != 'timestamp'})[:16]}"
-    path = STORE / production / kind / f"{body['id']}.json"
+    path = STORE / production / "approvals" / kind / f"{body['id']}.json"
     if path.exists():
         raise ApprovalError(f"approval {body['id']} already recorded")
     atomic_write_json(path, body)
@@ -50,7 +50,7 @@ def record(kind: str, production: str, revision: str, digests: dict[str, str], s
 
 
 def list_records(production: str, kind: str) -> list[dict]:
-    d = STORE / production / kind
+    d = STORE / production / "approvals" / kind
     return [read_json(p) for p in sorted(d.glob("*.json"))] if d.exists() else []
 
 
@@ -65,7 +65,7 @@ def require(production: str, kind: str, current_digests: dict[str, str]) -> dict
     raise ApprovalError(f"no {kind} approval recorded for {production}")
 
 
-LEDGER = STORE / "paid_calls.jsonl"
+LEDGER = STORE / "_paid_call_ledger.jsonl"
 
 
 def _ledger_uses(approval_id: str) -> set[str]:
@@ -85,7 +85,7 @@ def check_paid_item(approval: dict | None, key: str) -> None:
         raise PaidCallRefused("paid synthesis requires an operator-approved voice batch")
     if approval.get("kind") != "voice_batch":
         raise PaidCallRefused("approval is not a voice_batch approval")
-    on_disk = STORE / approval["production"] / "voice_batch" / f"{approval['id']}.json"
+    on_disk = STORE / approval["production"] / "approvals" / "voice_batch" / f"{approval['id']}.json"
     if not on_disk.exists() or read_json(on_disk) != approval:
         raise PaidCallRefused("approval record not found in the store or modified")
     if approval["digests"].get("batch_plan") != hash_obj(approval["scope"]["plan"]):
@@ -98,3 +98,19 @@ def check_paid_item(approval: dict | None, key: str) -> None:
     with open(LEDGER, "a") as f:  # record BEFORE the call: an ambiguous failure must not be retried blindly
         f.write(json.dumps({"approval_id": approval["id"], "key": key,
                             "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n")
+
+
+FIXTURE_PREFIX = "fixture_"
+
+
+def record_fixture(kind: str, production: str, revision: str, digests: dict[str, str], scope: dict) -> dict:
+    """Automated test-harness gate passage for TECHNICAL FIXTURE productions only.
+
+    Never valid for real productions (ids not starting with 'fixture_'); the record says plainly
+    that no human approved anything. Films must use record() with the operator's own words.
+    """
+    if not production.startswith(FIXTURE_PREFIX):
+        raise ApprovalError("fixture approvals are only allowed for technical fixture productions")
+    return record(kind, production, revision, digests, scope,
+                  operator_statement="[automated test harness: technical fixture, NOT a human approval]",
+                  operator="test-harness")

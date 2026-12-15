@@ -1,0 +1,21 @@
+schema_version: 1
+id: shot_002
+location: lab
+purpose: "close-up reaction; Bo's counter ticks on cue"
+actors:
+  - {id: ada, start: continue}
+  - {id: bo, start: continue}
+lines:
+  - {id: b1, speaker: bo, text: "Morning. Lovely weather."}
+events:
+  - id: ev_inc_bo
+    at: {line: b1, word: 1, edge: start}
+    effects:
+      - {type: increment_state, actor: bo, key: count, amount: 1}
+      - {type: play_sound, sound: "fart:classic:2"}
+actions:
+  - {id: ex, actor: ada, action: expression, start: {line: b1, word: 1, edge: start, offset: 3}, duration: 30, params: {eyes: wide, brows: raised}}
+camera: {preset: close_up, eye: [1.0, -2.5, 2.2], target: {actor: bo, offset: [0, 0, 1.9]}, lens: 45, purpose: "reaction"}
+lights:
+  - {id: key, type: AREA, loc: [3, -4, 4], target: [1.6, 1.0, 1.8], energy: 900, color: [1, 0.93, 0.82], size: 2}
+  - {id: rim, type: AREA, loc: [1, 4, 4], target: [1.6, 1.0, 1.8], energy: 600, size: 2}

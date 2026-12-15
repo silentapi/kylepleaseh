@@ -1,4 +1,5 @@
 """Neutral test stage: floor, cyclorama backdrop. Used by rig/animation fixtures, not films."""
+CODE_DEPS = ["lib/build.py"]
 from lib.build import box_mesh, mat, obj
 
 

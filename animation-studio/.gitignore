@@ -7,3 +7,6 @@ productions/*/output/*.mp4
 productions/*/audio/**/*.wav
 .env
 secrets/
+productions/*/composited/
+productions/*/compiled/*/specs/
+productions/*/audio/mix_*/

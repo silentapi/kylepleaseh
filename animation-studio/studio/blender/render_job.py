@@ -57,9 +57,14 @@ def main():
     with open(job_path, "r", encoding="utf-8") as f:
         job = json.load(f)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    mod = importlib.import_module("scenes." + job["scene_module"])
-    mod.build(job["scene_spec"], job["profile"])
-    apply_profile(job["profile"])
+    try:
+        mod = importlib.import_module("scenes." + job["scene_module"])
+        mod.build(job["scene_spec"], job["profile"])
+        apply_profile(job["profile"])
+    except Exception:
+        traceback.print_exc()
+        print("SCENE_BUILD_FAILED", flush=True)
+        sys.exit(4)  # invalid scene input: the host must not retry
     scene = bpy.context.scene
     os.makedirs(job["out_dir"], exist_ok=True)
     if job.get("save_blend"):

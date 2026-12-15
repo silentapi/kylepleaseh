@@ -1,0 +1,23 @@
+schema_version: 1
+id: fixture_m5
+title: "M5 counter fixture (technical, not a film)"
+seed: 11
+world: {}
+narrator: {provider: kokoro, voice: bm_george}
+cast:
+  - id: ada
+    name: Ada
+    appearance: {skin: [1.0, 0.8, 0.22], shirt: [0.12, 0.36, 0.85], pants: [0.14, 0.15, 0.22], shoes: [0.08, 0.06, 0.05],
+                 hair: {style: cap, color: [0.28, 0.16, 0.07]}}
+    voice: {provider: kokoro, voice: af_heart}
+    initial_state: {count: 3}
+    labels: [{key: count}]
+  - id: bo
+    name: Bo
+    appearance: {skin: [0.62, 0.42, 0.28], shirt: [0.8, 0.18, 0.14], pants: [0.22, 0.32, 0.18], hair: {style: flat}}
+    voice: {provider: kokoro, voice: am_michael}
+    initial_state: {count: 41}
+    labels: [{key: count}]
+locations:
+  - {id: lab, module: stage, params: {grid: true}}
+music: {generator: solemn_theme, gain_db: -13}
