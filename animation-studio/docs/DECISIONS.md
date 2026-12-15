@@ -47,3 +47,18 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - **Colour.** All pipeline profiles use AgX with the "AgX - Punchy" look. Plain AgX desaturated the toy colours; Standard clipped the highlights. A three-way comparison was rendered and inspected.
 - **Shadow grain.** EEVEE soft shadows were grainy. With `shadow_ray_count=3, shadow_step_count=12`, high-frequency floor noise dropped from 4.83 to 2.70 (pixel std of a Laplacian on a floor crop, 540×960, 8 samples). Going from 8 to 16 samples alone only reached 3.44.
 - **Fixture lighting.** The fixture rim light sat behind the backdrop wall and caused glow and grain at the feet. It was moved in front of the wall, dimmed and aimed at head height. That fixed the fixture; the film's lighting is its own decision.
+
+## D-010 — 2026-12-15 — Owner style direction: silly, colourful, "huss huss huss" (supersedes parts of the house style)
+- **Owner's words:** "it needs to be more silly and like the huss huss huss audio and colorful like the attached 2 tiktoks … please update your planning based on them and the HuSs huss huss sound effect/line is mandatory".
+- **Effect:** the storyboard for "Saving It" (state `storyboard_ready`) was **not approved**. The production is re-planned with a new script in the new style. The old board stays on disk as revision 1 and is not deleted.
+- **Analysis:** `docs/STYLE_GUIDE.md`, "Owner style direction". The reference videos were analysed locally: frames, a local Whisper transcription (faster-whisper 1.1.1, small.en, in `/opt/studio-deps/asr`), and envelope and spectrum measurements of the HUSS sound. The videos and transcripts are not committed: they are third-party content.
+- **Engine work this implies:**
+  - a `suburb` environment (gable houses, fences, lawns, clouds, mountains), `candy_town` palette, depth of field;
+  - pill counter badges with colour states and count-up;
+  - one-word pop captions with yellow SFX words;
+  - event effects (camera shake, HUSS cloud, sparkles, confetti, caption words);
+  - `shake` and `cheer` actions;
+  - an original synthesized `huss` SFX plus spoken and chanted lines;
+  - an upbeat music bed;
+  - hero accessories (hair styles, glasses).
+- **Not copied:** the references' characters (purple-hoodie hero, the "Sahur" giant, the rock monster), plots, art and audio. The HUSS sound is re-created by our own synthesizer and TTS, not sampled.

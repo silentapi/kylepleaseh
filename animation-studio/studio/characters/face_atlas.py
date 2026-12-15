@@ -29,7 +29,7 @@ MOUTH_CELLS = ["X", "A", "B", "C", "D", "E", "F", "G", "H"]
 EYE_CELLS = ["open", "half", "closed", "wide", "squint", "look_left", "look_right", "look_up", "angry", "sad"]
 BROW_CELLS = ["neutral", "raised", "angry", "sad", "skeptical", "none"]
 
-ATLAS_VERSION = "1.1.0"  # 1.1.0: thicker mouth/brow strokes (1.0.0 lines vanished at 540x960)
+ATLAS_VERSION = "1.2.0"  # 1.1.0: thicker strokes; 1.2.0 (D-010): friendly smile at rest (X), pupil glints
 
 
 def _strip(n: int) -> Image.Image:
@@ -40,8 +40,8 @@ def _mouth(d: ImageDraw.ImageDraw, ox: int, shape: str) -> None:
     cx, cy = ox + CELL // 2, CELL // 2
     w = 70  # half width of a neutral mouth
     lw = 20
-    if shape == "X":
-        d.line([(cx - w, cy), (cx + w, cy)], fill=INK, width=lw)
+    if shape == "X":  # rest: a gentle closed smile (owner style: friendly faces)
+        d.arc([cx - w, cy - 46, cx + w, cy + 18], 25, 155, fill=INK, width=lw)
     elif shape == "A":
         d.line([(cx - w + 6, cy), (cx + w - 6, cy)], fill=INK, width=lw + 4)
         d.line([(cx - 22, cy + 22), (cx + 22, cy + 22)], fill=INK, width=8)  # pressure crease
@@ -98,6 +98,8 @@ def _eye_pair(d: ImageDraw.ImageDraw, ox: int, state: str) -> None:
         if state == "half":
             py, pr = 2, 13
         d.ellipse([cx + px - pr, cy + py - pr, cx + px + pr, cy + py + pr], fill=INK)
+        g = max(4, pr // 3)  # glint
+        d.ellipse([cx + px + pr // 3 - g, cy + py - pr // 2 - g, cx + px + pr // 3 + g, cy + py - pr // 2 + g], fill=WHITE)
         if state in ("angry", "sad"):
             # slanted upper lid: cut away everything above the lid line, then ink the lid
             inner_x, outer_x = cx - side * (rx + 6), cx + side * (rx + 6)

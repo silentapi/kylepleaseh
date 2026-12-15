@@ -35,6 +35,14 @@ PROFILES = {
 PATTERN = "frame_{frame:05d}.png"
 
 
+def profile_for(d: Path, name: str) -> dict:
+    """Pipeline profile with the production's colour settings (production.yaml `render`) merged in (D-010)."""
+    prod = load(Production, d / "production.yaml")
+    allowed = {"view_transform", "look", "exposure"}
+    extra = {k: v for k, v in prod.render.items() if k in allowed}
+    return dict(PROFILES[name], **extra)
+
+
 def pdir(prod_id: str) -> Path:
     d = PROD_ROOT / prod_id
     if not (d / "production.yaml").exists():
@@ -152,7 +160,7 @@ def render_shots(prod_id: str, mode: str, profile: str, frames: dict[str, list[i
             continue
         fl = [fs + k for k in (local if local is not None else range(spec["frames"]))]
         job = RenderJob(job_id=f"{prod_id}.{s['id']}.{profile}", scene_module="shot", scene_spec=spec,
-                        profile=PROFILES[profile], frames=fl, out_dir=str(d / "renders" / f"{profile}_{mode}" / s["id"]),
+                        profile=profile_for(d, profile), frames=fl, out_dir=str(d / "renders" / f"{profile}_{mode}" / s["id"]),
                         timeout_s=4 * 3600, retries=1, chunk_size=60)
         r = run(job)
         results[s["id"]] = {k: r[k] for k in ("status", "failed")} | {"rendered": len(r["rendered"]),
@@ -364,7 +372,7 @@ def preview(prod_id: str) -> dict:
 
 def preview_digests(d: Path, video: Path) -> dict[str, str]:
     tl = read_json(d / "compiled" / "actual" / "timeline.json")
-    return {"preview_video": sha256_file(video), "timeline": hash_obj(tl), "final_profile": hash_obj(PROFILES["final"])}
+    return {"preview_video": sha256_file(video), "timeline": hash_obj(tl), "final_profile": hash_obj(profile_for(d, "final"))}
 
 
 def final(prod_id: str, preview_video: str) -> dict:

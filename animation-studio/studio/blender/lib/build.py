@@ -193,11 +193,14 @@ def build_actor(actor, rig, atlases, frame_start, collection=None):
             obj(f"{aid}.brim", brim, parent=head, collection=collection)
         elif hair["style"] == "bald":
             m = None
+        elif hair["style"] in ("spiky", "long", "bun", "afro", "swoop"):
+            m = _hair_extra(aid, hair, hs, head, collection)
         else:
             raise ValueError("unknown hair style " + hair["style"])
         if m is not None:
             m.materials.append(mat(f"{aid}.hair", hair["color"], 0.8))
             obj(f"{aid}.hair", m, parent=head, collection=collection)
+    build_accessories(aid, ap, hs, head, parts["torso"], objs["torso"], rig, collection)
     # flat face decals in front of the head (-Y face), stacked offsets to avoid z-fighting
     face_y = -hs[1] / 2 - rig["face_plane_offset"]
     face_objs = {}
@@ -263,6 +266,10 @@ def build_camera(cam, frame_start, sensor_width=36.0):
     bake_vec(o, "location", t["loc"], frame_start)
     bake_vec(o, "rotation_euler", t["rot"], frame_start)
     bake_track(cd, "lens", 0, t["lens"], frame_start)
+    if cam.get("dof_fstop"):  # shallow depth of field, focused on the (host-computed) camera target distance
+        cd.dof.use_dof = True
+        cd.dof.aperture_fstop = cam["dof_fstop"]
+        bake_track(cd, "dof.focus_distance", 0, t["focus"], frame_start)
     return o
 
 
@@ -292,3 +299,113 @@ def build_world(color, strength=1.0):
     bg.inputs["Color"].default_value = (*color, 1)
     bg.inputs["Strength"].default_value = strength
     bpy.context.scene.world = w
+
+
+def cone_mesh(name, r1, r2, h, segments=8):
+    m = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=segments, radius1=r1, radius2=r2, depth=h)
+    for v in bm.verts:
+        v.co.z += h / 2
+    bm.to_mesh(m)
+    bm.free()
+    return m
+
+
+def _hair_extra(aid, hair, hs, head, collection):
+    """Personality hair styles (D-010). Returns the base cap mesh; extra pieces are parented to the head."""
+    hm = mat(f"{aid}.hair", hair["color"], 0.7)
+    W, D, H = hs
+    style = hair["style"]
+    if style == "afro":
+        return box_mesh(f"{aid}.hair", (W * 1.35, D * 1.3, H * 0.62), (0, 0.03, H * 1.08), bevel=0.09)
+    base = box_mesh(f"{aid}.hair", (W * 1.06, D * 1.06, H * 0.2), (0, 0.0, H * 0.99), bevel=0.02)
+    extra = []
+    if style == "spiky":
+        k = 0
+        for ix in (-1, 0, 1):
+            for iy in (-1, 0, 1):
+                tilt_x, tilt_y = -iy * 0.45, ix * 0.45
+                cm = cone_mesh(f"{aid}.spike{k}", W * 0.17, 0.0, H * (0.42 if (ix, iy) == (0, 0) else 0.34), segments=4)
+                o = obj(f"{aid}.spike{k}", cm, parent=head, loc=(ix * W * 0.32, iy * D * 0.3 + 0.02, H * 1.03),
+                        collection=collection)
+                o.rotation_euler = (tilt_x, tilt_y, math.radians(45))
+                extra.append(o)
+                k += 1
+        for sx in (-1, 0, 1):  # fringe spikes pointing forward-down over the brow line
+            cm = cone_mesh(f"{aid}.fringe{sx}", W * 0.14, 0.0, H * 0.3, segments=4)
+            o = obj(f"{aid}.fringe{sx}", cm, parent=head, loc=(sx * W * 0.3, -D * 0.42, H * 1.0), collection=collection)
+            o.rotation_euler = (math.radians(-125), 0, math.radians(45))
+            extra.append(o)
+    elif style == "long":
+        extra.append(obj(f"{aid}.hairback", box_mesh(f"{aid}.hairback", (W * 1.08, D * 0.22, H * 1.35), (0, D * 0.46, H * 0.4),
+                                                       bevel=0.03), parent=head, collection=collection))
+        for sx in (-1, 1):
+            extra.append(obj(f"{aid}.lock{sx}", box_mesh(f"{aid}.lock{sx}", (W * 0.12, D * 0.9, H * 1.1),
+                                                           (sx * W * 0.56, 0.05, H * 0.45), bevel=0.02), parent=head,
+                             collection=collection))
+    elif style == "bun":
+        sm = bpy.data.meshes.new(f"{aid}.bun")
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=H * 0.24)
+        bm.to_mesh(sm)
+        bm.free()
+        extra.append(obj(f"{aid}.bun", sm, parent=head, loc=(0, D * 0.15, H * 1.22), collection=collection))
+    elif style == "swoop":
+        o = obj(f"{aid}.swoop", box_mesh(f"{aid}.swoop", (W * 1.1, D * 0.55, H * 0.2), (0, 0, 0), bevel=0.04), parent=head,
+                loc=(W * 0.05, -D * 0.3, H * 1.08), collection=collection)
+        o.rotation_euler = (math.radians(18), math.radians(-12), 0)
+        extra.append(o)
+    for o in extra:
+        o.data.materials.append(hm)
+    return base
+
+
+def build_accessories(aid, ap, hs, head, torso_spec, torso, rig, collection):
+    """Glasses / headphones / goggles / bowtie (D-010). Face-front items sit in front of the face decals."""
+    acc = ap.get("accessories") or []
+    if not acc:
+        return
+    W, D, H = hs
+    ac = ap.get("accessory_color", (0.08, 0.08, 0.1))
+    am = mat(f"{aid}.acc", ac, 0.35)
+    fy = -D / 2 - rig["face_plane_offset"] - 0.012
+    eye_z = H * 0.55
+    ex = 0.218 * H  # eye centres in head space (atlas eye-pair offset 62/256 of a 0.9*HEAD plane)
+
+    def piece(nm, size, center, mt=am):
+        m = box_mesh(f"{aid}.{nm}", size, (0, 0, 0), bevel=0.0)
+        m.materials.append(mt)
+        return obj(f"{aid}.{nm}", m, parent=head, loc=center, collection=collection)
+    if "glasses" in acc or "goggles" in acc:
+        g = "goggles" in acc
+        rw, rh, t = (0.15, 0.13, 0.024) if g else (0.13, 0.115, 0.014)
+        zc = eye_z + (H * 0.33 if g and "goggles_up" in acc else 0.0)
+        for sx in (-1, 1):
+            x = sx * ex
+            piece(f"g{sx}t", (rw, t, t), (x, fy, zc + rh / 2))
+            piece(f"g{sx}b", (rw, t, t), (x, fy, zc - rh / 2))
+            piece(f"g{sx}l", (t, t, rh), (x - rw / 2, fy, zc))
+            piece(f"g{sx}r", (t, t, rh), (x + rw / 2, fy, zc))
+            piece(f"g{sx}arm", (t, D * 0.9, t), (sx * (W / 2 + 0.006), 0.0, zc + rh / 2 - t))
+        piece("gbridge", (2 * ex - rw, t, t), (0, fy, zc + rh / 4))
+        if g:
+            lens = mat(f"{aid}.lens", (0.55, 0.85, 1.0), 0.05)
+            for sx in (-1, 1):
+                piece(f"glens{sx}", (rw - t, 0.004, rh - t), (sx * ex, fy + 0.004, zc), lens)
+            piece("gstrap", (W * 1.04, D * 1.04, 0.03), (0, 0, zc))
+    if "headphones" in acc:
+        piece("hp_band", (0.04, D * 0.35, 0.04), (0, 0, H * 1.12))
+        for sx in (-1, 1):
+            piece(f"hp_side{sx}", (0.04, D * 0.35, H * 0.5), (sx * (W / 2 + 0.03), 0, H * 0.87))
+            piece(f"hp_top{sx}", (W * 0.25, D * 0.35, 0.04), (sx * W * 0.38, 0, H * 1.12))
+            cup = obj(f"{aid}.hp_cup{sx}", cone_mesh(f"{aid}.hp_cup{sx}", H * 0.2, H * 0.2, 0.07, segments=16), parent=head,
+                      loc=(sx * (W / 2 + 0.005), 0, H * 0.5), collection=collection)
+            cup.rotation_euler = (0, math.radians(90 * sx), 0)
+            cup.data.materials.append(mat(f"{aid}.hpcup", ap.get("accessory_color2", (0.95, 0.25, 0.3)), 0.4))
+    if "bowtie" in acc:
+        tz = torso_spec["size"][2] - 0.06
+        for sx in (-1, 1):
+            m = box_mesh(f"{aid}.bow{sx}", (0.1, 0.03, 0.08), (0, 0, 0), bevel=0.01)
+            m.materials.append(mat(f"{aid}.bow", ap.get("accessory_color2", (0.85, 0.1, 0.15)), 0.4))
+            obj(f"{aid}.bow{sx}", m, parent=torso, loc=(sx * 0.055, -torso_spec["size"][1] / 2 - 0.02, tz), collection=collection)

@@ -36,7 +36,7 @@ def camera_tracks(cam: dict, n_frames: int, actor_tracks: dict) -> dict:
             return (loc[0] + off[0], loc[1] + off[1], spec.get("z", loc[2] + off[2]))
         return tuple(spec)
 
-    out = {"loc": [], "rot": [], "lens": []}
+    out = {"loc": [], "rot": [], "lens": [], "focus": []}
     for k in range(n_frames):
         t = k / max(n_frames - 1, 1)
         e = cam.get("ease", "smooth")
@@ -49,6 +49,7 @@ def camera_tracks(cam: dict, n_frames: int, actor_tracks: dict) -> dict:
         out["loc"].append(list(eye))
         out["rot"].append(list(look_at_euler(eye, tgt, math.radians(cam.get("roll_deg", 0.0)))))
         out["lens"].append(lens)
+        out["focus"].append(math.dist(eye, tgt))
     return out
 
 
@@ -68,6 +69,6 @@ def build_shot_spec(shot: dict, seed: int, fps: int = 30) -> dict:
         props.append({**{k: v for k, v in p.items() if k not in ("loc", "rot")}, "tracks": tr})
     return {"fps": fps, "frame_start": shot.get("frame_start", 1), "frames": n, "seed": seed, "rig": rig_spec(),
             "atlases": ensure_atlases(), "environment": shot["environment"], "actors": actors, "props": props,
-            "lights": shot["lights"], "world_color": shot.get("world_color", (0.03, 0.035, 0.05)),
-            "camera": {"tracks": camera_tracks(shot["camera"], n, actor_tracks)},
+            "lights": shot["lights"], "world_color": shot.get("world_color", (0.03, 0.035, 0.05)), "world_strength": shot.get("world_strength", 1.0),
+            "camera": {"tracks": camera_tracks(shot["camera"], n, actor_tracks), "dof_fstop": shot["camera"].get("dof_fstop")},
             "final_states": {k: v["final_state"] for k, v in actor_tracks.items()}}

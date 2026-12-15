@@ -307,3 +307,139 @@ def picture_frame(name, loc, w, h, frame_c, art_c, rot_z=0.0, collection=None):
              block(name + ".a", (w - 0.12, 0.02, h - 0.12), (0, -0.03, 0.06), art_c, rough=0.9, bevel=0.0, collection=collection)]
     parent_all(parts, root)
     return root
+
+
+# --------------------------------------------------------------------------- candy-town suburb pieces (D-010)
+def prism_mesh(name, w, d, h):
+    """Triangular prism: base w (x) at z=0, apex at z=h, extruded along y from 0 to d (gable fill)."""
+    m = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    vs = [bm.verts.new(v) for v in [(-w / 2, 0, 0), (w / 2, 0, 0), (0, 0, h), (-w / 2, d, 0), (w / 2, d, 0), (0, d, h)]]
+    for f in [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)]:
+        bm.faces.new([vs[i] for i in f])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(m)
+    bm.free()
+    return m
+
+
+def gable_house(name, loc, w, d, wall_h, wall_c, trim_c, roof_c, door_c, rng, rot_z=0.0, collection=None,
+                floors=2, chimney=True, flower_colors=((1.0, 0.25, 0.45), (1.0, 0.85, 0.2), (0.6, 0.3, 1.0))):
+    """Detached house, front (gable end) facing -Y: lap siding, corner trim, pitched roof, chimney,
+    white-framed windows with flower boxes, panelled door with step."""
+    root = obj(name, None, loc=loc, collection=collection)
+    root.rotation_euler[2] = rot_z
+    P = []
+    P.append(block(name + ".body", (w, d, wall_h), (0, d / 2, 0), wall_c, rough=0.75, bevel=0.02, collection=collection))
+    dark = tuple(c * 0.8 for c in wall_c)
+    z = 0.35
+    while z < wall_h - 0.1:  # lap siding shadow lines on the front face
+        P.append(block(f"{name}.lap{int(z * 100)}", (w - 0.1, 0.025, 0.035), (0, -0.012, z), dark, bevel=0.0,
+                       collection=collection))
+        z += 0.26
+    for sx in (-1, 1):  # corner boards
+        P.append(block(f"{name}.corner{sx}", (0.14, 0.14, wall_h), (sx * (w / 2 - 0.04), -0.03, 0), trim_c,
+                       collection=collection))
+    P.append(block(name + ".base", (w + 0.1, d + 0.1, 0.3), (0, d / 2, 0), tuple(c * 0.55 for c in wall_c), collection=collection))
+    # gable triangle + roof slabs (ridge along y)
+    rh = w * 0.42
+    gm = prism_mesh(name + ".gable", w, d, rh)
+    gm.materials.append(mat(name + ".gable", wall_c, 0.75))
+    P.append(obj(name + ".gable", gm, loc=(0, 0, wall_h), collection=collection))
+    slope = math.atan2(rh, w / 2)
+    L = math.hypot(w / 2, rh) + 0.35  # 0.35 m eave overhang
+    for sx in (-1, 1):
+        o = block(f"{name}.roof{sx}", (L, d + 0.6, 0.14), (0, 0, 0), roof_c, rough=0.6, bevel=0.02, collection=collection)
+        o.rotation_euler[1] = sx * slope  # Ry(+a) lowers the +X end: right slab slopes down to +X, left to -X
+        dist = L / 2 - 0.06               # slab centre measured down the slope from the ridge
+        o.location = (sx * dist * math.cos(slope), d / 2, wall_h + rh - dist * math.sin(slope) + 0.02)
+        P.append(o)
+    P.append(block(name + ".fascia", (0.12, 0.12, 0.12), (0, -0.32, wall_h + rh - 0.05), trim_c, collection=collection))
+    if chimney:
+        P.append(block(name + ".chimney", (0.5, 0.5, rh + 0.9), (w * 0.25, d * 0.6, wall_h), (0.72, 0.22, 0.16),
+                       rough=0.85, collection=collection))
+        P.append(block(name + ".chimcap", (0.62, 0.62, 0.12), (w * 0.25, d * 0.6, wall_h + rh + 0.9), (0.3, 0.3, 0.32),
+                       collection=collection))
+    glass = (0.62, 0.82, 0.98)
+    fh = wall_h / floors
+    for f in range(floors):
+        zc = f * fh + fh * 0.5
+        xs = [-w * 0.27, w * 0.27] if f == 0 else [-w * 0.27, 0.0, w * 0.27]
+        for i, x in enumerate(xs):
+            if f == 0 and abs(x) < 1e-6:
+                continue
+            ww, hh = (0.9, 1.05) if f == 0 else (0.75, 0.9)
+            P.append(window(f"{name}.w{f}{i}", ww, hh, (x, 0, zc - hh / 2 + 0.15), trim_c, glass, collection=collection))
+            P.append(block(f"{name}.box{f}{i}", (ww + 0.2, 0.22, 0.18), (x, -0.16, zc - hh / 2 - 0.08), trim_c, collection=collection))
+            for k in range(4):
+                fc = flower_colors[(k + i + f) % len(flower_colors)]
+                P.append(sphere(f"{name}.fl{f}{i}{k}", 0.08, (x - ww / 2 + 0.12 + k * (ww - 0.04) / 4, -0.18, zc - hh / 2 + 0.14),
+                                fc, rough=0.6, collection=collection, subdiv=1))
+    P.append(door(name + ".door", 0.95, 2.1, (0, 0, 0.3), door_c, trim_c, collection=collection))
+    P.append(block(name + ".step", (1.5, 0.6, 0.3), (0, -0.3, 0), (0.85, 0.85, 0.85), collection=collection))
+    parent_all(P, root)
+    return root
+
+
+def picket_fence(name, x0, x1, y, color=(0.97, 0.97, 0.95), h=0.75, gap=None, collection=None):
+    """Picket fence along x at depth y, with an optional gate gap (x_center, width)."""
+    root = obj(name, None, loc=(0, 0, 0), collection=collection)
+    P = [block(f"{name}.rail{z}", (x1 - x0, 0.05, 0.07), ((x0 + x1) / 2, y + 0.04, z), color, bevel=0.0, collection=collection)
+         for z in (0.2, h - 0.2)]
+    x = x0
+    i = 0
+    while x <= x1:
+        if not (gap and abs(x - gap[0]) < gap[1] / 2):
+            P.append(block(f"{name}.p{i}", (0.09, 0.04, h), (x, y, 0), color, bevel=0.01, collection=collection))
+            pt = block(f"{name}.t{i}", (0.064, 0.04, 0.064), (x, y, h - 0.03), color, bevel=0.0, collection=collection)
+            pt.rotation_euler[1] = math.radians(45)
+            P.append(pt)
+        x += 0.2
+        i += 1
+    parent_all(P, root)
+    return root
+
+
+def cloud(name, loc, rng, scale=1.0, collection=None):
+    root = obj(name, None, loc=loc, collection=collection)
+    P = []
+    for i in range(rng.randint(5, 8)):
+        r = rng.uniform(1.2, 2.2) * scale
+        P.append(sphere(f"{name}.b{i}", r, (rng.uniform(-3, 3) * scale, rng.uniform(-0.5, 0.5) * scale, rng.uniform(-0.3, 0.8) * scale),
+                        (1.0, 1.0, 1.0), rough=1.0, collection=collection, subdiv=2))
+    for o in P:
+        o.scale = (1.0, 0.7, 0.6)
+        o.visible_shadow = False
+        for m in o.data.materials:
+            m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.35
+            m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1, 1, 1, 1)
+    parent_all(P, root)
+    return root
+
+
+def mountain(name, loc, radius, height, color=(0.45, 0.5, 0.62), snow=(0.97, 0.98, 1.0), segments=7, collection=None):
+    def cone(nm, r1, r2, h, z0, c):
+        m = bpy.data.meshes.new(nm)
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=segments, radius1=r1, radius2=r2, depth=h)
+        for v in bm.verts:
+            v.co.z += h / 2 + z0
+        bm.to_mesh(m)
+        bm.free()
+        m.materials.append(mat(nm.split(".")[0] + ".m%.3f%.3f%.3f" % tuple(c), c, 0.9))
+        return obj(nm, m, loc=loc, collection=collection)
+    cone(name + ".rock", radius, 0.0, height, 0.0, color)
+    sh = height * 0.3
+    return cone(name + ".snow", radius * 0.3 * 1.02, 0.0, sh, height - sh - 0.01, snow)
+
+
+def round_tree(name, loc, rng, collection=None, leaf=(0.2, 0.72, 0.22), trunk=(0.45, 0.28, 0.14)):
+    root = obj(name, None, loc=loc, collection=collection)
+    h = rng.uniform(1.8, 2.6)
+    P = [block(name + ".trunk", (0.3, 0.3, h), (0, 0, 0), trunk, collection=collection)]
+    for i in range(3):
+        lc = tuple(min(1, c * rng.uniform(0.9, 1.12)) for c in leaf)
+        P.append(sphere(f"{name}.leaf{i}", rng.uniform(0.9, 1.25), (rng.uniform(-0.35, 0.35), rng.uniform(-0.35, 0.35),
+                                                                     h + 0.3 + i * 0.35), lc, rough=0.85, collection=collection))
+    parent_all(P, root)
+    return root

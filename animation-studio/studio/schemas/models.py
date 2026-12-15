@@ -46,7 +46,7 @@ def _unit(c: Color) -> Color:
 
 # ----------------------------------------------------------------------------- cast
 class Hair(Strict):
-    style: Literal["cap", "flat", "tophat", "bald"]
+    style: Literal["cap", "flat", "tophat", "bald", "spiky", "long", "bun", "afro", "swoop"]
     color: Color = (0.1, 0.08, 0.06)
 
 
@@ -57,6 +57,9 @@ class Appearance(Strict):
     shoes: Color | None = None
     arms: Literal["skin", "shirt"] = "skin"
     hair: Hair = Hair(style="bald")
+    accessories: list[Literal["glasses", "goggles", "goggles_up", "headphones", "bowtie"]] = []
+    accessory_color: Color = (0.08, 0.08, 0.1)
+    accessory_color2: Color = (0.95, 0.25, 0.3)
 
     @field_validator("skin", "shirt", "pants", "shoes")
     @classmethod
@@ -95,7 +98,7 @@ class CastMember(Strict):
 
 class Location(Strict):
     id: ID
-    module: Literal["street", "room", "stage"]
+    module: Literal["street", "room", "stage", "suburb"]
     params: dict[str, Any] = {}
 
 
@@ -111,6 +114,7 @@ class Production(Strict):
     cast: list[CastMember]
     locations: list[Location]
     music: dict[str, Any] = {}
+    render: dict[str, str | float] = {}  # colour settings merged into every profile: view_transform, look, exposure
 
     @model_validator(mode="after")
     def _unique(self):
@@ -225,6 +229,7 @@ class CameraMove(Strict):
     lens: float = Field(default=35.0, ge=10, le=200)
     lens_end: float | None = None
     roll_deg: float = 0.0
+    dof_fstop: float | None = Field(default=None, ge=0.5, le=64)  # shallow depth of field focused on target
     ease: Literal["smooth", "linear"] = "smooth"
     purpose: str = ""
 
@@ -256,6 +261,7 @@ class Shot(Strict):
     camera: CameraMove
     lights: list[LightDef]
     world_color: Color = (0.03, 0.035, 0.05)
+    world_strength: float = Field(default=1.0, ge=0, le=10)
     labels_visible: bool = True
     ambience: str | None = None
 

@@ -81,5 +81,7 @@ def build(params, seed):
                          "night": (math.radians(40), 0, math.radians(20))}[t]
     # distant backdrop so vertical frames never show empty void above roofs
     sky = {"day": (0.55, 0.72, 0.92), "dusk": (0.95, 0.6, 0.45), "night": (0.05, 0.07, 0.15)}[t]
-    kit.block("skywall", (L + 120, 0.5, 60), (0, 30, -5), sky, rough=1.0, emit=1.0, bevel=0.0, collection=C)
-    kit.block("skywall_s", (L + 120, 0.5, 60), (0, -40, -5), sky, rough=1.0, emit=1.0, bevel=0.0, collection=C)
+    sw = kit.block("skywall", (L + 120, 0.5, 60), (0, 30, -5), sky, rough=1.0, emit=1.0, bevel=0.0, collection=C)
+    sw2 = kit.block("skywall_s", (L + 120, 0.5, 60), (0, -40, -5), sky, rough=1.0, emit=1.0, bevel=0.0, collection=C)
+    for o in (sw, sw2):  # backdrops must never shadow the set (the south wall blocked the sun)
+        o.visible_shadow = False
