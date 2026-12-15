@@ -1,0 +1,79 @@
+{
+ "chars_by_count": 232,
+ "account_before": 551,
+ "account_after": 551,
+ "calls": [
+  {
+   "name": "v_0",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "Hustle, hustle, hustle, hustle.",
+   "chars": 31,
+   "t": 1797369896.256265
+  },
+  {
+   "name": "v_1",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "Hus! Hus! Hus! Hus!",
+   "chars": 19,
+   "t": 1797369897.2766151
+  },
+  {
+   "name": "v_2",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "HUSS! HUSS! HUSS! HUSS!",
+   "chars": 23,
+   "t": 1797369898.410067
+  },
+  {
+   "name": "v_3",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "Huh-ss, huh-ss, huh-ss, huh-ss.",
+   "chars": 31,
+   "t": 1797369899.2640486
+  },
+  {
+   "name": "v_4",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "Hass, hass, hass, hass.",
+   "chars": 23,
+   "t": 1797369900.095253
+  },
+  {
+   "name": "v_5",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "Hoss hoss hoss hoss.",
+   "chars": 20,
+   "t": 1797369900.89811
+  },
+  {
+   "name": "v_6",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "[grunting] Huss! Huss! Huss! Huss!",
+   "chars": 34,
+   "t": 1797369901.783624
+  },
+  {
+   "name": "v_7",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "He went: huss, huss, huss, huss.",
+   "chars": 32,
+   "t": 1797369902.7372472
+  },
+  {
+   "name": "v_8",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "text": "Hut! Hut! Hut! Hut!",
+   "chars": 19,
+   "t": 1797369903.3462179
+  }
+ ]
+}

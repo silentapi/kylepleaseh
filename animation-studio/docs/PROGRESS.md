@@ -97,3 +97,4 @@ Evidence: `reports/m2/`.
   - Most of the visual gap can be closed for free: avatar shape, textures, hair, AO, set density, cameras.
 - Waiting on owner decisions: story change, paid voice option, asset-spend override.
 - 2026-12-15: approved ElevenLabs test batch run (1,371 characters). Adam ×1.35 is the closest to the references (D-013). Comparison clip sent to the owner. Waiting on the owner's listen before writing revision 3.
+- 2026-12-15: HUSS investigation (D-014): diagnosed whispered vs voiced; Voice Changer on a synthetic guide gives voiced huss; listening clip sent; credits for this approval nearly used up (~1,930/2,000).

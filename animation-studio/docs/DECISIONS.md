@@ -102,3 +102,27 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - **HUSS text:** the best wordings are "Huss, huss, huss, huss." and "Huss huss huss huss huss." Bracketed tags and "Hss." wordings are worse.
 - **Proposal (pending the owner's ear):** narrator = ElevenLabs Adam, eleven_v4, post-resampled ×1.35. The HUSS is said in the narration itself, in runs of 3–6.
 - **Files:** the generated test audio (ours, commercial licence on Starter) is committed under `voice_tests/`. The comparison clip contains a reference excerpt, so it is not committed.
+
+## D-014 — 2026-12-15 — Making Adam's HUSS sound right (within the approved ~2,000 credits)
+- **Owner:** "Adam is the right voice but the huss's all sound a bit off".
+- **Diagnosis.** I separated the reference vocals with Demucs, then compared spectrograms and per-syllable features.
+  - The reference HUSS is a **voiced**, pitched syllable: a short "huh" vowel with harmonics and a rising pitch (about 230 Hz after speed-up), then a short "s".
+  - Syllables are about **0.22 s apart**, in runs of about 4, with breath noise and no silent gaps.
+  - All 17 ElevenLabs text takes of "huss" came out **whispered**: no voicing, long "s" tails, silent gaps. Spellings and tags did not fix this; "hustle" and "[grunting] Huss!" gave partial voicing.
+- **Fixes tried** (the score is MFCC-DTW distance to clean reference runs; lower is better; reference against reference is about 30):
+
+| approach | score |
+|---|---|
+| original whispered takes | 63–67 |
+| syllables cut from "hustle", re-timed to the 0.22 s grid (free DSP, `huss_build.py`) | about 49 |
+| our own synthesized voiced performance on the reference rhythm, re-voiced as Adam by Voice Changer | 51–56 |
+
+  - The Voice Changer route is the first output with real voicing on the right rhythm (see the spectrograms), but its pitch stays in Adam's register (130–180 Hz).
+  - A free +3-semitone post-shift is offered as a variant.
+  - The MFCC metric is a crude proxy; the owner's ear decides.
+- **Spend:** text-to-speech 1,371 + 232 characters, plus Voice Changer about 19.6 s (about 330 credits). Total about **1,930 of the approved ~2,000**. The account meter read 744 / 40,000, and it lags or bills differently. **Further spend needs a new approval.**
+- **Installs (blanket OK):**
+  - Demucs 4.0.1, with torch 2.15 CPU, in a separate venv at `/opt/studio-deps/sep`. torchaudio was removed there because its build mismatched; it is stubbed at import, and only the htdemucs model is used.
+  - A first attempt in the Kokoro venv was rolled back; Kokoro still imports fine.
+  - matplotlib 3.10.0 in the Kokoro venv, for analysis plots.
+- **Not used:** no reference audio was fed to ElevenLabs. The guide performance is our own synthesis (`voice_tests/el_batch4_sts/huss_perf.py`).
