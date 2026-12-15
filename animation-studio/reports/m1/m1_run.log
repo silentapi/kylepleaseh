@@ -1,0 +1,7 @@
+.cache/fixtures/m1/m1_run.sh: line 8:  9074 Killed                  studio render-job $M/job.json > $M/run_a.json 2>&1
+KILLED manifest_frames=40 pngs=40
+PLAN_TODO=110
+RESUME_RC=0
+RESUME rendered 110 skipped 40 failed []
+ENCODE_RC=0
+M1_DONE
