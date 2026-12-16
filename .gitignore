@@ -1,3 +1,5 @@
 
 # Third-party voice preview auditions (ElevenLabs sample audio): not committed
 animation-studio/productions/*/previews/voice_audition_*
+# Reference-only trend excerpts (not for use in films)
+animation-studio/productions/*/audio/trend/*_ref_only.wav

@@ -1,0 +1,88 @@
+{
+ "chars_by_count": 264.5,
+ "account_before": 1270,
+ "account_after": 1270,
+ "calls": [
+  {
+   "name": "mv2_k0",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_multilingual_v2",
+   "text": "Huss, huss, huss, huss!",
+   "chars": 23,
+   "t": 1797448393.746591
+  },
+  {
+   "name": "mv2_k1",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_multilingual_v2",
+   "text": "Huss! Huss! Huss! Huss!",
+   "chars": 23,
+   "t": 1797448394.054891
+  },
+  {
+   "name": "fl_k0",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_flash_v2_5",
+   "text": "Huss, huss, huss, huss!",
+   "chars": 11.5,
+   "t": 1797448394.1983242
+  },
+  {
+   "name": "fl_k1",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_flash_v2_5",
+   "text": "Huss! Huss! Huss! Huss!",
+   "chars": 11.5,
+   "t": 1797448394.3439434
+  },
+  {
+   "name": "tb_k0",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_turbo_v2_5",
+   "text": "Huss, huss, huss, huss!",
+   "chars": 11.5,
+   "t": 1797448394.497609
+  },
+  {
+   "name": "tb_k1",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_turbo_v2_5",
+   "text": "Huss! Huss! Huss! Huss!",
+   "chars": 11.5,
+   "t": 1797448394.63903
+  },
+  {
+   "name": "mv2_cal",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_multilingual_v2",
+   "text": "In this town, nobody is locked in. Except me! Huss, huss, huss, huss!",
+   "chars": 69,
+   "t": 1797448395.0983424
+  },
+  {
+   "name": "v4_cal",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_v4",
+   "text": "In this town, nobody is locked in. Except me! Huss, huss, huss, huss!",
+   "chars": 69,
+   "t": 1797448397.0082977
+  },
+  {
+   "name": "fl_cal",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_flash_v2_5",
+   "text": "In this town, nobody is locked in. Except me! Huss, huss, huss, huss!",
+   "chars": 34.5,
+   "t": 1797448397.2280726
+  }
+ ]
+}

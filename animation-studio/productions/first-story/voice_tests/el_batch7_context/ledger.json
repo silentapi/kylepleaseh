@@ -1,0 +1,61 @@
+{
+ "chars_by_count": 228,
+ "account_before": 1378,
+ "account_after": 1378,
+ "calls": [
+  {
+   "name": "v4_c0",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_v4",
+   "text": "Except me! Huss! Huss! Huss! Huss!",
+   "chars": 34,
+   "t": 1797448514.5065687
+  },
+  {
+   "name": "v4_c1",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_v4",
+   "text": "Except me! HUSS! HUSS! HUSS! HUSS!",
+   "chars": 34,
+   "t": 1797448515.4547155
+  },
+  {
+   "name": "v4_c2",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_v4",
+   "text": "Nobody trains like me. Huss, huss, huss, huss!",
+   "chars": 46,
+   "t": 1797448516.5118365
+  },
+  {
+   "name": "mv2_c0",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_multilingual_v2",
+   "text": "Except me! Huss! Huss! Huss! Huss!",
+   "chars": 34,
+   "t": 1797448516.7886984
+  },
+  {
+   "name": "mv2_c1",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_multilingual_v2",
+   "text": "Except me! HUSS! HUSS! HUSS! HUSS!",
+   "chars": 34,
+   "t": 1797448517.1671085
+  },
+  {
+   "name": "mv2_c2",
+   "voice": "Adam",
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "model": "eleven_multilingual_v2",
+   "text": "Nobody trains like me. Huss, huss, huss, huss!",
+   "chars": 46,
+   "t": 1797448517.4897692
+  }
+ ]
+}

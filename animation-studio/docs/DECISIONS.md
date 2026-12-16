@@ -156,3 +156,26 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   - both resampled 1.35×.
   - A hybrid demo splices Multilingual v2 huss into the v4 narration (`hybrid.py`).
 - **Spend of the second approval:** Voice Changer 10.5 s (about 175 credits) plus TTS 809 characters, about 984 of 2,000. The account meter reads 946 of 40,000 (it lags or bills differently).
+
+## D-016 — 2026-12-16 — Clean HUSS reference (shared trend sound): use the original, or recreate it with Adam
+- **Owner:** supplied a clean example of the shared trend sound (cat video).
+  - The owner said: "either take the one from this one directly if there's no background music or try to recreate it".
+  - The owner states the sound is shared and reuse is allowed.
+  - **This overrides** the package rule against copying a creator's assets, for this sound only.
+- **Measured.** The clip has no music under the voice. Its HUSS is the *light* variant:
+
+| measure | value |
+|---|---|
+| spacing | 0.40 s |
+| vowel | 0.11 s |
+| "s" | 0.19 s |
+| pitch | falls from about 335 to 220 Hz on each "HUSS!" |
+| between syllables | near-silent |
+
+- **Speed.** Calibrated by reading the same line with Adam and sweeping the resample factor. The best voice match is **×1.05–1.10**: v4 at ×1.10 scores 0.82, Multilingual v2 at ×1.05 scores 0.79. Adam is the best of all 21 premade voices. The ×1.35 found earlier fits the other example videos.
+- **Recreation.** Adam on **eleven_v4 voices HUSS naturally when it follows a sentence** ("…Except me! Huss, huss, huss, huss!"). Isolated, it whispers.
+  - At ×1.10 this gives voiced vowels, 0.36–0.38 s spacing and clean gaps. ASR transcribes it identically to the original.
+  - Feature distance to the original is 1.1–1.2; the whispered takes scored about 3.9.
+  - A falling-pitch post-bend (`huss_bend.py`) did not measurably help. It is kept as an option.
+- **Asset:** `productions/first-story/audio/trend/huss_x4_original_trend.wav`, with `PROVENANCE.md`.
+- **Spend under the second 2,000-credit approval:** about 984 + 264.5 + 228 = **about 1,477**. Account meter: 1,378 / 40,000.
