@@ -251,3 +251,13 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - Film pacing = voice processing of audition C (extra resample ×1.15 on the ×1.10 cache, then atempo ×1.3), with the
   voice's own sentence pauses kept (only pauses > 0.45 s capped, lead/tail air trimmed) and 0.36 s between lines.
   Result: 41.3 s of voice, 2.88 words/s including pauses (references 2.8–3.5), first huss at 6.2 s.
+
+## D-022 — Script revision 4 drafted (conflict, deadline, planted twist) (2026-12-25)
+- Owner: rev 3 "kind of weak… needs… a conflict… make me want to watch to the end… tense and exciting or dramatic"; audio
+  treatment approved ("the audio sounds fine"). Analysis of ref v1: concrete stakes (monster at zero), falling number
+  (clock), specific gags, setups paid off in the reveal. Retention sources (vendor blogs, treat as heuristics): open loop +
+  hook/setup/escalation/payoff — capcut.com/create/looping-narrative-hooks-watch-time, opus.pro/blog/youtube-shorts-hook-formulas.
+- Rev 4 (`script.md`; rev 3.1 kept in `revisions/r3-1/`): banishment-at-twelve rule, birthday Saturday (open loop at
+  ~12 s), mayor never removes his hat (plant) → painted number, real zero (twist); "comes out at once" legend (plant) →
+  finale; deadline flips to the mayor (closed loop). ~59 s, 25 lines, 8 reused paid lines, 17 new (~690 chars incl. a
+  retake). Awaiting owner approval of the script and of a new voice batch (up to 800 credits).

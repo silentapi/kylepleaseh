@@ -104,3 +104,4 @@ Evidence: `reports/m2/`.
 - 2026-12-25: D-018 rev 3 voice batch done (858 chars); D-019 toy/Roblox look options + look-dev; Higgsfield quotes (nothing spent). Next: rev 3 shots + storyboard in the new look.
 - 2026-12-25: D-020 rev 3.1 hook (meme format, huss ≈5 s), pacing tool + audition; Higgsfield spend authorised (100 cr).
 - 2026-12-25: D-021 pacing locked (fastest voice + natural 0.36 s sentence pauses, 41 s, huss at 6.2 s). Next: rev 3.1 shots + storyboard in toy look.
+- 2026-12-25: D-022 script rev 4 drafted (stakes/clock/twist); awaiting owner approval + voice batch ask (≤800 cr).
