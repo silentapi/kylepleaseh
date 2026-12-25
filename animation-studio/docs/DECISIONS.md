@@ -226,3 +226,20 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - Higgsfield (Lite plan, 100 credits, no unlimited): quotes — Seedance 2.6 720p 35 cr/5 s; Seedance 2.5 480p draft
   15 cr/5 s; Grok Video Lite 480p 5 cr/5 s; FLUX 3 video edit ≈1 cr/s (max 15 s); images 0.15–1 cr. Nothing spent:
   CLAUDE.md forbids asset-generation spend without the owner's explicit override.
+
+## D-020 — Hook placement (meme format), new hook line, narration pacing tool (2026-12-25)
+- Owner: huss "way too late… if it's in the first few seconds that's when it'll hook them", then "Don't open the script
+  on it… the same style as everyone else… one of the first few sentences". Evidence: the four references put the first
+  huss at ~4–8 s after an "In this town…" premise; the meme's origin line is "In this town, everybody goes out partying,
+  except me" + "huss huss huss" (training pant) — knowyourmeme.com/memes/huss-huss-huss-in-this-town-everybody-goes-out-partying-except-me,
+  routenote.com/radar/what-is-the-huss-huss-huss-tiktok-song-the-in-this-town-meme-explained.
+- Script rev 3.1: sentence 3 = "Everybody's number is huge. Except mine! Huss, huss, huss, huss!" (new, 2 takes, 128 chars,
+  within the 1,200 approval: 986 used in total). Take 1 chosen for delivery; take 2 has the closer huss (feature 1.09).
+  "Nobody trains like me" dropped (audio kept). Order in `audio/voice_r3_picks.json` (`order_r3_1`).
+- Owner: the read "reads slow". Measured: ours 2.2 words/s; references ~4.5 words/s between pauses. New
+  `studio/audio/pace.py`: trims pauses found in the audio (alignment files pauses under punctuation), then resample
+  and/or atempo; word timings remapped. Free (post-process of cached audio). Audition: B (trim, resample ×1.10, tempo ×1.2)
+  3.5 w/s, 35 s; C (trim, ×1.15, ×1.3) 4.0 w/s, 31 s; huss starts ≈5 s in. Tests `tests/test_pace.py`.
+- Owner authorised Higgsfield spend: "You can spend any amount of pigs field credits you like. just remember this is all
+  we have so balance it accordingly" — overrides the no-asset-spend rule for the 100 Higgsfield credits only. Plan: one
+  small restyle test on a finished shot first; scale up only if clearly better.

@@ -21,7 +21,32 @@
   "sh18": "sh18_t1",
   "sh19": "sh19_t1",
   "sh20": "sh20_t1",
-  "sh21": "sh21_t1"
+  "sh21": "sh21_t1",
+  "sh03new": "sh03new_t1"
  },
- "why": "huss takes chosen by feature distance to the trend reference + ASR (D-018)"
+ "why": "huss takes chosen by feature distance to the trend reference + ASR (D-018)",
+ "order_r3_1": [
+  "sh01",
+  "sh02",
+  "sh03new",
+  "sh03",
+  "sh04",
+  "sh05",
+  "sh06",
+  "sh07",
+  "sh09",
+  "sh10",
+  "sh11",
+  "sh12",
+  "sh13",
+  "sh14",
+  "sh15",
+  "sh16",
+  "sh17",
+  "sh18",
+  "sh19",
+  "sh20",
+  "sh21"
+ ],
+ "note_r3_1": "voice ids are the original r3 line ids; order_r3_1 maps them onto the rev 3.1 shots (sh08 'Nobody trains like me' unused, kept)"
 }

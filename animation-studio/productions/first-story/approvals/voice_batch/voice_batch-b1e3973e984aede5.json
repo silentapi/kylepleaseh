@@ -1,0 +1,38 @@
+{
+  "digests": {
+    "batch_plan": "cf95f1ff2f8eeea81c8849d946d5e18410da0f2dc4899d6ff84b9d2c12900cc0"
+  },
+  "id": "voice_batch-b1e3973e984aede5",
+  "kind": "voice_batch",
+  "operator": "owner (via chat)",
+  "operator_statement": "The script changes are good and you can spend the $1,20011 lab credits and you can use any voice you want for the mayor",
+  "production": "first-story",
+  "recorded_by": "agent transcription (see trust model)",
+  "revision": "r3.1",
+  "schema_version": 1,
+  "scope": {
+    "items": [
+      "5c654ca4573b3d9f92ae1ee85b6684dc4ed4a9da83e005e2bddf6c2d6796a49c",
+      "bcf59f9cfe0c4cd5a1e1809ef51a28229feaa8ee97a513939127e2103c5ff8f8"
+    ],
+    "plan": {
+      "budget_note": "within the owner's 1,200-credit approval (858 used before this)",
+      "items": [
+        {
+          "chars": 64,
+          "id": "sh03new_t1",
+          "key": "5c654ca4573b3d9f92ae1ee85b6684dc4ed4a9da83e005e2bddf6c2d6796a49c"
+        },
+        {
+          "chars": 64,
+          "id": "sh03new_t2",
+          "key": "bcf59f9cfe0c4cd5a1e1809ef51a28229feaa8ee97a513939127e2103c5ff8f8"
+        }
+      ],
+      "production": "first-story",
+      "purpose": "meme-format hook line (owner: huss in first few sentences)",
+      "revision": "r3.1"
+    }
+  },
+  "timestamp": "2026-12-25T22:21:46Z"
+}

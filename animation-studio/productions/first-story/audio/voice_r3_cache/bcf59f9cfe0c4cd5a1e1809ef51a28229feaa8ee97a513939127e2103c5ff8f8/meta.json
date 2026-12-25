@@ -1,0 +1,86 @@
+{
+  "approval_id": "voice_batch-b1e3973e984aede5",
+  "audio_sha256": "45a8f4d35b7f534d256e2d0d5681fe703240b5920ca62492fb7058ef33820e83",
+  "created": "2026-12-25T22:21:50Z",
+  "elapsed_s": 1.93,
+  "key": "bcf59f9cfe0c4cd5a1e1809ef51a28229feaa8ee97a513939127e2103c5ff8f8",
+  "provider_meta": {
+    "request_id": "6OKauW3OU9IF0EMvwqpj"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1,
+      "take": 2
+    },
+    "text": "Everybody's number is huge. Except mine! Huss, huss, huss, huss!",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 237382,
+  "schema_version": 1,
+  "source_sha256": "d01793bef88f2d2fe6ba181284c30dd7f716dea1141d7165e4ab8d95e7592a73",
+  "words": [
+    {
+      "end_sample": 27927,
+      "start_sample": 0,
+      "text": "Everybody's",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 41891,
+      "start_sample": 31418,
+      "text": "number",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 52364,
+      "start_sample": 45382,
+      "text": "is",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 90764,
+      "start_sample": 59345,
+      "text": "huge.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 115200,
+      "start_sample": 97745,
+      "text": "Except",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 146618,
+      "start_sample": 118691,
+      "text": "mine!",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 171055,
+      "start_sample": 153600,
+      "text": "Huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 188509,
+      "start_sample": 172800,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 205964,
+      "start_sample": 190255,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 237382,
+      "start_sample": 209455,
+      "text": "huss!",
+      "whitespace": " "
+    }
+  ]
+}

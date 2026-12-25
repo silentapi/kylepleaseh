@@ -1,9 +1,16 @@
-# HUSS: script, revision 3 (draft for owner approval)
+# HUSS: script, revision 3.1 (owner-approved rev 3, with owner-directed cold-open hook)
 
 **Premise (BRIEF):** In this town everyone has a number above their head for how many times they've farted.
 
 **Logline:** In a town where everyone's lifetime fart count floats over their head, the only kid stuck on
 zero trains like an athlete: *huss, huss, huss, huss!* At the town festival, a terrible joke finally makes him blow.
+
+**Revision 3.1 (owner, 2026-12-25):** "the script has the hush hush huss way too late. we need to hook the viewer in…
+if it's in the first few seconds that's when it'll hook them". The training huss now opens the film (cold open, 0–3 s);
+then (owner, same day): "Don't open the script on it… it has to be like… the same style as everyone else… it does need to be
+like one of the first few sentences". Final shape follows the meme's own format ("In this town, everybody…, except me." →
+"Huss, huss, huss, huss!"; see D-020): the huss lands in sentence 3, about 6 s in. One new line voiced; the old
+"Nobody trains like me" line is dropped so the middle does not stack four huss lines.
 
 **Changes since revision 2** (owner feedback, D-012 to D-016):
 - **HUSS** is now the meme's **training pant** ("Huss, huss, huss, huss!"), not a word for fart.
@@ -30,12 +37,12 @@ zero trains like an athlete: *huss, huss, huss, huss!* At the town festival, a t
 |---|---|---|
 | sh01_town | Wide candy street, neighbours strolling, a badge over every head. | "In this town, everybody has a number over their head." |
 | sh02_bunt | Mrs. Bunt wiggles. Green cloud, pop. Her badge ticks 4,201 → 4,202. | "It counts every fart you've ever done." |
-| sh03_lineup | Gus, then Nana: chests out, green badges. | "Gus? Seventy-seven thousand. Nana? Eighty-eight thousand." |
-| sh04_mayor | Plaza. Mayor Bigsby, gold **1,000,000**, sparkles. | "The mayor? One million." |
-| sh05_pip | Pip on the sidewalk. Red badge **0**. Record scratch. | "Me? Zero. Not once. Ever." |
-| sh06_dot | Dot points and laughs. | DOT: "Your butt is broken." |
-| sh07_train | Pip ties on a sweatband, dead serious. | "So I started training." |
-| sh08_squats | Pip squats on the lawn, one squat per HUSS. | "Nobody trains like me. **Huss, huss, huss, huss!**" |
+| sh03_except | Big green badges on everyone… then Pip, red **0**, in a sweatband, squatting; one squat per HUSS, yellow **HUSS!** pops. | "Everybody's number is huge. Except mine! **Huss, huss, huss, huss!**" |
+| sh04_lineup | Gus, then Nana: chests out, green badges. | "Gus? Seventy-seven thousand. Nana? Eighty-eight thousand." |
+| sh05_mayor | Plaza. Mayor Bigsby, gold **1,000,000**, sparkles. | "The mayor? One million." |
+| sh06_pip | Pip on the sidewalk. Red badge **0**. Record scratch. | "Me? Zero. Not once. Ever." |
+| sh07_dot | Dot points and laughs. | DOT: "Your butt is broken." |
+| sh08_train | Pip tightens the sweatband, dead serious. | "So I started training." |
 | sh09_beans | Kitchen: Pip shovels beans, then lifts a can like a dumbbell. | "Beans for breakfast. **Huss, huss, huss, huss!**" |
 | sh10_jacks | Dawn street: jumping jacks in time with the huss. The badge still reads 0. | "Five a.m. Every day. **Huss, huss, huss, huss!**" |
 | sh11_still | Close on the badge: 0. | "Still zero." |

@@ -1019,6 +1019,124 @@
      174545
     ]
    ]
+  },
+  "sh03new_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/5c654ca4573b3d9f92ae1ee85b6684dc4ed4a9da83e005e2bddf6c2d6796a49c/audio_48k.wav",
+   "cache": "miss",
+   "samples": 226909,
+   "text": "Everybody's number is huge. Except mine! Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Everybody's",
+     0,
+     27927
+    ],
+    [
+     "number",
+     31418,
+     41891
+    ],
+    [
+     "is",
+     45382,
+     52364
+    ],
+    [
+     "huge.",
+     59345,
+     90764
+    ],
+    [
+     "Except",
+     97745,
+     115200
+    ],
+    [
+     "mine!",
+     118691,
+     146618
+    ],
+    [
+     "Huss,",
+     153600,
+     167564
+    ],
+    [
+     "huss,",
+     169309,
+     183273
+    ],
+    [
+     "huss,",
+     185018,
+     198982
+    ],
+    [
+     "huss!",
+     200727,
+     226909
+    ]
+   ]
+  },
+  "sh03new_t2": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/bcf59f9cfe0c4cd5a1e1809ef51a28229feaa8ee97a513939127e2103c5ff8f8/audio_48k.wav",
+   "cache": "miss",
+   "samples": 237382,
+   "text": "Everybody's number is huge. Except mine! Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Everybody's",
+     0,
+     27927
+    ],
+    [
+     "number",
+     31418,
+     41891
+    ],
+    [
+     "is",
+     45382,
+     52364
+    ],
+    [
+     "huge.",
+     59345,
+     90764
+    ],
+    [
+     "Except",
+     97745,
+     115200
+    ],
+    [
+     "mine!",
+     118691,
+     146618
+    ],
+    [
+     "Huss,",
+     153600,
+     171055
+    ],
+    [
+     "huss,",
+     172800,
+     188509
+    ],
+    [
+     "huss,",
+     190255,
+     205964
+    ],
+    [
+     "huss!",
+     209455,
+     237382
+    ]
+   ]
   }
  }
 }
