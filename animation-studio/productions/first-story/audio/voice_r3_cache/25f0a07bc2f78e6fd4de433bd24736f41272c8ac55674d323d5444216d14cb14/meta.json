@@ -1,0 +1,115 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "add99e7531d26974c00fdf38d28dfa886fdbf584fc86895753eb7a06f2ac8647",
+  "created": "2026-12-25T23:19:47Z",
+  "elapsed_s": 1.76,
+  "key": "25f0a07bc2f78e6fd4de433bd24736f41272c8ac55674d323d5444216d14cb14",
+  "provider_meta": {
+    "request_id": "TmcdliTzHnoLduB8djTe"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "But Grandma said, you're not broken. You're backed up. Relax, and it all comes out.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 275782,
+  "schema_version": 1,
+  "source_sha256": "255c2f39141b524a521714dfb8a8f0209e041b2a06825b3acc7900c974b71dd8",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "But",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 24436,
+      "start_sample": 12218,
+      "text": "Grandma",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 41891,
+      "start_sample": 27927,
+      "text": "said,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 62836,
+      "start_sample": 55855,
+      "text": "you're",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 73309,
+      "start_sample": 68073,
+      "text": "not",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 115200,
+      "start_sample": 76800,
+      "text": "broken.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 125673,
+      "start_sample": 116945,
+      "text": "You're",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 139636,
+      "start_sample": 130909,
+      "text": "backed",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 171055,
+      "start_sample": 143127,
+      "text": "up.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 212945,
+      "start_sample": 178036,
+      "text": "Relax,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 216436,
+      "start_sample": 214691,
+      "text": "and",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 223418,
+      "start_sample": 219927,
+      "text": "it",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 237382,
+      "start_sample": 226909,
+      "text": "all",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 254836,
+      "start_sample": 240873,
+      "text": "comes",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 275782,
+      "start_sample": 258327,
+      "text": "out.",
+      "whitespace": " "
+    }
+  ]
+}

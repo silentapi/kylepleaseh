@@ -1,0 +1,97 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "e6d6c1da2738028d234ed2f43f20e4c1cd4736059b217f4344f545b553663641",
+  "created": "2026-12-25T23:19:42Z",
+  "elapsed_s": 1.37,
+  "key": "46680ae7f8c83c360a559ba4668dc18bf25d3604eb608552da61b877e3811eea",
+  "provider_meta": {
+    "request_id": "qwpCjmRAI2MKdbHOrx6P"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "And he made one rule. Still zero at twelve? You get banished.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 202473,
+  "schema_version": 1,
+  "source_sha256": "b7e96db0b344193d4d3684ffe88771321c57194c63a060720c69868332edc8ce",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "And",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 10473,
+      "start_sample": 8727,
+      "text": "he",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 24436,
+      "start_sample": 13964,
+      "text": "made",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 34909,
+      "start_sample": 27927,
+      "text": "one",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 68073,
+      "start_sample": 41891,
+      "text": "rule.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 90764,
+      "start_sample": 80291,
+      "text": "Still",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 104727,
+      "start_sample": 94255,
+      "text": "zero",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 111709,
+      "start_sample": 108218,
+      "text": "at",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 141382,
+      "start_sample": 115200,
+      "text": "twelve?",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 153600,
+      "start_sample": 150109,
+      "text": "You",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 164073,
+      "start_sample": 157091,
+      "text": "get",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 202473,
+      "start_sample": 167564,
+      "text": "banished.",
+      "whitespace": " "
+    }
+  ]
+}

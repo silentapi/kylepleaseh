@@ -1,0 +1,79 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "6b48225b79bb84b3cc7c580d9fb8255c3df0d32d96fba325eccbc6911f29a34f",
+  "created": "2026-12-25T23:19:41Z",
+  "elapsed_s": 1.92,
+  "key": "d0942579f32a4bfd615e8b22eec528e2f53bae8b647926c945fda9d8f09a73e3",
+  "provider_meta": {
+    "request_id": "8wLNoeybw81Uw4p8wsAF"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "You see, here, the biggest number runs the town.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 153600,
+  "schema_version": 1,
+  "source_sha256": "4b1639a46b445fc039456b6538aaeb7b298a5eeff6bd1c741a7abd91b12053a2",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "You",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 12218,
+      "text": "see,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 59345,
+      "start_sample": 31418,
+      "text": "here,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 69818,
+      "start_sample": 62836,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 87273,
+      "start_sample": 73309,
+      "text": "biggest",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 104727,
+      "start_sample": 90764,
+      "text": "number",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 118691,
+      "start_sample": 108218,
+      "text": "runs",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 125673,
+      "start_sample": 122182,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 153600,
+      "start_sample": 129164,
+      "text": "town.",
+      "whitespace": " "
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "a47406468a94554b7b59008db255b556eed70c5ed17ff5b7f226a3ffc38f553b",
+  "created": "2026-12-25T23:20:00Z",
+  "elapsed_s": 1.18,
+  "key": "37bd99d2c58085a73cf9427796fd71ffa3f4ae09154d6f28e3a092acc051e9fb",
+  "provider_meta": {
+    "request_id": "6alfZ3sYlI009qMEHXM5"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Nobody was looking at me anymore. So I finally relaxed.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 188509,
+  "schema_version": 1,
+  "source_sha256": "e4529f74b0fc45a2a7f8eda696a83df45d261c2ee5a537d96bb4666e3fb84724",
+  "words": [
+    {
+      "end_sample": 17455,
+      "start_sample": 0,
+      "text": "Nobody",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 24436,
+      "start_sample": 20945,
+      "text": "was",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 38400,
+      "start_sample": 27927,
+      "text": "looking",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 45382,
+      "start_sample": 41891,
+      "text": "at",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 52364,
+      "start_sample": 48873,
+      "text": "me",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 80291,
+      "start_sample": 55855,
+      "text": "anymore.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 111709,
+      "start_sample": 101236,
+      "text": "So",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 132655,
+      "start_sample": 122182,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 150109,
+      "start_sample": 141382,
+      "text": "finally",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 188509,
+      "start_sample": 155345,
+      "text": "relaxed.",
+      "whitespace": " "
+    }
+  ]
+}

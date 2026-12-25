@@ -1,0 +1,61 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "291bf402a0b1d35f6a7199d223792c68b8330c2678aedb461fe3eebbe180f345",
+  "created": "2026-12-25T23:19:47Z",
+  "elapsed_s": 0.74,
+  "key": "8f398ab09c8dc8eb522e973391277d89b803287a8d705e4953b0e6bdf78b66b5",
+  "provider_meta": {
+    "request_id": "c3QmN4MQURxp01oLUlQF"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "I didn't have time to relax.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 90764,
+  "schema_version": 1,
+  "source_sha256": "9491d88d8c8391599a7e4f4cced660870acd198861533a2b9166887fe2210a7f",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 17455,
+      "start_sample": 10473,
+      "text": "didn't",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 20945,
+      "text": "have",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 45382,
+      "start_sample": 36655,
+      "text": "time",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 48873,
+      "start_sample": 47127,
+      "text": "to",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 90764,
+      "start_sample": 52364,
+      "text": "relax.",
+      "whitespace": " "
+    }
+  ]
+}

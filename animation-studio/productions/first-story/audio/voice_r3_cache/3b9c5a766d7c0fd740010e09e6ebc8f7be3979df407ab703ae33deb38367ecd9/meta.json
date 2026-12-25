@@ -1,0 +1,37 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "a90f76eeba46688518a2b43e497915fad3e600c18454c93d116788a0e57a3fd0",
+  "created": "2026-12-25T23:19:53Z",
+  "elapsed_s": 0.6,
+  "key": "3b9c5a766d7c0fd740010e09e6ebc8f7be3979df407ab703ae33deb38367ecd9",
+  "provider_meta": {
+    "request_id": "3boPi25L0UnLosxrkp8H"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Three! Two!",
+    "voice": "pqHfZKP75CvOlQylNhV4"
+  },
+  "sample_rate": 48000,
+  "samples": 76800,
+  "schema_version": 1,
+  "source_sha256": "c39d89dcdba55583e34248cd22ce0c5a5ed6497d4c85f4fb0fd6cc455ff981e4",
+  "words": [
+    {
+      "end_sample": 45382,
+      "start_sample": 0,
+      "text": "Three!",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 76800,
+      "start_sample": 48873,
+      "text": "Two!",
+      "whitespace": " "
+    }
+  ]
+}

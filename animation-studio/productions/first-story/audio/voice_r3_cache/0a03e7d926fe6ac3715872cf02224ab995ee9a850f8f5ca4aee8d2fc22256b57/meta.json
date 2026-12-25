@@ -1,0 +1,67 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "39c6752e21d270feda49155a005bcf403465c124d627a70a226ba280de401165",
+  "created": "2026-12-25T23:19:51Z",
+  "elapsed_s": 0.91,
+  "key": "0a03e7d926fe6ac3715872cf02224ab995ee9a850f8f5ca4aee8d2fc22256b57",
+  "provider_meta": {
+    "request_id": "DSRcDGvhRIaiU8T1fBof"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Why paint a number you already have?",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 101236,
+  "schema_version": 1,
+  "source_sha256": "d84e33c09b7f1281cf4d6399e1cb622228a31cc0894b1ed4817c29181f0463cb",
+  "words": [
+    {
+      "end_sample": 10473,
+      "start_sample": 0,
+      "text": "Why",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 20945,
+      "start_sample": 13964,
+      "text": "paint",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 24436,
+      "text": "a",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 45382,
+      "start_sample": 31418,
+      "text": "number",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 52364,
+      "start_sample": 48873,
+      "text": "you",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 73309,
+      "start_sample": 55855,
+      "text": "already",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 101236,
+      "start_sample": 83782,
+      "text": "have?",
+      "whitespace": " "
+    }
+  ]
+}

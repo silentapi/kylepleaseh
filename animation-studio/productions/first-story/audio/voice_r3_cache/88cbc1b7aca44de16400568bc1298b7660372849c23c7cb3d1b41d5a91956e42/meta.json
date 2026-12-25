@@ -1,0 +1,61 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "57e4675d795a16734af3244cb3a8247fea1a5cdc62054bb0e265e6964e5eca68",
+  "created": "2026-12-25T23:19:54Z",
+  "elapsed_s": 0.76,
+  "key": "88cbc1b7aca44de16400568bc1298b7660372849c23c7cb3d1b41d5a91956e42",
+  "provider_meta": {
+    "request_id": "34ljOGftYadL1fKBbqLH"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "I yelled, take off your hat!",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 94255,
+  "schema_version": 1,
+  "source_sha256": "405e087e6c1a4cc5ac149b68bf54a1e615ef36dd6a1d9bad4530c8ed28893aa3",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 34909,
+      "start_sample": 8727,
+      "text": "yelled,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 48873,
+      "start_sample": 41891,
+      "text": "take",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 59345,
+      "start_sample": 54109,
+      "text": "off",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 66327,
+      "start_sample": 62836,
+      "text": "your",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 94255,
+      "start_sample": 69818,
+      "text": "hat!",
+      "whitespace": " "
+    }
+  ]
+}

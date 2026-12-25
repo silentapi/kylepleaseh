@@ -1,0 +1,55 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "36074f2ddf7fb3dc9390b6d1f41b3bad0d2e8cdac56c2be68282a68d08308841",
+  "created": "2026-12-25T23:19:52Z",
+  "elapsed_s": 0.89,
+  "key": "9d26581d2c7924f07c58c4df39c3317ff95173f4b877100699392d31d80d2d6a",
+  "provider_meta": {
+    "request_id": "bvd76LctSVZrDKhA7wu0"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "You've got ten seconds, Zero.",
+    "voice": "pqHfZKP75CvOlQylNhV4"
+  },
+  "sample_rate": 48000,
+  "samples": 90764,
+  "schema_version": 1,
+  "source_sha256": "06b9586bb0ab923b87e1d7cc2a778fae5aeba36b78c4238e182f03e90ad1d2cb",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "You've",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 17455,
+      "start_sample": 12218,
+      "text": "got",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 22691,
+      "text": "ten",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 54109,
+      "start_sample": 34909,
+      "text": "seconds,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 90764,
+      "start_sample": 55855,
+      "text": "Zero.",
+      "whitespace": " "
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "ade0f7cb73fe9a4ea57516b4a42f0b78e823763288e01df44db685c9a76f887b",
+  "created": "2026-12-25T23:19:43Z",
+  "elapsed_s": 0.84,
+  "key": "9e1ef4255edecb5f68509a059e258929574fe2e6ebc0ff6f259acb46a4a7df04",
+  "provider_meta": {
+    "request_id": "RLJY0k667lVc7SGLCcNv"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "I was turning twelve on Saturday.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 97745,
+  "schema_version": 1,
+  "source_sha256": "cea0dc987f0434cb248532ede1c9b019630b93b9c060d9eb29e3adac00594fc3",
+  "words": [
+    {
+      "end_sample": 3491,
+      "start_sample": 0,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 13964,
+      "start_sample": 8727,
+      "text": "was",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 31418,
+      "start_sample": 17455,
+      "text": "turning",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 52364,
+      "start_sample": 36655,
+      "text": "twelve",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 59345,
+      "start_sample": 55855,
+      "text": "on",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 97745,
+      "start_sample": 62836,
+      "text": "Saturday.",
+      "whitespace": " "
+    }
+  ]
+}

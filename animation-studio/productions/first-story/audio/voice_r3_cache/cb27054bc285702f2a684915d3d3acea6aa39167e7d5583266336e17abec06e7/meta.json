@@ -1,0 +1,91 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "bdccc1ccdc1d098b6a6ef92a9dec572d52791b4773365521adc6476b607d87b2",
+  "created": "2026-12-25T23:20:02Z",
+  "elapsed_s": 1.32,
+  "key": "cb27054bc285702f2a684915d3d3acea6aa39167e7d5583266336e17abec06e7",
+  "provider_meta": {
+    "request_id": "yY4FqOV7f7UiOiyajfM5"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Grandma was right. Twelve years of farts came out at once.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 205964,
+  "schema_version": 1,
+  "source_sha256": "562f1862769a8a810d11b0cbd3fb39331e83ef38ffc070de5f0f87e1750abb1c",
+  "words": [
+    {
+      "end_sample": 20945,
+      "start_sample": 0,
+      "text": "Grandma",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 31418,
+      "start_sample": 24436,
+      "text": "was",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 52364,
+      "start_sample": 34909,
+      "text": "right.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 90764,
+      "start_sample": 73309,
+      "text": "Twelve",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 111709,
+      "start_sample": 97745,
+      "text": "years",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 122182,
+      "start_sample": 116945,
+      "text": "of",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 143127,
+      "start_sample": 125673,
+      "text": "farts",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 153600,
+      "start_sample": 146618,
+      "text": "came",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 160582,
+      "start_sample": 157091,
+      "text": "out",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 167564,
+      "start_sample": 164073,
+      "text": "at",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 205964,
+      "start_sample": 178036,
+      "text": "once.",
+      "whitespace": " "
+    }
+  ]
+}

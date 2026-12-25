@@ -108,3 +108,4 @@ Evidence: `reports/m2/`.
 - 2026-12-25: D-023 script rev 4.1 (3 reviews merged), r4.1 voice batch (722 chars) recorded + QC'd; full read 56.8 s sent for owner listen. Next: rev 4.1 storyboard in toy look.
 - 2026-12-25: D-024 script rev 5 (narration-style polish, blind A/B preferred, logic fixes); awaiting owner approval + voice ask (≤700 cr).
 - 2026-12-25: D-025 script rev 6 (causal through-line; because-column audit); awaiting owner approval + voice ask (≤1,100 cr).
+- 2026-12-25: D-026 rev 6 approved; r6 voice batch (928 chars) recorded, ASR-clean; full read 78.9 s sent. Next: key-scene stills.

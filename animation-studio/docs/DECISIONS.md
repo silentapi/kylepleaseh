@@ -299,3 +299,10 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   → "who'd suspect the guy banishing zeros?" → attention leaves Pip → he relaxes → twelve years come out → biggest number
   runs the town → he makes the rules. An independent cause-and-effect check found 4 weak links, all fixed.
 - ~85 s, 36 lines, 16 reused, 20 new. Awaiting owner approval + voice ask (≤1,100 credits). Rule 13 added to the style guide.
+
+## D-026 — Rev 6 approved; voice batch r6 recorded (2026-12-25)
+- Owner: "looks good. go ahead and do it" (approves script rev 6 and the ≤1,100-credit batch). Approval record in
+  `approvals/voice_batch/` (revision r6); 20 requests, 928 chars. Per-take ASR at 16 kHz: all 20 word-exact.
+- Full read at D-021 pacing: 78.9 s (`previews/voice_r6_full_read.m4a`; timeline `audio/voice_r6_timeline.json`).
+  Paid cache entries copied to `audio/voice_r3_cache/`.
+- Owner then asked for key-scene stills (not the whole video) to read along with the audio and to review for fixes.

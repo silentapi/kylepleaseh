@@ -1,0 +1,85 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "1b215132b6d6ea94f242e28acd9e12cd37d95af1ca7982c9bb8b990ed65896b5",
+  "created": "2026-12-25T23:19:44Z",
+  "elapsed_s": 1.29,
+  "key": "0f9301b097cdc5b802c2a99170dba99bc47c542ccd5718054305eb814fcc430e",
+  "provider_meta": {
+    "request_id": "O24G2AwQMLXGeLqSfKHS"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "The problem? When I try, I get nervous and clench.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 181527,
+  "schema_version": 1,
+  "source_sha256": "e118dc0c0694a77b0df99e9d30b1654f25928135529ac6e812cc301112f97953",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "The",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 31418,
+      "start_sample": 17455,
+      "text": "problem?",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 55855,
+      "start_sample": 52364,
+      "text": "When",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 62836,
+      "start_sample": 59345,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 101236,
+      "start_sample": 66327,
+      "text": "try,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 104727,
+      "start_sample": 102982,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 111709,
+      "start_sample": 108218,
+      "text": "get",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 136145,
+      "start_sample": 118691,
+      "text": "nervous",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 146618,
+      "start_sample": 141382,
+      "text": "and",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 181527,
+      "start_sample": 150109,
+      "text": "clench.",
+      "whitespace": " "
+    }
+  ]
+}

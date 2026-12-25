@@ -1,0 +1,55 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "e02711d55ab1e39403aa762649f4926489e6864a8ca21c50b893ecf48ba75396",
+  "created": "2026-12-25T23:19:53Z",
+  "elapsed_s": 0.78,
+  "key": "643dc4cdd74f027f881ccdcca09915ea4d9067dbb3d768e363922277b481822a",
+  "provider_meta": {
+    "request_id": "HYkJFTTLi6ruJJerSDd8"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Then I remembered the paintbrush.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 94255,
+  "schema_version": 1,
+  "source_sha256": "bc31fec3f70b6b2841d610f79ad6aafb64af593123e4c737831269800feb3205",
+  "words": [
+    {
+      "end_sample": 13964,
+      "start_sample": 0,
+      "text": "Then",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 24436,
+      "start_sample": 20945,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 45382,
+      "start_sample": 27927,
+      "text": "remembered",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 48873,
+      "start_sample": 47127,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 94255,
+      "start_sample": 52364,
+      "text": "paintbrush.",
+      "whitespace": " "
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "bd6a94fc04f7f09e5569d635b651cd22b3d21a3cec688a4bb2095f180c2e12cd",
+  "created": "2026-12-25T23:19:55Z",
+  "elapsed_s": 1.17,
+  "key": "23ff08513e9c7f296e5b4a8c5ed98b4add794abab4af971ead68071e4a728f68",
+  "provider_meta": {
+    "request_id": "P2NWdXfJGPL7oemuxLXU"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Dot teases me. But nobody banishes her little brother.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 171055,
+  "schema_version": 1,
+  "source_sha256": "2ecdd439007be8fd895f1936611df6da0a3fa02112f5039ac55a57941223c888",
+  "words": [
+    {
+      "end_sample": 17455,
+      "start_sample": 0,
+      "text": "Dot",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 34909,
+      "start_sample": 20945,
+      "text": "teases",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 59345,
+      "start_sample": 38400,
+      "text": "me.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 76800,
+      "start_sample": 69818,
+      "text": "But",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 101236,
+      "start_sample": 83782,
+      "text": "nobody",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 125673,
+      "start_sample": 104727,
+      "text": "banishes",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 132655,
+      "start_sample": 129164,
+      "text": "her",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 139636,
+      "start_sample": 136145,
+      "text": "little",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 171055,
+      "start_sample": 146618,
+      "text": "brother.",
+      "whitespace": " "
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "bef47a16358df84e1ce0059f7a3276e41fa9b26d93b880e40b54251ec645f237",
+  "created": "2026-12-25T23:19:49Z",
+  "elapsed_s": 1.13,
+  "key": "f641da204f647567bfb4b21351a50eee1f4fc59b6105bc1d2213683cf5baa852",
+  "provider_meta": {
+    "request_id": "vFAUt1WcLA8sQVUHH1e9"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "But the harder I tried, the tighter I clenched.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 146618,
+  "schema_version": 1,
+  "source_sha256": "e23bc3df7b0a312f5f081d442140470eae64f567b8d66b6759c39239aa0be837",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "But",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 13964,
+      "start_sample": 10473,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 19200,
+      "text": "harder",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 34909,
+      "start_sample": 31418,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 73309,
+      "start_sample": 38400,
+      "text": "tried,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 83782,
+      "start_sample": 78545,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 101236,
+      "start_sample": 90764,
+      "text": "tighter",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 111709,
+      "start_sample": 104727,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 146618,
+      "start_sample": 115200,
+      "text": "clenched.",
+      "whitespace": " "
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "7fb832ae818c44775237589b0d598fa96307d1b382881a87ed90087cd16fb675",
+  "created": "2026-12-25T23:19:45Z",
+  "elapsed_s": 0.83,
+  "key": "9b87df3d557aed816e6ea1b56415856e97035700ec88a1b0698785f0c07111d2",
+  "provider_meta": {
+    "request_id": "CRt0Z79H9uhYMp2GYzWM"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "My big sister Dot was really supportive.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 122182,
+  "schema_version": 1,
+  "source_sha256": "b6c03a6fcf12e35056b301ec781db212b863de376c881e7d94661bf2e3009770",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "My",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 13964,
+      "start_sample": 10473,
+      "text": "big",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 31418,
+      "start_sample": 17455,
+      "text": "sister",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 52364,
+      "start_sample": 38400,
+      "text": "Dot",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 66327,
+      "start_sample": 59345,
+      "text": "was",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 83782,
+      "start_sample": 69818,
+      "text": "really",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 122182,
+      "start_sample": 87273,
+      "text": "supportive.",
+      "whitespace": " "
+    }
+  ]
+}

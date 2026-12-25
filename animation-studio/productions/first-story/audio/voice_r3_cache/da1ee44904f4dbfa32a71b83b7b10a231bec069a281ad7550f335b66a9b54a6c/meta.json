@@ -1,0 +1,121 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "b944f59d55dad87a91fc816132c105a8acb88fe70da0764bb0ccff0c21c5d841",
+  "created": "2026-12-25T23:19:50Z",
+  "elapsed_s": 1.57,
+  "key": "da1ee44904f4dbfa32a71b83b7b10a231bec069a281ad7550f335b66a9b54a6c",
+  "provider_meta": {
+    "request_id": "W9dGHTazrB1f2tQkM4wL"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Friday night, I jogged past the mayor's window. He was painting the number on his hat.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 233891,
+  "schema_version": 1,
+  "source_sha256": "a3067352e16fcaf5c38c6b912e5dd8267acf3ce5d1722aa00b33fd180f52037a",
+  "words": [
+    {
+      "end_sample": 13964,
+      "start_sample": 0,
+      "text": "Friday",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 38400,
+      "start_sample": 17455,
+      "text": "night,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 45382,
+      "start_sample": 41891,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 62836,
+      "start_sample": 48873,
+      "text": "jogged",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 76800,
+      "start_sample": 69818,
+      "text": "past",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 80291,
+      "start_sample": 78545,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 97745,
+      "start_sample": 83782,
+      "text": "mayor's",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 129164,
+      "start_sample": 101236,
+      "text": "window.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 143127,
+      "start_sample": 139636,
+      "text": "He",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 153600,
+      "start_sample": 146618,
+      "text": "was",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 167564,
+      "start_sample": 158836,
+      "text": "painting",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 174545,
+      "start_sample": 171055,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 192000,
+      "start_sample": 178036,
+      "text": "number",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 198982,
+      "start_sample": 195491,
+      "text": "on",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 205964,
+      "start_sample": 202473,
+      "text": "his",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 233891,
+      "start_sample": 209455,
+      "text": "hat.",
+      "whitespace": " "
+    }
+  ]
+}

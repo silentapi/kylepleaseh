@@ -1,0 +1,43 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "e4f791a557b6c72dc761a1fc8af20105c10665c156ed82f6ac649af61e9f12b0",
+  "created": "2026-12-25T23:19:56Z",
+  "elapsed_s": 0.58,
+  "key": "a8a45a190f238880256f8d0fceac33892a8c9052bc7b97988f582450277a0e40",
+  "provider_meta": {
+    "request_id": "9laiuckLA9F0PcNa1Gpv"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "She grabbed it.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 45382,
+  "schema_version": 1,
+  "source_sha256": "397b642d917619c006a7562a63b2b387e73cee761d4c8a861c1eeed570327184",
+  "words": [
+    {
+      "end_sample": 10473,
+      "start_sample": 0,
+      "text": "She",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 24436,
+      "start_sample": 15709,
+      "text": "grabbed",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 45382,
+      "start_sample": 27927,
+      "text": "it.",
+      "whitespace": " "
+    }
+  ]
+}

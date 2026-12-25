@@ -2012,6 +2012,1051 @@
      237382
     ]
    ]
+  },
+  "sh05_runs_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/d0942579f32a4bfd615e8b22eec528e2f53bae8b647926c945fda9d8f09a73e3/audio_48k.wav",
+   "cache": "miss",
+   "samples": 153600,
+   "text": "You see, here, the biggest number runs the town.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "You",
+     0,
+     6982
+    ],
+    [
+     "see,",
+     12218,
+     27927
+    ],
+    [
+     "here,",
+     31418,
+     59345
+    ],
+    [
+     "the",
+     62836,
+     69818
+    ],
+    [
+     "biggest",
+     73309,
+     87273
+    ],
+    [
+     "number",
+     90764,
+     104727
+    ],
+    [
+     "runs",
+     108218,
+     118691
+    ],
+    [
+     "the",
+     122182,
+     125673
+    ],
+    [
+     "town.",
+     129164,
+     153600
+    ]
+   ]
+  },
+  "sh07_rule_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/46680ae7f8c83c360a559ba4668dc18bf25d3604eb608552da61b877e3811eea/audio_48k.wav",
+   "cache": "miss",
+   "samples": 202473,
+   "text": "And he made one rule. Still zero at twelve? You get banished.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "And",
+     0,
+     6982
+    ],
+    [
+     "he",
+     8727,
+     10473
+    ],
+    [
+     "made",
+     13964,
+     24436
+    ],
+    [
+     "one",
+     27927,
+     34909
+    ],
+    [
+     "rule.",
+     41891,
+     68073
+    ],
+    [
+     "Still",
+     80291,
+     90764
+    ],
+    [
+     "zero",
+     94255,
+     104727
+    ],
+    [
+     "at",
+     108218,
+     111709
+    ],
+    [
+     "twelve?",
+     115200,
+     141382
+    ],
+    [
+     "You",
+     150109,
+     153600
+    ],
+    [
+     "get",
+     157091,
+     164073
+    ],
+    [
+     "banished.",
+     167564,
+     202473
+    ]
+   ]
+  },
+  "sh08_birthday_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/9e1ef4255edecb5f68509a059e258929574fe2e6ebc0ff6f259acb46a4a7df04/audio_48k.wav",
+   "cache": "miss",
+   "samples": 97745,
+   "text": "I was turning twelve on Saturday.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "I",
+     0,
+     3491
+    ],
+    [
+     "was",
+     8727,
+     13964
+    ],
+    [
+     "turning",
+     17455,
+     31418
+    ],
+    [
+     "twelve",
+     36655,
+     52364
+    ],
+    [
+     "on",
+     55855,
+     59345
+    ],
+    [
+     "Saturday.",
+     62836,
+     97745
+    ]
+   ]
+  },
+  "sh09_problem_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/0f9301b097cdc5b802c2a99170dba99bc47c542ccd5718054305eb814fcc430e/audio_48k.wav",
+   "cache": "miss",
+   "samples": 181527,
+   "text": "The problem? When I try, I get nervous and clench.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "The",
+     0,
+     6982
+    ],
+    [
+     "problem?",
+     17455,
+     31418
+    ],
+    [
+     "When",
+     52364,
+     55855
+    ],
+    [
+     "I",
+     59345,
+     62836
+    ],
+    [
+     "try,",
+     66327,
+     101236
+    ],
+    [
+     "I",
+     102982,
+     104727
+    ],
+    [
+     "get",
+     108218,
+     111709
+    ],
+    [
+     "nervous",
+     118691,
+     136145
+    ],
+    [
+     "and",
+     141382,
+     146618
+    ],
+    [
+     "clench.",
+     150109,
+     181527
+    ]
+   ]
+  },
+  "sh10_sister_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/9b87df3d557aed816e6ea1b56415856e97035700ec88a1b0698785f0c07111d2/audio_48k.wav",
+   "cache": "miss",
+   "samples": 122182,
+   "text": "My big sister Dot was really supportive.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "My",
+     0,
+     6982
+    ],
+    [
+     "big",
+     10473,
+     13964
+    ],
+    [
+     "sister",
+     17455,
+     31418
+    ],
+    [
+     "Dot",
+     38400,
+     52364
+    ],
+    [
+     "was",
+     59345,
+     66327
+    ],
+    [
+     "really",
+     69818,
+     83782
+    ],
+    [
+     "supportive.",
+     87273,
+     122182
+    ]
+   ]
+  },
+  "sh12_grandma_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/25f0a07bc2f78e6fd4de433bd24736f41272c8ac55674d323d5444216d14cb14/audio_48k.wav",
+   "cache": "miss",
+   "samples": 275782,
+   "text": "But Grandma said, you're not broken. You're backed up. Relax, and it all comes out.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "But",
+     0,
+     6982
+    ],
+    [
+     "Grandma",
+     12218,
+     24436
+    ],
+    [
+     "said,",
+     27927,
+     41891
+    ],
+    [
+     "you're",
+     55855,
+     62836
+    ],
+    [
+     "not",
+     68073,
+     73309
+    ],
+    [
+     "broken.",
+     76800,
+     115200
+    ],
+    [
+     "You're",
+     116945,
+     125673
+    ],
+    [
+     "backed",
+     130909,
+     139636
+    ],
+    [
+     "up.",
+     143127,
+     171055
+    ],
+    [
+     "Relax,",
+     178036,
+     212945
+    ],
+    [
+     "and",
+     214691,
+     216436
+    ],
+    [
+     "it",
+     219927,
+     223418
+    ],
+    [
+     "all",
+     226909,
+     237382
+    ],
+    [
+     "comes",
+     240873,
+     254836
+    ],
+    [
+     "out.",
+     258327,
+     275782
+    ]
+   ]
+  },
+  "sh13_notime_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/8f398ab09c8dc8eb522e973391277d89b803287a8d705e4953b0e6bdf78b66b5/audio_48k.wav",
+   "cache": "miss",
+   "samples": 90764,
+   "text": "I didn't have time to relax.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "I",
+     0,
+     6982
+    ],
+    [
+     "didn't",
+     10473,
+     17455
+    ],
+    [
+     "have",
+     20945,
+     27927
+    ],
+    [
+     "time",
+     36655,
+     45382
+    ],
+    [
+     "to",
+     47127,
+     48873
+    ],
+    [
+     "relax.",
+     52364,
+     90764
+    ]
+   ]
+  },
+  "sh17_tighter_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/f641da204f647567bfb4b21351a50eee1f4fc59b6105bc1d2213683cf5baa852/audio_48k.wav",
+   "cache": "miss",
+   "samples": 146618,
+   "text": "But the harder I tried, the tighter I clenched.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "But",
+     0,
+     6982
+    ],
+    [
+     "the",
+     10473,
+     13964
+    ],
+    [
+     "harder",
+     19200,
+     27927
+    ],
+    [
+     "I",
+     31418,
+     34909
+    ],
+    [
+     "tried,",
+     38400,
+     73309
+    ],
+    [
+     "the",
+     78545,
+     83782
+    ],
+    [
+     "tighter",
+     90764,
+     101236
+    ],
+    [
+     "I",
+     104727,
+     111709
+    ],
+    [
+     "clenched.",
+     115200,
+     146618
+    ]
+   ]
+  },
+  "sh19_window_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/da1ee44904f4dbfa32a71b83b7b10a231bec069a281ad7550f335b66a9b54a6c/audio_48k.wav",
+   "cache": "miss",
+   "samples": 233891,
+   "text": "Friday night, I jogged past the mayor's window. He was painting the number on his hat.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Friday",
+     0,
+     13964
+    ],
+    [
+     "night,",
+     17455,
+     38400
+    ],
+    [
+     "I",
+     41891,
+     45382
+    ],
+    [
+     "jogged",
+     48873,
+     62836
+    ],
+    [
+     "past",
+     69818,
+     76800
+    ],
+    [
+     "the",
+     78545,
+     80291
+    ],
+    [
+     "mayor's",
+     83782,
+     97745
+    ],
+    [
+     "window.",
+     101236,
+     129164
+    ],
+    [
+     "He",
+     139636,
+     143127
+    ],
+    [
+     "was",
+     146618,
+     153600
+    ],
+    [
+     "painting",
+     158836,
+     167564
+    ],
+    [
+     "the",
+     171055,
+     174545
+    ],
+    [
+     "number",
+     178036,
+     192000
+    ],
+    [
+     "on",
+     195491,
+     198982
+    ],
+    [
+     "his",
+     202473,
+     205964
+    ],
+    [
+     "hat.",
+     209455,
+     233891
+    ]
+   ]
+  },
+  "sh19b_why_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/0a03e7d926fe6ac3715872cf02224ab995ee9a850f8f5ca4aee8d2fc22256b57/audio_48k.wav",
+   "cache": "miss",
+   "samples": 101236,
+   "text": "Why paint a number you already have?",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Why",
+     0,
+     10473
+    ],
+    [
+     "paint",
+     13964,
+     20945
+    ],
+    [
+     "a",
+     24436,
+     27927
+    ],
+    [
+     "number",
+     31418,
+     45382
+    ],
+    [
+     "you",
+     48873,
+     52364
+    ],
+    [
+     "already",
+     55855,
+     73309
+    ],
+    [
+     "have?",
+     83782,
+     101236
+    ]
+   ]
+  },
+  "sh22_ten_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/9d26581d2c7924f07c58c4df39c3317ff95173f4b877100699392d31d80d2d6a/audio_48k.wav",
+   "cache": "miss",
+   "samples": 90764,
+   "text": "You've got ten seconds, Zero.",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "words": [
+    [
+     "You've",
+     0,
+     6982
+    ],
+    [
+     "got",
+     12218,
+     17455
+    ],
+    [
+     "ten",
+     22691,
+     27927
+    ],
+    [
+     "seconds,",
+     34909,
+     54109
+    ],
+    [
+     "Zero.",
+     55855,
+     90764
+    ]
+   ]
+  },
+  "sh24_count_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/3b9c5a766d7c0fd740010e09e6ebc8f7be3979df407ab703ae33deb38367ecd9/audio_48k.wav",
+   "cache": "miss",
+   "samples": 76800,
+   "text": "Three! Two!",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "words": [
+    [
+     "Three!",
+     0,
+     45382
+    ],
+    [
+     "Two!",
+     48873,
+     76800
+    ]
+   ]
+  },
+  "sh25_remember_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/643dc4cdd74f027f881ccdcca09915ea4d9067dbb3d768e363922277b481822a/audio_48k.wav",
+   "cache": "miss",
+   "samples": 94255,
+   "text": "Then I remembered the paintbrush.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Then",
+     0,
+     13964
+    ],
+    [
+     "I",
+     20945,
+     24436
+    ],
+    [
+     "remembered",
+     27927,
+     45382
+    ],
+    [
+     "the",
+     47127,
+     48873
+    ],
+    [
+     "paintbrush.",
+     52364,
+     94255
+    ]
+   ]
+  },
+  "sh26_yell_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/88cbc1b7aca44de16400568bc1298b7660372849c23c7cb3d1b41d5a91956e42/audio_48k.wav",
+   "cache": "miss",
+   "samples": 94255,
+   "text": "I yelled, take off your hat!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "I",
+     0,
+     6982
+    ],
+    [
+     "yelled,",
+     8727,
+     34909
+    ],
+    [
+     "take",
+     41891,
+     48873
+    ],
+    [
+     "off",
+     54109,
+     59345
+    ],
+    [
+     "your",
+     62836,
+     66327
+    ],
+    [
+     "hat!",
+     69818,
+     94255
+    ]
+   ]
+  },
+  "sh28_sister_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/23ff08513e9c7f296e5b4a8c5ed98b4add794abab4af971ead68071e4a728f68/audio_48k.wav",
+   "cache": "miss",
+   "samples": 171055,
+   "text": "Dot teases me. But nobody banishes her little brother.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Dot",
+     0,
+     17455
+    ],
+    [
+     "teases",
+     20945,
+     34909
+    ],
+    [
+     "me.",
+     38400,
+     59345
+    ],
+    [
+     "But",
+     69818,
+     76800
+    ],
+    [
+     "nobody",
+     83782,
+     101236
+    ],
+    [
+     "banishes",
+     104727,
+     125673
+    ],
+    [
+     "her",
+     129164,
+     132655
+    ],
+    [
+     "little",
+     136145,
+     139636
+    ],
+    [
+     "brother.",
+     146618,
+     171055
+    ]
+   ]
+  },
+  "sh29_grab_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/a8a45a190f238880256f8d0fceac33892a8c9052bc7b97988f582450277a0e40/audio_48k.wav",
+   "cache": "miss",
+   "samples": 45382,
+   "text": "She grabbed it.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "She",
+     0,
+     10473
+    ],
+    [
+     "grabbed",
+     15709,
+     24436
+    ],
+    [
+     "it.",
+     27927,
+     45382
+    ]
+   ]
+  },
+  "sh30_zero_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/c01347dc960b5ca74c5853da29897949b5b4853f66d5ff33a8d066d26498598b/audio_48k.wav",
+   "cache": "miss",
+   "samples": 233891,
+   "text": "The paint was still wet. And under the hat? His real number. Zero.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "The",
+     0,
+     6982
+    ],
+    [
+     "paint",
+     12218,
+     17455
+    ],
+    [
+     "was",
+     20945,
+     27927
+    ],
+    [
+     "still",
+     33164,
+     38400
+    ],
+    [
+     "wet.",
+     45382,
+     69818
+    ],
+    [
+     "And",
+     80291,
+     83782
+    ],
+    [
+     "under",
+     87273,
+     94255
+    ],
+    [
+     "the",
+     96000,
+     97745
+    ],
+    [
+     "hat?",
+     101236,
+     125673
+    ],
+    [
+     "His",
+     136145,
+     143127
+    ],
+    [
+     "real",
+     146618,
+     157091
+    ],
+    [
+     "number.",
+     160582,
+     190255
+    ],
+    [
+     "Zero.",
+     202473,
+     233891
+    ]
+   ]
+  },
+  "sh31_why_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/c57ece59faa4e093ade36a0ee96240d8e0224ebc786bdacf95032108a09b0d10/audio_48k.wav",
+   "cache": "miss",
+   "samples": 188509,
+   "text": "That's why he made the rule. Who'd suspect the guy banishing zeros?",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "That's",
+     0,
+     12218
+    ],
+    [
+     "why",
+     13964,
+     20945
+    ],
+    [
+     "he",
+     24436,
+     27927
+    ],
+    [
+     "made",
+     31418,
+     34909
+    ],
+    [
+     "the",
+     38400,
+     40145
+    ],
+    [
+     "rule.",
+     41891,
+     69818
+    ],
+    [
+     "Who'd",
+     80291,
+     87273
+    ],
+    [
+     "suspect",
+     92509,
+     104727
+    ],
+    [
+     "the",
+     106473,
+     108218
+    ],
+    [
+     "guy",
+     111709,
+     122182
+    ],
+    [
+     "banishing",
+     125673,
+     146618
+    ],
+    [
+     "zeros?",
+     153600,
+     188509
+    ]
+   ]
+  },
+  "sh33_relax_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/37bd99d2c58085a73cf9427796fd71ffa3f4ae09154d6f28e3a092acc051e9fb/audio_48k.wav",
+   "cache": "miss",
+   "samples": 188509,
+   "text": "Nobody was looking at me anymore. So I finally relaxed.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Nobody",
+     0,
+     17455
+    ],
+    [
+     "was",
+     20945,
+     24436
+    ],
+    [
+     "looking",
+     27927,
+     38400
+    ],
+    [
+     "at",
+     41891,
+     45382
+    ],
+    [
+     "me",
+     48873,
+     52364
+    ],
+    [
+     "anymore.",
+     55855,
+     80291
+    ],
+    [
+     "So",
+     101236,
+     111709
+    ],
+    [
+     "I",
+     122182,
+     132655
+    ],
+    [
+     "finally",
+     141382,
+     150109
+    ],
+    [
+     "relaxed.",
+     155345,
+     188509
+    ]
+   ]
+  },
+  "sh34_blast_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/cb27054bc285702f2a684915d3d3acea6aa39167e7d5583266336e17abec06e7/audio_48k.wav",
+   "cache": "miss",
+   "samples": 205964,
+   "text": "Grandma was right. Twelve years of farts came out at once.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Grandma",
+     0,
+     20945
+    ],
+    [
+     "was",
+     24436,
+     31418
+    ],
+    [
+     "right.",
+     34909,
+     52364
+    ],
+    [
+     "Twelve",
+     73309,
+     90764
+    ],
+    [
+     "years",
+     97745,
+     111709
+    ],
+    [
+     "of",
+     116945,
+     122182
+    ],
+    [
+     "farts",
+     125673,
+     143127
+    ],
+    [
+     "came",
+     146618,
+     153600
+    ],
+    [
+     "out",
+     157091,
+     160582
+    ],
+    [
+     "at",
+     164073,
+     167564
+    ],
+    [
+     "once.",
+     178036,
+     205964
+    ]
+   ]
   }
  }
 }

@@ -1,0 +1,103 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "e7a69a6ad147e4a99a825439eefc4c236dd4fc227f650666ad787c1cecc1b9dd",
+  "created": "2026-12-25T23:19:58Z",
+  "elapsed_s": 1.63,
+  "key": "c01347dc960b5ca74c5853da29897949b5b4853f66d5ff33a8d066d26498598b",
+  "provider_meta": {
+    "request_id": "bD5yBPxLco7dW2r6hIxa"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "The paint was still wet. And under the hat? His real number. Zero.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 233891,
+  "schema_version": 1,
+  "source_sha256": "b38ac9aded9da533a435f4d648b902832f60a227e5683c3e06fab6d67fa6c526",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "The",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 17455,
+      "start_sample": 12218,
+      "text": "paint",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 20945,
+      "text": "was",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 38400,
+      "start_sample": 33164,
+      "text": "still",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 69818,
+      "start_sample": 45382,
+      "text": "wet.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 83782,
+      "start_sample": 80291,
+      "text": "And",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 94255,
+      "start_sample": 87273,
+      "text": "under",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 97745,
+      "start_sample": 96000,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 125673,
+      "start_sample": 101236,
+      "text": "hat?",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 143127,
+      "start_sample": 136145,
+      "text": "His",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 157091,
+      "start_sample": 146618,
+      "text": "real",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 190255,
+      "start_sample": 160582,
+      "text": "number.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 233891,
+      "start_sample": 202473,
+      "text": "Zero.",
+      "whitespace": " "
+    }
+  ]
+}

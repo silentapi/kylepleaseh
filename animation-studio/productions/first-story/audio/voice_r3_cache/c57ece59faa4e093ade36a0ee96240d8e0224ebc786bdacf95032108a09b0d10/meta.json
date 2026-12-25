@@ -1,0 +1,97 @@
+{
+  "approval_id": "voice_batch-63227e781ed2761a",
+  "audio_sha256": "ea783b991436cef28d2a8abdbe6152ec19a27232601bf2f1db2e1f118aaedc10",
+  "created": "2026-12-25T23:19:59Z",
+  "elapsed_s": 1.52,
+  "key": "c57ece59faa4e093ade36a0ee96240d8e0224ebc786bdacf95032108a09b0d10",
+  "provider_meta": {
+    "request_id": "aRQ39xkAmOmxXgd89rcG"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "That's why he made the rule. Who'd suspect the guy banishing zeros?",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 188509,
+  "schema_version": 1,
+  "source_sha256": "944c53b0ebc1879b3f27512e2d7c95fb5d4888af81d8179ea35724c926b2b129",
+  "words": [
+    {
+      "end_sample": 12218,
+      "start_sample": 0,
+      "text": "That's",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 20945,
+      "start_sample": 13964,
+      "text": "why",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 24436,
+      "text": "he",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 34909,
+      "start_sample": 31418,
+      "text": "made",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 40145,
+      "start_sample": 38400,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 69818,
+      "start_sample": 41891,
+      "text": "rule.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 87273,
+      "start_sample": 80291,
+      "text": "Who'd",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 104727,
+      "start_sample": 92509,
+      "text": "suspect",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 108218,
+      "start_sample": 106473,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 122182,
+      "start_sample": 111709,
+      "text": "guy",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 146618,
+      "start_sample": 125673,
+      "text": "banishing",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 188509,
+      "start_sample": 153600,
+      "text": "zeros?",
+      "whitespace": " "
+    }
+  ]
+}
