@@ -1137,6 +1137,881 @@
      237382
     ]
    ]
+  },
+  "sh04_goldfish_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/b6e3d331268d16f22acdaae568a3406f35b9061d69f5c69249b79adb9cc0d719/audio_48k.wav",
+   "cache": "miss",
+   "samples": 139636,
+   "text": "Zero. Even our goldfish is at forty.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Zero.",
+     0,
+     36655
+    ],
+    [
+     "Even",
+     45382,
+     55855
+    ],
+    [
+     "our",
+     59345,
+     62836
+    ],
+    [
+     "goldfish",
+     66327,
+     90764
+    ],
+    [
+     "is",
+     94255,
+     97745
+    ],
+    [
+     "at",
+     102982,
+     108218
+    ],
+    [
+     "forty.",
+     115200,
+     139636
+    ]
+   ]
+  },
+  "sh05_rule_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/ba0437637e0d0df877b8bd400910cda4dc7d6a9588805a4cedc038839cd8c2a0/audio_48k.wav",
+   "cache": "miss",
+   "samples": 209455,
+   "text": "The mayor has one rule. Still zero at twelve? You get banished.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "The",
+     0,
+     6982
+    ],
+    [
+     "mayor",
+     10473,
+     20945
+    ],
+    [
+     "has",
+     24436,
+     38400
+    ],
+    [
+     "one",
+     43636,
+     48873
+    ],
+    [
+     "rule.",
+     52364,
+     76800
+    ],
+    [
+     "Still",
+     87273,
+     97745
+    ],
+    [
+     "zero",
+     101236,
+     111709
+    ],
+    [
+     "at",
+     115200,
+     118691
+    ],
+    [
+     "twelve?",
+     122182,
+     157091
+    ],
+    [
+     "You",
+     160582,
+     164073
+    ],
+    [
+     "get",
+     169309,
+     174545
+    ],
+    [
+     "banished.",
+     179782,
+     209455
+    ]
+   ]
+  },
+  "sh06_birthday_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/75c264c83af061e909b36efec4428110e481cb629a24c773e10494296c658ae6/audio_48k.wav",
+   "cache": "miss",
+   "samples": 83782,
+   "text": "I turn twelve on Saturday.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "I",
+     0,
+     6982
+    ],
+    [
+     "turn",
+     12218,
+     17455
+    ],
+    [
+     "twelve",
+     20945,
+     38400
+    ],
+    [
+     "on",
+     41891,
+     45382
+    ],
+    [
+     "Saturday.",
+     52364,
+     83782
+    ]
+   ]
+  },
+  "sh07_mayor_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/8b3e85b4e2119cd1ee259a0f052325c32e587e2db365eb219d997c73edd86909/audio_48k.wav",
+   "cache": "miss",
+   "samples": 198982,
+   "text": "The mayor? One million. So big he wears it on his hat.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "The",
+     0,
+     6982
+    ],
+    [
+     "mayor?",
+     10473,
+     27927
+    ],
+    [
+     "One",
+     48873,
+     59345
+    ],
+    [
+     "million.",
+     69818,
+     99491
+    ],
+    [
+     "So",
+     108218,
+     115200
+    ],
+    [
+     "big",
+     122182,
+     132655
+    ],
+    [
+     "he",
+     136145,
+     139636
+    ],
+    [
+     "wears",
+     143127,
+     153600
+    ],
+    [
+     "it",
+     157091,
+     158836
+    ],
+    [
+     "on",
+     160582,
+     164073
+    ],
+    [
+     "his",
+     167564,
+     171055
+    ],
+    [
+     "hat.",
+     174545,
+     198982
+    ]
+   ]
+  },
+  "sh11_hiccup_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/ac9d4f30acf2573e18eb148ac27f9be7f0c07d741c70b960240a276f2e781d7c/audio_48k.wav",
+   "cache": "miss",
+   "samples": 143127,
+   "text": "Friday, I felt something. Hiccup.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Friday,",
+     0,
+     41891
+    ],
+    [
+     "I",
+     45382,
+     48873
+    ],
+    [
+     "felt",
+     59345,
+     69818
+    ],
+    [
+     "something.",
+     73309,
+     94255
+    ],
+    [
+     "Hiccup.",
+     118691,
+     143127
+    ]
+   ]
+  },
+  "sh13_legend_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/87809eebf9e5578e025598c1bc2b4a3e515719910a58c17d7f71ee6f49e21702/audio_48k.wav",
+   "cache": "miss",
+   "samples": 195491,
+   "text": "Legend says when a zero goes, it all comes out at once.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Legend",
+     0,
+     17455
+    ],
+    [
+     "says",
+     20945,
+     38400
+    ],
+    [
+     "when",
+     48873,
+     55855
+    ],
+    [
+     "a",
+     57600,
+     59345
+    ],
+    [
+     "zero",
+     62836,
+     76800
+    ],
+    [
+     "goes,",
+     80291,
+     111709
+    ],
+    [
+     "it",
+     116945,
+     122182
+    ],
+    [
+     "all",
+     127418,
+     132655
+    ],
+    [
+     "comes",
+     136145,
+     146618
+    ],
+    [
+     "out",
+     150109,
+     153600
+    ],
+    [
+     "at",
+     157091,
+     160582
+    ],
+    [
+     "once.",
+     167564,
+     195491
+    ]
+   ]
+  },
+  "sh14_saturday_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/ef44a3158d7d58ef23835b0c96f04e119768ac98c953a9b590a762afdcd79b42/audio_48k.wav",
+   "cache": "miss",
+   "samples": 160582,
+   "text": "The whole town came. The baker sold popcorn.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "The",
+     0,
+     6982
+    ],
+    [
+     "whole",
+     10473,
+     24436
+    ],
+    [
+     "town",
+     31418,
+     48873
+    ],
+    [
+     "came.",
+     52364,
+     73309
+    ],
+    [
+     "The",
+     90764,
+     92509
+    ],
+    [
+     "baker",
+     94255,
+     108218
+    ],
+    [
+     "sold",
+     111709,
+     122182
+    ],
+    [
+     "popcorn.",
+     125673,
+     160582
+    ]
+   ]
+  },
+  "sh15_try_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/ffff00741a4d9657d400df0ec1a19d1ff2f870b16e9ed92d023ff730a44b5e67/audio_48k.wav",
+   "cache": "miss",
+   "samples": 171055,
+   "text": "I pushed so hard my glasses fogged. Nothing.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "I",
+     0,
+     6982
+    ],
+    [
+     "pushed",
+     12218,
+     24436
+    ],
+    [
+     "so",
+     31418,
+     41891
+    ],
+    [
+     "hard",
+     48873,
+     55855
+    ],
+    [
+     "my",
+     59345,
+     66327
+    ],
+    [
+     "glasses",
+     68073,
+     90764
+    ],
+    [
+     "fogged.",
+     94255,
+     136145
+    ],
+    [
+     "Nothing.",
+     139636,
+     171055
+    ]
+   ]
+  },
+  "sh16_banish_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/2c0d17e9cffd95c238261affe18a6fece104dae81fbc971aa000f287beed852e/audio_48k.wav",
+   "cache": "miss",
+   "samples": 55855,
+   "text": "Banish him!",
+   "voice": "FGY2WhTYpPnrIDTdsKH5",
+   "words": [
+    [
+     "Banish",
+     0,
+     24436
+    ],
+    [
+     "him!",
+     27927,
+     48873
+    ]
+   ]
+  },
+  "sh17_lastwords_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/d18a513be3dc96e4c501b22dc023017ebc3a6f363fec6a70ed8ff4556417ce68/audio_48k.wav",
+   "cache": "miss",
+   "samples": 87273,
+   "text": "Any last words, zero?",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "words": [
+    [
+     "Any",
+     0,
+     10473
+    ],
+    [
+     "last",
+     13964,
+     24436
+    ],
+    [
+     "words,",
+     27927,
+     52364
+    ],
+    [
+     "zero?",
+     55855,
+     87273
+    ]
+   ]
+  },
+  "sh18_demand_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/ede7255b51ab5d990e5ce306905f0923569ebd567e0a44c613ab254695999bec/audio_48k.wav",
+   "cache": "miss",
+   "samples": 97745,
+   "text": "Just one. Take off your hat.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Just",
+     0,
+     13964
+    ],
+    [
+     "one.",
+     17455,
+     41891
+    ],
+    [
+     "Take",
+     52364,
+     59345
+    ],
+    [
+     "off",
+     62836,
+     66327
+    ],
+    [
+     "your",
+     69818,
+     73309
+    ],
+    [
+     "hat.",
+     76800,
+     97745
+    ]
+   ]
+  },
+  "sh19_no_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/dd127233eeabe8c69d783f685560e07737c68a5d5d727c0d5d036078e0ce2528/audio_48k.wav",
+   "cache": "miss",
+   "samples": 38400,
+   "text": "No!",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "words": [
+    [
+     "No!",
+     0,
+     38400
+    ]
+   ]
+  },
+  "sh20_grab_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/366c4ca7582c9efba7ead3a50b770345fc079c97479b37d2994011b99428ab5b/audio_48k.wav",
+   "cache": "miss",
+   "samples": 66327,
+   "text": "My sister grabbed it.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "My",
+     0,
+     10473
+    ],
+    [
+     "sister",
+     12218,
+     27927
+    ],
+    [
+     "grabbed",
+     31418,
+     45382
+    ],
+    [
+     "it.",
+     48873,
+     66327
+    ]
+   ]
+  },
+  "sh21_painted_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/d2607dd5b8442c152397d2722831320132d481cf71c6c73a8c31ac05d3ffca83/audio_48k.wav",
+   "cache": "miss",
+   "samples": 125673,
+   "text": "His number was painted on. Still wet.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "His",
+     0,
+     10473
+    ],
+    [
+     "number",
+     17455,
+     24436
+    ],
+    [
+     "was",
+     29673,
+     34909
+    ],
+    [
+     "painted",
+     36655,
+     48873
+    ],
+    [
+     "on.",
+     52364,
+     66327
+    ],
+    [
+     "Still",
+     87273,
+     97745
+    ],
+    [
+     "wet.",
+     101236,
+     125673
+    ]
+   ]
+  },
+  "sh22_zero_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/cb4da2b8bb46666fe0d9734b22179702c65a2d7be461a06e3c8f084bceae98e7/audio_48k.wav",
+   "cache": "miss",
+   "samples": 87273,
+   "text": "Underneath? Zero.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Underneath?",
+     0,
+     43636
+    ],
+    [
+     "Zero.",
+     55855,
+     87273
+    ]
+   ]
+  },
+  "sh23_turn_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/a8eb8654d84740fda29e04463bd8c3ae407684adc676beafe6e07c5c549652c5/audio_48k.wav",
+   "cache": "miss",
+   "samples": 76800,
+   "text": "Banish the mayor!",
+   "voice": "FGY2WhTYpPnrIDTdsKH5",
+   "words": [
+    [
+     "Banish",
+     0,
+     24436
+    ],
+    [
+     "the",
+     27927,
+     31418
+    ],
+    [
+     "mayor!",
+     38400,
+     76800
+    ]
+   ]
+  },
+  "sh24_laugh_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/9032fc080c346024496bc9dd11300a10868b5ee3d67533f2b3413054252448b6/audio_48k.wav",
+   "cache": "miss",
+   "samples": 122182,
+   "text": "I laughed. Big mistake.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "I",
+     0,
+     10473
+    ],
+    [
+     "laughed.",
+     13964,
+     52364
+    ],
+    [
+     "Big",
+     66327,
+     80291
+    ],
+    [
+     "mistake.",
+     83782,
+     122182
+    ]
+   ]
+  },
+  "sh25_blast_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/3c585477974f0c16afc5ceba581680719f9687c816f00a3fc950cd367e4a4029/audio_48k.wav",
+   "cache": "miss",
+   "samples": 185018,
+   "text": "It all came out at once. Nana's wig is still missing.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "It",
+     0,
+     6982
+    ],
+    [
+     "all",
+     13964,
+     20945
+    ],
+    [
+     "came",
+     24436,
+     34909
+    ],
+    [
+     "out",
+     38400,
+     41891
+    ],
+    [
+     "at",
+     45382,
+     48873
+    ],
+    [
+     "once.",
+     55855,
+     87273
+    ],
+    [
+     "Nana's",
+     101236,
+     118691
+    ],
+    [
+     "wig",
+     125673,
+     132655
+    ],
+    [
+     "is",
+     136145,
+     139636
+    ],
+    [
+     "still",
+     146618,
+     153600
+    ],
+    [
+     "missing.",
+     157091,
+     185018
+    ]
+   ]
+  },
+  "sh27_rules_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/9403e6291501bdfa89ff8a4a5cc51e71faf2c32fa786af0d2396a166374175cc/audio_48k.wav",
+   "cache": "miss",
+   "samples": 226909,
+   "text": "Now I make the rules. He has until Saturday. Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Now",
+     0,
+     17455
+    ],
+    [
+     "I",
+     20945,
+     27927
+    ],
+    [
+     "make",
+     31418,
+     41891
+    ],
+    [
+     "the",
+     43636,
+     45382
+    ],
+    [
+     "rules.",
+     48873,
+     75055
+    ],
+    [
+     "He",
+     80291,
+     87273
+    ],
+    [
+     "has",
+     90764,
+     97745
+    ],
+    [
+     "until",
+     101236,
+     111709
+    ],
+    [
+     "Saturday.",
+     118691,
+     146618
+    ],
+    [
+     "Huss,",
+     153600,
+     167564
+    ],
+    [
+     "huss,",
+     169309,
+     183273
+    ],
+    [
+     "huss,",
+     185018,
+     198982
+    ],
+    [
+     "huss!",
+     200727,
+     226909
+    ]
+   ]
+  },
+  "sh27_rules_t2": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/522aae6cb157d8b23c57385edf53299445e87efd780e3f736f534432664a41f2/audio_48k.wav",
+   "cache": "miss",
+   "samples": 237382,
+   "text": "Now I make the rules. He has until Saturday. Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Now",
+     0,
+     17455
+    ],
+    [
+     "I",
+     24436,
+     31418
+    ],
+    [
+     "make",
+     34909,
+     41891
+    ],
+    [
+     "the",
+     43636,
+     45382
+    ],
+    [
+     "rules.",
+     48873,
+     76800
+    ],
+    [
+     "He",
+     83782,
+     90764
+    ],
+    [
+     "has",
+     94255,
+     101236
+    ],
+    [
+     "until",
+     106473,
+     111709
+    ],
+    [
+     "Saturday.",
+     118691,
+     143127
+    ],
+    [
+     "Huss,",
+     157091,
+     174545
+    ],
+    [
+     "huss,",
+     176291,
+     192000
+    ],
+    [
+     "huss,",
+     193745,
+     209455
+    ],
+    [
+     "huss!",
+     211200,
+     237382
+    ]
+   ]
   }
  }
 }

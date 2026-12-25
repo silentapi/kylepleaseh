@@ -1,0 +1,55 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "7c1132ba685c0037b0976138b0f9cd7e132d065b9aa798a94d71f8925a7d7f48",
+  "created": "2026-12-25T22:46:33Z",
+  "elapsed_s": 2.05,
+  "key": "ac9d4f30acf2573e18eb148ac27f9be7f0c07d741c70b960240a276f2e781d7c",
+  "provider_meta": {
+    "request_id": "0i1pLpSsA2CtjdDrzw35"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Friday, I felt something. Hiccup.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 143127,
+  "schema_version": 1,
+  "source_sha256": "89795742043b970a9ceb1d22a31f62d02afbc1de297c300beea48dd4eebbeb2a",
+  "words": [
+    {
+      "end_sample": 41891,
+      "start_sample": 0,
+      "text": "Friday,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 48873,
+      "start_sample": 45382,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 69818,
+      "start_sample": 59345,
+      "text": "felt",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 94255,
+      "start_sample": 73309,
+      "text": "something.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 143127,
+      "start_sample": 118691,
+      "text": "Hiccup.",
+      "whitespace": " "
+    }
+  ]
+}

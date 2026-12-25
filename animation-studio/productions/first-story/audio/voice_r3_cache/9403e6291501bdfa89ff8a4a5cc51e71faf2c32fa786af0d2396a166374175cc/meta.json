@@ -1,0 +1,103 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "089b6860f26362a6eadaabf164f51ffd4bd36f51cee454dbc21e850edafdcbcf",
+  "created": "2026-12-25T22:46:47Z",
+  "elapsed_s": 1.78,
+  "key": "9403e6291501bdfa89ff8a4a5cc51e71faf2c32fa786af0d2396a166374175cc",
+  "provider_meta": {
+    "request_id": "n5DMhnRgpfujUzgcn5TJ"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Now I make the rules. He has until Saturday. Huss, huss, huss, huss!",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 226909,
+  "schema_version": 1,
+  "source_sha256": "13caea7e2510c1601cea8162d4e15998ad86ba4282619a30e871854a4edbe320",
+  "words": [
+    {
+      "end_sample": 17455,
+      "start_sample": 0,
+      "text": "Now",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 20945,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 41891,
+      "start_sample": 31418,
+      "text": "make",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 45382,
+      "start_sample": 43636,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 75055,
+      "start_sample": 48873,
+      "text": "rules.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 87273,
+      "start_sample": 80291,
+      "text": "He",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 97745,
+      "start_sample": 90764,
+      "text": "has",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 111709,
+      "start_sample": 101236,
+      "text": "until",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 146618,
+      "start_sample": 118691,
+      "text": "Saturday.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 167564,
+      "start_sample": 153600,
+      "text": "Huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 183273,
+      "start_sample": 169309,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 198982,
+      "start_sample": 185018,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 226909,
+      "start_sample": 200727,
+      "text": "huss!",
+      "whitespace": " "
+    }
+  ]
+}

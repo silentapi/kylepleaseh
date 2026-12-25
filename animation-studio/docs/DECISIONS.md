@@ -261,3 +261,20 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   ~12 s), mayor never removes his hat (plant) → painted number, real zero (twist); "comes out at once" legend (plant) →
   finale; deadline flips to the mayor (closed loop). ~59 s, 25 lines, 8 reused paid lines, 17 new (~690 chars incl. a
   retake). Awaiting owner approval of the script and of a new voice batch (up to 800 credits).
+
+## D-023 — Script revision 4.1 after three independent reviews; voice batch r4.1 (2026-12-25)
+- Owner: "do a few reviews look up some short form content… the overall premise is good"; "and yes you can spend the
+  11 Labs credits" (approval of the up-to-800-credit batch proposed for rev 4).
+- Three independent subagent reviews (retention/structure with web research; comedy punch-up; cold-read teen viewer).
+  Agreed findings: hat line telegraphed the twist (~20 s); dead zone 9–27 s; flat montage, no mid re-hook; hero rescued by
+  luck; Dot unintroduced; few concrete gags. Merged fixes: hat plant disguised as a brag + picture-only repaint clue;
+  goldfish gag; false-hope hiccup re-hook; legend moved to low point; Pip demands "take off your hat", Dot grabs it;
+  wet paint / fogged glasses / popcorn / Nana's wig gags; Dot's "Your butt is broken" callback ending. Rev 4 kept in
+  `revisions/r4/`. Sources noted by the reviewer (heuristic quality): support.google.com/youtube/answer/9314415,
+  clipchamp.com/en/blog/boost-video-watch-time-open-loops/, KYM/RouteNote meme pages.
+- Voice batch r4.1: 20 requests, 722 chars (cap 800), approval `voice_batch-e10f319c75ba3e12`; cache entries copied to
+  `audio/voice_r3_cache/`. QC: per-take ASR at 16 kHz all correct (sh23 alone heard "Banish them there" — fine in the
+  full read; check by ear). NB: the scratch ASR script expects 16 kHz input; feeding 48 kHz gives garbage. sh27 take 2
+  picked (closer to reference huss). Full read at D-021 pacing: 56.8 s, first huss at 6.3 s
+  (`previews/voice_r4_1_full_read.m4a`, timeline `audio/voice_r4_1_timeline.json`).
+- Look-dev: low/close reference framing (`low` camera) + deeper sky + RGB screen-blend glow tested and adopted as targets.

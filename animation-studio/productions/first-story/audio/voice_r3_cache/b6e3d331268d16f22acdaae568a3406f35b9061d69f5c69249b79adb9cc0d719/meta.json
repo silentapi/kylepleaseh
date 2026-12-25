@@ -1,0 +1,67 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "3171712964f0d08a5639648a13e2b86411302c64f2d4effca3c9d38159919135",
+  "created": "2026-12-25T22:46:27Z",
+  "elapsed_s": 1.57,
+  "key": "b6e3d331268d16f22acdaae568a3406f35b9061d69f5c69249b79adb9cc0d719",
+  "provider_meta": {
+    "request_id": "n3U55zmfLUagWi30YJgT"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Zero. Even our goldfish is at forty.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 139636,
+  "schema_version": 1,
+  "source_sha256": "51f6136ebfcc62b75ca1f6393e6aa999de7333494347ff231408674e2114b262",
+  "words": [
+    {
+      "end_sample": 36655,
+      "start_sample": 0,
+      "text": "Zero.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 55855,
+      "start_sample": 45382,
+      "text": "Even",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 62836,
+      "start_sample": 59345,
+      "text": "our",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 90764,
+      "start_sample": 66327,
+      "text": "goldfish",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 97745,
+      "start_sample": 94255,
+      "text": "is",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 108218,
+      "start_sample": 102982,
+      "text": "at",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 139636,
+      "start_sample": 115200,
+      "text": "forty.",
+      "whitespace": " "
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "a6f727bb7d51ebcfef938bd8911d9b3e1e26af070c4b2d2d2038a588f837d5d0",
+  "created": "2026-12-25T22:46:39Z",
+  "elapsed_s": 0.89,
+  "key": "ede7255b51ab5d990e5ce306905f0923569ebd567e0a44c613ab254695999bec",
+  "provider_meta": {
+    "request_id": "Be85xlXKISBsVPAHJ6AF"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Just one. Take off your hat.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 97745,
+  "schema_version": 1,
+  "source_sha256": "f69fc71e22de79717fbce776d8d6e4393b53e93d57b566a177c24729a3558834",
+  "words": [
+    {
+      "end_sample": 13964,
+      "start_sample": 0,
+      "text": "Just",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 41891,
+      "start_sample": 17455,
+      "text": "one.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 59345,
+      "start_sample": 52364,
+      "text": "Take",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 66327,
+      "start_sample": 62836,
+      "text": "off",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 73309,
+      "start_sample": 69818,
+      "text": "your",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 97745,
+      "start_sample": 76800,
+      "text": "hat.",
+      "whitespace": " "
+    }
+  ]
+}

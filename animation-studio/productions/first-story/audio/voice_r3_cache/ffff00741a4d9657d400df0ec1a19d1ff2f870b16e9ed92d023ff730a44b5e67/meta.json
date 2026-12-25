@@ -1,0 +1,73 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "4288a878ca84642570a25ff215b48710c216884c4ac3e314910b32a1f06857db",
+  "created": "2026-12-25T22:46:37Z",
+  "elapsed_s": 1.31,
+  "key": "ffff00741a4d9657d400df0ec1a19d1ff2f870b16e9ed92d023ff730a44b5e67",
+  "provider_meta": {
+    "request_id": "QShIPmtGIPffe4tmXnZm"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "I pushed so hard my glasses fogged. Nothing.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 171055,
+  "schema_version": 1,
+  "source_sha256": "00fc13b85d65ead7760eab433d3119463f90be08374af9a56d6e864ee6c3938a",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 24436,
+      "start_sample": 12218,
+      "text": "pushed",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 41891,
+      "start_sample": 31418,
+      "text": "so",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 55855,
+      "start_sample": 48873,
+      "text": "hard",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 66327,
+      "start_sample": 59345,
+      "text": "my",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 90764,
+      "start_sample": 68073,
+      "text": "glasses",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 136145,
+      "start_sample": 94255,
+      "text": "fogged.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 171055,
+      "start_sample": 139636,
+      "text": "Nothing.",
+      "whitespace": " "
+    }
+  ]
+}

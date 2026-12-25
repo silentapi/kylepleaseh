@@ -1,0 +1,91 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "1c42a2c76979633b9196d744de01e480c2461d794c4058aa97241156d4f31d22",
+  "created": "2026-12-25T22:46:45Z",
+  "elapsed_s": 1.3,
+  "key": "3c585477974f0c16afc5ceba581680719f9687c816f00a3fc950cd367e4a4029",
+  "provider_meta": {
+    "request_id": "SvkmpSJyZfWM4pSa6QSG"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "It all came out at once. Nana's wig is still missing.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 185018,
+  "schema_version": 1,
+  "source_sha256": "ea34c341d378d51664be8ffa1c9913a6381878e88d6260a78b2b26f3b5345b58",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "It",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 20945,
+      "start_sample": 13964,
+      "text": "all",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 34909,
+      "start_sample": 24436,
+      "text": "came",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 41891,
+      "start_sample": 38400,
+      "text": "out",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 48873,
+      "start_sample": 45382,
+      "text": "at",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 87273,
+      "start_sample": 55855,
+      "text": "once.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 118691,
+      "start_sample": 101236,
+      "text": "Nana's",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 132655,
+      "start_sample": 125673,
+      "text": "wig",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 139636,
+      "start_sample": 136145,
+      "text": "is",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 153600,
+      "start_sample": 146618,
+      "text": "still",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 185018,
+      "start_sample": 157091,
+      "text": "missing.",
+      "whitespace": " "
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "8c96054d38536d07768dfe3e8d6548fbadb7c069d0c8757f1e8437034120fb56",
+  "created": "2026-12-25T22:46:37Z",
+  "elapsed_s": 0.75,
+  "key": "2c0d17e9cffd95c238261affe18a6fece104dae81fbc971aa000f287beed852e",
+  "provider_meta": {
+    "request_id": "9vBSR75Q4mGHmaQkkLv0"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Banish him!",
+    "voice": "FGY2WhTYpPnrIDTdsKH5"
+  },
+  "sample_rate": 48000,
+  "samples": 55855,
+  "schema_version": 1,
+  "source_sha256": "2c01be1f869c2f42afd968f24df1b9b9a065107a14c8d583ce276e3f59d8daed",
+  "words": [
+    {
+      "end_sample": 24436,
+      "start_sample": 0,
+      "text": "Banish",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 48873,
+      "start_sample": 27927,
+      "text": "him!",
+      "whitespace": " "
+    }
+  ]
+}

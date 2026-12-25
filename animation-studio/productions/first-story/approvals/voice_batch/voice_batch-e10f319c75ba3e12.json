@@ -1,0 +1,167 @@
+{
+  "digests": {
+    "batch_plan": "95bb4896af1d6d34819c98328a55827070bbdec98d9bac9365546c6740c6a615"
+  },
+  "id": "voice_batch-e10f319c75ba3e12",
+  "kind": "voice_batch",
+  "operator": "owner (via chat)",
+  "operator_statement": "and yes you can spend the 11 Labs credits",
+  "production": "first-story",
+  "recorded_by": "agent transcription (see trust model)",
+  "revision": "r4.1",
+  "schema_version": 1,
+  "scope": {
+    "items": [
+      "b6e3d331268d16f22acdaae568a3406f35b9061d69f5c69249b79adb9cc0d719",
+      "ba0437637e0d0df877b8bd400910cda4dc7d6a9588805a4cedc038839cd8c2a0",
+      "75c264c83af061e909b36efec4428110e481cb629a24c773e10494296c658ae6",
+      "8b3e85b4e2119cd1ee259a0f052325c32e587e2db365eb219d997c73edd86909",
+      "ac9d4f30acf2573e18eb148ac27f9be7f0c07d741c70b960240a276f2e781d7c",
+      "87809eebf9e5578e025598c1bc2b4a3e515719910a58c17d7f71ee6f49e21702",
+      "ef44a3158d7d58ef23835b0c96f04e119768ac98c953a9b590a762afdcd79b42",
+      "ffff00741a4d9657d400df0ec1a19d1ff2f870b16e9ed92d023ff730a44b5e67",
+      "2c0d17e9cffd95c238261affe18a6fece104dae81fbc971aa000f287beed852e",
+      "d18a513be3dc96e4c501b22dc023017ebc3a6f363fec6a70ed8ff4556417ce68",
+      "ede7255b51ab5d990e5ce306905f0923569ebd567e0a44c613ab254695999bec",
+      "dd127233eeabe8c69d783f685560e07737c68a5d5d727c0d5d036078e0ce2528",
+      "366c4ca7582c9efba7ead3a50b770345fc079c97479b37d2994011b99428ab5b",
+      "d2607dd5b8442c152397d2722831320132d481cf71c6c73a8c31ac05d3ffca83",
+      "cb4da2b8bb46666fe0d9734b22179702c65a2d7be461a06e3c8f084bceae98e7",
+      "a8eb8654d84740fda29e04463bd8c3ae407684adc676beafe6e07c5c549652c5",
+      "9032fc080c346024496bc9dd11300a10868b5ee3d67533f2b3413054252448b6",
+      "3c585477974f0c16afc5ceba581680719f9687c816f00a3fc950cd367e4a4029",
+      "9403e6291501bdfa89ff8a4a5cc51e71faf2c32fa786af0d2396a166374175cc",
+      "522aae6cb157d8b23c57385edf53299445e87efd780e3f736f534432664a41f2"
+    ],
+    "plan": {
+      "cap_chars": 800,
+      "chars_total": 722,
+      "items": [
+        {
+          "chars": 36,
+          "id": "sh04_goldfish_t1",
+          "key": "b6e3d331268d16f22acdaae568a3406f35b9061d69f5c69249b79adb9cc0d719",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 63,
+          "id": "sh05_rule_t1",
+          "key": "ba0437637e0d0df877b8bd400910cda4dc7d6a9588805a4cedc038839cd8c2a0",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 26,
+          "id": "sh06_birthday_t1",
+          "key": "75c264c83af061e909b36efec4428110e481cb629a24c773e10494296c658ae6",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 54,
+          "id": "sh07_mayor_t1",
+          "key": "8b3e85b4e2119cd1ee259a0f052325c32e587e2db365eb219d997c73edd86909",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 33,
+          "id": "sh11_hiccup_t1",
+          "key": "ac9d4f30acf2573e18eb148ac27f9be7f0c07d741c70b960240a276f2e781d7c",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 55,
+          "id": "sh13_legend_t1",
+          "key": "87809eebf9e5578e025598c1bc2b4a3e515719910a58c17d7f71ee6f49e21702",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 44,
+          "id": "sh14_saturday_t1",
+          "key": "ef44a3158d7d58ef23835b0c96f04e119768ac98c953a9b590a762afdcd79b42",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 44,
+          "id": "sh15_try_t1",
+          "key": "ffff00741a4d9657d400df0ec1a19d1ff2f870b16e9ed92d023ff730a44b5e67",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 11,
+          "id": "sh16_banish_t1",
+          "key": "2c0d17e9cffd95c238261affe18a6fece104dae81fbc971aa000f287beed852e",
+          "voice": "FGY2WhTYpPnrIDTdsKH5"
+        },
+        {
+          "chars": 21,
+          "id": "sh17_lastwords_t1",
+          "key": "d18a513be3dc96e4c501b22dc023017ebc3a6f363fec6a70ed8ff4556417ce68",
+          "voice": "pqHfZKP75CvOlQylNhV4"
+        },
+        {
+          "chars": 28,
+          "id": "sh18_demand_t1",
+          "key": "ede7255b51ab5d990e5ce306905f0923569ebd567e0a44c613ab254695999bec",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 3,
+          "id": "sh19_no_t1",
+          "key": "dd127233eeabe8c69d783f685560e07737c68a5d5d727c0d5d036078e0ce2528",
+          "voice": "pqHfZKP75CvOlQylNhV4"
+        },
+        {
+          "chars": 21,
+          "id": "sh20_grab_t1",
+          "key": "366c4ca7582c9efba7ead3a50b770345fc079c97479b37d2994011b99428ab5b",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 37,
+          "id": "sh21_painted_t1",
+          "key": "d2607dd5b8442c152397d2722831320132d481cf71c6c73a8c31ac05d3ffca83",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 17,
+          "id": "sh22_zero_t1",
+          "key": "cb4da2b8bb46666fe0d9734b22179702c65a2d7be461a06e3c8f084bceae98e7",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 17,
+          "id": "sh23_turn_t1",
+          "key": "a8eb8654d84740fda29e04463bd8c3ae407684adc676beafe6e07c5c549652c5",
+          "voice": "FGY2WhTYpPnrIDTdsKH5"
+        },
+        {
+          "chars": 23,
+          "id": "sh24_laugh_t1",
+          "key": "9032fc080c346024496bc9dd11300a10868b5ee3d67533f2b3413054252448b6",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 53,
+          "id": "sh25_blast_t1",
+          "key": "3c585477974f0c16afc5ceba581680719f9687c816f00a3fc950cd367e4a4029",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 68,
+          "id": "sh27_rules_t1",
+          "key": "9403e6291501bdfa89ff8a4a5cc51e71faf2c32fa786af0d2396a166374175cc",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 68,
+          "id": "sh27_rules_t2",
+          "key": "522aae6cb157d8b23c57385edf53299445e87efd780e3f736f534432664a41f2",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        }
+      ],
+      "model": "eleven_v4",
+      "production": "first-story",
+      "revision": "r4.1"
+    }
+  },
+  "timestamp": "2026-12-25T22:46:25Z"
+}

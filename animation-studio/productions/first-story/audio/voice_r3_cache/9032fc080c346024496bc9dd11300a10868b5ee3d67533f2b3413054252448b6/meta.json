@@ -1,0 +1,49 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "64f3a41e5f25d1b94b040d8da516c4038ef9ff24f4b6d219b55fee1baf26788c",
+  "created": "2026-12-25T22:46:44Z",
+  "elapsed_s": 0.86,
+  "key": "9032fc080c346024496bc9dd11300a10868b5ee3d67533f2b3413054252448b6",
+  "provider_meta": {
+    "request_id": "cqEsHStCLf6ahuW2rz4L"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "I laughed. Big mistake.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 122182,
+  "schema_version": 1,
+  "source_sha256": "7778248e880f4951a9a2254036aa833b3ee5736134cfeefc698905f5e48aecce",
+  "words": [
+    {
+      "end_sample": 10473,
+      "start_sample": 0,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 52364,
+      "start_sample": 13964,
+      "text": "laughed.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 80291,
+      "start_sample": 66327,
+      "text": "Big",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 122182,
+      "start_sample": 83782,
+      "text": "mistake.",
+      "whitespace": " "
+    }
+  ]
+}

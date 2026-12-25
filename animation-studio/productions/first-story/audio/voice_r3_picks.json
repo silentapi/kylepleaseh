@@ -48,5 +48,13 @@
   "sh20",
   "sh21"
  ],
- "note_r3_1": "voice ids are the original r3 line ids; order_r3_1 maps them onto the rev 3.1 shots (sh08 'Nobody trains like me' unused, kept)"
+ "note_r3_1": "voice ids are the original r3 line ids; order_r3_1 maps them onto the rev 3.1 shots (sh08 'Nobody trains like me' unused, kept)",
+ "r4_1": {
+  "picks": {
+   "sh27_rules": "t2"
+  },
+  "default": "t1",
+  "lines": "audio/script_r4_1_lines.json",
+  "qc": "ASR (16 kHz) heard every new take correctly except sh23 alone ('Banish them there', fine in full read; check by ear). sh27 t2 closer to reference huss (4.37 vs 4.59)."
+ }
 }

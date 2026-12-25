@@ -24,6 +24,7 @@ V = {
     "ic": dict(vt="Standard", look="None", exp=-0.1, sun=3.5, world=0.35, fill=0, wc=(0.3, 0.5, 1.0), rot=(42, -20), rb=True, close=True),
     "j": dict(vt="Standard", look="None", exp=0.15, sun=3.5, world=0.35, fill=0, wc=(0.3, 0.5, 1.0), rot=(42, -20), rb=True),
     "kc": dict(vt="Standard", look="None", exp=-0.1, sun=3.5, world=0.35, fill=0, wc=(0.3, 0.5, 1.0), rot=(42, -20), rb=True, close=True, sky=(0.05, 0.25, 0.9)),
+    "m": dict(vt="Standard", look="None", exp=-0.1, sun=3.5, world=0.35, fill=0, wc=(0.3, 0.5, 1.0), rot=(42, -20), rb=True, sky=(0.05, 0.28, 0.95), low=True),
     "d": dict(vt="Filmic", look="Medium High Contrast", exp=0.4, sun=4.0, world=0.35, fill=40, wc=(0.35, 0.55, 1.0), rot=(48, -30)),
 }
 
@@ -37,6 +38,8 @@ def shot(v):
     actors = [{"id": "hero", "appearance": hero, "start": {"loc": (0.0, 0.9, 0.0), "yaw_deg": 0}},
               {"id": "sis", "appearance": sis, "start": {"loc": (1.3, 1.6, 0.0), "yaw_deg": -15}}]
     eye, tgt = ((0.1, -1.2, 1.75), (0.0, 0.9, 1.65)) if v.get("close") else ((0.2, -3.4, 0.9), (0.0, 1.0, 1.7))
+    if v.get("low"):  # reference framing: low, close, wide lens, characters fill the lower half
+        eye, tgt = (0.25, -2.3, 0.75), (0.1, 1.0, 1.45)
     env = {"palette": "candy_town", "sun_energy": v["sun"]}
     if "sky" in v:
         env["sky"] = v["sky"]

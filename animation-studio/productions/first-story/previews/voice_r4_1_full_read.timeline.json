@@ -1,0 +1,198 @@
+[
+ {
+  "shot": "sh01_town",
+  "speaker": "pip",
+  "take": "sh01_t1",
+  "start_s": 0.0,
+  "dur_s": 1.805
+ },
+ {
+  "shot": "sh02_bunt",
+  "speaker": "pip",
+  "take": "sh02_t1",
+  "start_s": 2.165,
+  "dur_s": 1.51
+ },
+ {
+  "shot": "sh03_except",
+  "speaker": "pip",
+  "take": "sh03new_t1",
+  "start_s": 4.035,
+  "dur_s": 3.09
+ },
+ {
+  "shot": "sh04_goldfish",
+  "speaker": "pip",
+  "take": "sh04_goldfish_t1",
+  "start_s": 7.485,
+  "dur_s": 1.81
+ },
+ {
+  "shot": "sh05_rule",
+  "speaker": "pip",
+  "take": "sh05_rule_t1",
+  "start_s": 9.655,
+  "dur_s": 2.82
+ },
+ {
+  "shot": "sh06_birthday",
+  "speaker": "pip",
+  "take": "sh06_birthday_t1",
+  "start_s": 12.835,
+  "dur_s": 1.03
+ },
+ {
+  "shot": "sh07_mayor",
+  "speaker": "pip",
+  "take": "sh07_mayor_t1",
+  "start_s": 14.225,
+  "dur_s": 2.685
+ },
+ {
+  "shot": "sh08_dot",
+  "speaker": "dot",
+  "take": "sh06_t1",
+  "start_s": 17.27,
+  "dur_s": 1.065
+ },
+ {
+  "shot": "sh09_beans",
+  "speaker": "pip",
+  "take": "sh09_t2",
+  "start_s": 18.695,
+  "dur_s": 2.015
+ },
+ {
+  "shot": "sh10_jacks",
+  "speaker": "pip",
+  "take": "sh10_t2",
+  "start_s": 21.07,
+  "dur_s": 2.555
+ },
+ {
+  "shot": "sh11_hiccup",
+  "speaker": "pip",
+  "take": "sh11_hiccup_t1",
+  "start_s": 23.985,
+  "dur_s": 1.855
+ },
+ {
+  "shot": "sh12_still",
+  "speaker": "pip",
+  "take": "sh11_t1",
+  "start_s": 26.2,
+  "dur_s": 0.73
+ },
+ {
+  "shot": "sh13_legend",
+  "speaker": "pip",
+  "take": "sh13_legend_t1",
+  "start_s": 27.29,
+  "dur_s": 2.63
+ },
+ {
+  "shot": "sh14_saturday",
+  "speaker": "pip",
+  "take": "sh14_saturday_t1",
+  "start_s": 30.28,
+  "dur_s": 2.08
+ },
+ {
+  "shot": "sh15_try",
+  "speaker": "pip",
+  "take": "sh15_try_t1",
+  "start_s": 32.72,
+  "dur_s": 2.225
+ },
+ {
+  "shot": "sh16_banish",
+  "speaker": "dot",
+  "take": "sh16_banish_t1",
+  "start_s": 35.305,
+  "dur_s": 0.58
+ },
+ {
+  "shot": "sh17_lastwords",
+  "speaker": "bigsby",
+  "take": "sh17_lastwords_t1",
+  "start_s": 36.245,
+  "dur_s": 1.015
+ },
+ {
+  "shot": "sh18_demand",
+  "speaker": "pip",
+  "take": "sh18_demand_t1",
+  "start_s": 37.62,
+  "dur_s": 1.265
+ },
+ {
+  "shot": "sh19_no",
+  "speaker": "bigsby",
+  "take": "sh19_no_t1",
+  "start_s": 39.245,
+  "dur_s": 0.375
+ },
+ {
+  "shot": "sh20_grab",
+  "speaker": "pip",
+  "take": "sh20_grab_t1",
+  "start_s": 39.98,
+  "dur_s": 0.815
+ },
+ {
+  "shot": "sh21_painted",
+  "speaker": "pip",
+  "take": "sh21_painted_t1",
+  "start_s": 41.155,
+  "dur_s": 1.645
+ },
+ {
+  "shot": "sh22_zero",
+  "speaker": "pip",
+  "take": "sh22_zero_t1",
+  "start_s": 43.16,
+  "dur_s": 1.09
+ },
+ {
+  "shot": "sh23_turn",
+  "speaker": "dot",
+  "take": "sh23_turn_t1",
+  "start_s": 44.61,
+  "dur_s": 0.87
+ },
+ {
+  "shot": "sh24_laugh",
+  "speaker": "pip",
+  "take": "sh24_laugh_t1",
+  "start_s": 45.84,
+  "dur_s": 1.58
+ },
+ {
+  "shot": "sh25_blast",
+  "speaker": "pip",
+  "take": "sh25_blast_t1",
+  "start_s": 47.78,
+  "dur_s": 2.445
+ },
+ {
+  "shot": "sh26_number",
+  "speaker": "pip",
+  "take": "sh19_t1",
+  "start_s": 50.585,
+  "dur_s": 1.375
+ },
+ {
+  "shot": "sh27_rules",
+  "speaker": "pip",
+  "take": "sh27_rules_t2",
+  "start_s": 52.32,
+  "dur_s": 3.22
+ },
+ {
+  "shot": "sh28_button",
+  "speaker": "dot",
+  "take": "sh06_t1",
+  "start_s": 55.9,
+  "dur_s": 1.065
+ }
+]

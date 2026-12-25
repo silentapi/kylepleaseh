@@ -1,0 +1,49 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "3c5994eb711ff08b0a46a9a5bd6b436155559bf57d26b73f34acf1687ee693e0",
+  "created": "2026-12-25T22:46:38Z",
+  "elapsed_s": 0.81,
+  "key": "d18a513be3dc96e4c501b22dc023017ebc3a6f363fec6a70ed8ff4556417ce68",
+  "provider_meta": {
+    "request_id": "RMXM7HZfy1eglXBif2w3"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Any last words, zero?",
+    "voice": "pqHfZKP75CvOlQylNhV4"
+  },
+  "sample_rate": 48000,
+  "samples": 87273,
+  "schema_version": 1,
+  "source_sha256": "20be8fcf414858cb4ad02b805155d8ea80261c6d41a8e0e6bde576c04cfbd5d0",
+  "words": [
+    {
+      "end_sample": 10473,
+      "start_sample": 0,
+      "text": "Any",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 24436,
+      "start_sample": 13964,
+      "text": "last",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 52364,
+      "start_sample": 27927,
+      "text": "words,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 87273,
+      "start_sample": 55855,
+      "text": "zero?",
+      "whitespace": " "
+    }
+  ]
+}

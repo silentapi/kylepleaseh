@@ -1,0 +1,49 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "3dd90b532fa225f29f8eabb3531fd554f38a8eff223289e5a708dc50c112f1f2",
+  "created": "2026-12-25T22:46:40Z",
+  "elapsed_s": 0.8,
+  "key": "366c4ca7582c9efba7ead3a50b770345fc079c97479b37d2994011b99428ab5b",
+  "provider_meta": {
+    "request_id": "x7V65DJX7Q9TX6HZ68XE"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "My sister grabbed it.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 66327,
+  "schema_version": 1,
+  "source_sha256": "cbee269f0daecd7f46b030a5eadd99a6e5ea2bb136d4f09fce833d8f25018112",
+  "words": [
+    {
+      "end_sample": 10473,
+      "start_sample": 0,
+      "text": "My",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 12218,
+      "text": "sister",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 45382,
+      "start_sample": 31418,
+      "text": "grabbed",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 66327,
+      "start_sample": 48873,
+      "text": "it.",
+      "whitespace": " "
+    }
+  ]
+}

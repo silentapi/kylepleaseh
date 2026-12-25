@@ -1,0 +1,73 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "7aa6610f9accaa4f665d75295e9c8fe4ba4d3367a6b6d735003da3f393d05e41",
+  "created": "2026-12-25T22:46:35Z",
+  "elapsed_s": 1.35,
+  "key": "ef44a3158d7d58ef23835b0c96f04e119768ac98c953a9b590a762afdcd79b42",
+  "provider_meta": {
+    "request_id": "woqaS5BeWamdLgmFUXNA"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "The whole town came. The baker sold popcorn.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 160582,
+  "schema_version": 1,
+  "source_sha256": "d3d68834e0fc82e8cd9b2e08c2c6d0abcdfaa0bb59be6ded182c4f10abb9d3cb",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "The",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 24436,
+      "start_sample": 10473,
+      "text": "whole",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 48873,
+      "start_sample": 31418,
+      "text": "town",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 73309,
+      "start_sample": 52364,
+      "text": "came.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 92509,
+      "start_sample": 90764,
+      "text": "The",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 108218,
+      "start_sample": 94255,
+      "text": "baker",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 122182,
+      "start_sample": 111709,
+      "text": "sold",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 160582,
+      "start_sample": 125673,
+      "text": "popcorn.",
+      "whitespace": " "
+    }
+  ]
+}

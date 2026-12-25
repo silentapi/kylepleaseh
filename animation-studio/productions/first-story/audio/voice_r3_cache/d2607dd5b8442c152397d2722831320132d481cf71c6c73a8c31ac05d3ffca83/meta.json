@@ -1,0 +1,67 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "d024af9d8da275f05c519a029e2795070fd884c654b2e064baffb49ce9c915d3",
+  "created": "2026-12-25T22:46:41Z",
+  "elapsed_s": 1.1,
+  "key": "d2607dd5b8442c152397d2722831320132d481cf71c6c73a8c31ac05d3ffca83",
+  "provider_meta": {
+    "request_id": "65I3W3qBmmOqJZgR0chN"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "His number was painted on. Still wet.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 125673,
+  "schema_version": 1,
+  "source_sha256": "30ce850f7820c8b5631e5505b5e8a0071baeb3f3218fca622e86c5bf1457dc9d",
+  "words": [
+    {
+      "end_sample": 10473,
+      "start_sample": 0,
+      "text": "His",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 24436,
+      "start_sample": 17455,
+      "text": "number",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 34909,
+      "start_sample": 29673,
+      "text": "was",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 48873,
+      "start_sample": 36655,
+      "text": "painted",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 66327,
+      "start_sample": 52364,
+      "text": "on.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 97745,
+      "start_sample": 87273,
+      "text": "Still",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 125673,
+      "start_sample": 101236,
+      "text": "wet.",
+      "whitespace": " "
+    }
+  ]
+}

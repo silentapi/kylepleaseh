@@ -1,0 +1,37 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "3aa6855ecb73341d41c82fa7578fca15afc9774e0d83d4c7027a2c401426d8fb",
+  "created": "2026-12-25T22:46:42Z",
+  "elapsed_s": 0.78,
+  "key": "cb4da2b8bb46666fe0d9734b22179702c65a2d7be461a06e3c8f084bceae98e7",
+  "provider_meta": {
+    "request_id": "YFWvgBcLoe3IyQD2q3i7"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Underneath? Zero.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 87273,
+  "schema_version": 1,
+  "source_sha256": "27cf9349f05e0e2e833b6cc9f15ba4b033da751083591f4450e19d836c9d2f04",
+  "words": [
+    {
+      "end_sample": 43636,
+      "start_sample": 0,
+      "text": "Underneath?",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 87273,
+      "start_sample": 55855,
+      "text": "Zero.",
+      "whitespace": " "
+    }
+  ]
+}

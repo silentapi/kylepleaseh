@@ -1,0 +1,43 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "a9524e2839aa1797f08752177319749b96ef55026c512da3dd6d62d951ba485c",
+  "created": "2026-12-25T22:46:43Z",
+  "elapsed_s": 0.74,
+  "key": "a8eb8654d84740fda29e04463bd8c3ae407684adc676beafe6e07c5c549652c5",
+  "provider_meta": {
+    "request_id": "RO815KjNpLH9Feqqa7h2"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Banish the mayor!",
+    "voice": "FGY2WhTYpPnrIDTdsKH5"
+  },
+  "sample_rate": 48000,
+  "samples": 76800,
+  "schema_version": 1,
+  "source_sha256": "83ff3d31ee5f7f16ae157b80641ba1aafd4dc8556307be49c46f6d53bc04b79a",
+  "words": [
+    {
+      "end_sample": 24436,
+      "start_sample": 0,
+      "text": "Banish",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 31418,
+      "start_sample": 27927,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 76800,
+      "start_sample": 38400,
+      "text": "mayor!",
+      "whitespace": " "
+    }
+  ]
+}

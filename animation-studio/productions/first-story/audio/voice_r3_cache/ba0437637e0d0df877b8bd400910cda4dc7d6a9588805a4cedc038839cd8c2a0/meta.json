@@ -1,0 +1,97 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "0b12d2b9f0304d177f87381dba6c22e5beb557d1503855e72bad2a6b6ab2232e",
+  "created": "2026-12-25T22:46:28Z",
+  "elapsed_s": 1.47,
+  "key": "ba0437637e0d0df877b8bd400910cda4dc7d6a9588805a4cedc038839cd8c2a0",
+  "provider_meta": {
+    "request_id": "L3lKWWEMsG7jyXXCW3Ws"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "The mayor has one rule. Still zero at twelve? You get banished.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 209455,
+  "schema_version": 1,
+  "source_sha256": "da0f1c467615b4978e91c87834a10dc13c7bd1fb9b7eb660d6a2dcacda9938d6",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "The",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 20945,
+      "start_sample": 10473,
+      "text": "mayor",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 38400,
+      "start_sample": 24436,
+      "text": "has",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 48873,
+      "start_sample": 43636,
+      "text": "one",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 76800,
+      "start_sample": 52364,
+      "text": "rule.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 97745,
+      "start_sample": 87273,
+      "text": "Still",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 111709,
+      "start_sample": 101236,
+      "text": "zero",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 118691,
+      "start_sample": 115200,
+      "text": "at",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 157091,
+      "start_sample": 122182,
+      "text": "twelve?",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 164073,
+      "start_sample": 160582,
+      "text": "You",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 174545,
+      "start_sample": 169309,
+      "text": "get",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 209455,
+      "start_sample": 179782,
+      "text": "banished.",
+      "whitespace": " "
+    }
+  ]
+}

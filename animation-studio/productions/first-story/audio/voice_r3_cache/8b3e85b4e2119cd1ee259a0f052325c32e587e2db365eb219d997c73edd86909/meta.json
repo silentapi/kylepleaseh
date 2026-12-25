@@ -1,0 +1,97 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "205a82cd28ca316d4853969ea7eb455b4c67b3e7e5af3c5e4b09fe3ebe4e2e26",
+  "created": "2026-12-25T22:46:30Z",
+  "elapsed_s": 1.53,
+  "key": "8b3e85b4e2119cd1ee259a0f052325c32e587e2db365eb219d997c73edd86909",
+  "provider_meta": {
+    "request_id": "ZMkWRVsMXjFChJuOut5Y"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "The mayor? One million. So big he wears it on his hat.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 198982,
+  "schema_version": 1,
+  "source_sha256": "4a246e439c5a7bd0f1ccedeb546c118f4b4246dbffd87eaff29c6b15fb7fb5f5",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "The",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 10473,
+      "text": "mayor?",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 59345,
+      "start_sample": 48873,
+      "text": "One",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 99491,
+      "start_sample": 69818,
+      "text": "million.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 115200,
+      "start_sample": 108218,
+      "text": "So",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 132655,
+      "start_sample": 122182,
+      "text": "big",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 139636,
+      "start_sample": 136145,
+      "text": "he",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 153600,
+      "start_sample": 143127,
+      "text": "wears",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 158836,
+      "start_sample": 157091,
+      "text": "it",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 164073,
+      "start_sample": 160582,
+      "text": "on",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 171055,
+      "start_sample": 167564,
+      "text": "his",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 198982,
+      "start_sample": 174545,
+      "text": "hat.",
+      "whitespace": " "
+    }
+  ]
+}

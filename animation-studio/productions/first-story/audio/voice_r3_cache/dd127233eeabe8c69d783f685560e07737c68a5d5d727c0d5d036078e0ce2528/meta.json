@@ -1,0 +1,31 @@
+{
+  "approval_id": "voice_batch-e10f319c75ba3e12",
+  "audio_sha256": "bcade4570b3b267c1d4be63bb2786e08dcbb5d8c7aaf399d7296e490335fc048",
+  "created": "2026-12-25T22:46:40Z",
+  "elapsed_s": 0.53,
+  "key": "dd127233eeabe8c69d783f685560e07737c68a5d5d727c0d5d036078e0ce2528",
+  "provider_meta": {
+    "request_id": "2olfLlrMEFPAqQyreGwB"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "No!",
+    "voice": "pqHfZKP75CvOlQylNhV4"
+  },
+  "sample_rate": 48000,
+  "samples": 38400,
+  "schema_version": 1,
+  "source_sha256": "62c7f728ba3f928b91a53a49feaa478e4641ab89a81ad7811743a0cfb798ebab",
+  "words": [
+    {
+      "end_sample": 38400,
+      "start_sample": 0,
+      "text": "No!",
+      "whitespace": " "
+    }
+  ]
+}
