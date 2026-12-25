@@ -109,3 +109,4 @@ Evidence: `reports/m2/`.
 - 2026-12-25: D-024 script rev 5 (narration-style polish, blind A/B preferred, logic fixes); awaiting owner approval + voice ask (≤700 cr).
 - 2026-12-25: D-025 script rev 6 (causal through-line; because-column audit); awaiting owner approval + voice ask (≤1,100 cr).
 - 2026-12-25: D-026 rev 6 approved; r6 voice batch (928 chars) recorded, ASR-clean; full read 78.9 s sent. Next: key-scene stills.
+- 2026-12-25: D-027 key-scene stills; look-gap root cause = primitive assets; hybrid Blender→AI re-render test succeeded (3 cr); motion test (5 cr) pending.

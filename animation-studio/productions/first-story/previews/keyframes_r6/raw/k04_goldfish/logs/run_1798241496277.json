@@ -1,0 +1,33 @@
+{
+  "attempts": [
+    {
+      "attempt": 0,
+      "cpu_s": 35.84,
+      "elapsed_s": 12.09,
+      "error_class": null,
+      "exit_code": 0,
+      "frame_seconds": [
+        10.218
+      ],
+      "frames": [
+        21,
+        21
+      ],
+      "frames_done": 1,
+      "peak_child_rss_mb": 2110.9,
+      "stderr_log": "chunk_00021_00021_a0_1798241484.stderr.log",
+      "stdout_log": "chunk_00021_00021_a0_1798241484.stdout.log",
+      "timed_out": false
+    }
+  ],
+  "failed": [],
+  "manifest": "/home/user/kylepleaseh/animation-studio/productions/first-story/previews/keyframes_r6/raw/k04_goldfish/frame_manifest.json",
+  "reasons": {
+    "21": "stale (scene or profile changed)"
+  },
+  "rendered": [
+    21
+  ],
+  "skipped_valid": [],
+  "status": "ok"
+}

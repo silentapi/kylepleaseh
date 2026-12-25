@@ -1,0 +1,32 @@
+{
+  "frames": {
+    "21": {
+      "height": 960,
+      "path": "frame_00021.png",
+      "profile_hash": "baa5e3c08035d23c70dfacbaea8de8a68200411911004d8e76a9982051eb86e5",
+      "scene_hash": "835ee1832dc46e245f2d927e0258df099338a07d3e9da0dbea03fda44db09776",
+      "sha256": "af92ecec2d77b212eb940445cb8f38d842160c29ec0f07437946ab205a4b91eb",
+      "width": 540
+    }
+  },
+  "job_id": "kf6.k22_ten",
+  "pattern": "frame_{frame:05d}.png",
+  "profile": {
+    "denoise": true,
+    "eevee": {
+      "shadow_ray_count": 3,
+      "shadow_step_count": 12
+    },
+    "engine": "EEVEE",
+    "exposure": -0.1,
+    "height": 960,
+    "look": "None",
+    "name": "storyboard",
+    "samples": 16,
+    "seed": 0,
+    "view_transform": "Standard",
+    "width": 540
+  },
+  "profile_hash": "baa5e3c08035d23c70dfacbaea8de8a68200411911004d8e76a9982051eb86e5",
+  "scene_hash": "835ee1832dc46e245f2d927e0258df099338a07d3e9da0dbea03fda44db09776"
+}

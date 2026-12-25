@@ -99,7 +99,8 @@ def build(params, seed):
         rx, rz = params["sun_rot_deg"]
         so.rotation_euler = (math.radians(rx), 0, math.radians(rz))
     sky = tuple(params.get("sky", pal["sky"]))
-    sw = kit.block("skywall", (L + 600, 1.0, 300), (0, 230, -20), sky, rough=1.0, emit=1.0, bevel=0.0, collection=C)
-    sw2 = kit.block("skywall_s", (L + 600, 1.0, 300), (0, -120, -20), sky, rough=1.0, emit=1.0, bevel=0.0, collection=C)
+    skh = params.get("sky_height", 300)  # D-027: taller backdrop for low cameras looking up (default unchanged)
+    sw = kit.block("skywall", (L + 600, 1.0, skh), (0, 230, -20 + (skh - 300) / 2), sky, rough=1.0, emit=1.0, bevel=0.0, collection=C)
+    sw2 = kit.block("skywall_s", (L + 600, 1.0, skh), (0, -120, -20 + (skh - 300) / 2), sky, rough=1.0, emit=1.0, bevel=0.0, collection=C)
     for o in (sw, sw2):  # backdrops must never shadow the set (the south wall blocked the sun)
         o.visible_shadow = False

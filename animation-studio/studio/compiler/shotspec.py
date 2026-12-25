@@ -13,6 +13,7 @@ from studio.animation.actions import ActionInstance, check_conflicts, compile_ac
 from studio.cameras.camera import look_at_euler
 from studio.characters.face_atlas import ATLAS_VERSION, build_atlases
 from studio.characters.rig import rig_spec
+from studio.common.io import hash_obj
 from studio.common.tools import STUDIO_ROOT
 
 ATLAS_DIR = STUDIO_ROOT / "assets" / "characters" / "face_atlas" / ATLAS_VERSION
@@ -103,8 +104,48 @@ def build_shot_spec(shot: dict, seed: int, fps: int = 30) -> dict:
             "atlases": ensure_atlases(), "environment": shot["environment"], "actors": actors, "props": props,
             "lights": shot["lights"], "world_color": shot.get("world_color", (0.03, 0.035, 0.05)), "world_strength": shot.get("world_strength", 1.0),
             "camera": {"tracks": apply_shakes(camera_tracks(shot["camera"], n, actor_tracks), shot.get("shakes", []), seed),
-                       "dof_fstop": shot["camera"].get("dof_fstop")},
+                       "dof_fstop": shot["camera"].get("dof_fstop"),
+                       **({"clip_end": shot["camera"]["clip_end"]} if "clip_end" in shot["camera"] else {})},
             "final_states": {k: v["final_state"] for k, v in actor_tracks.items()}}
     if any(a["appearance"].get("face") == "toy" for a in shot["actors"]):  # key absent otherwise: older specs unchanged
         spec["atlases_toy"] = ensure_toy_atlases()
+    for a in spec["actors"]:  # D-027 text decals (only when used: older specs unchanged)
+        if a["appearance"].get("hat_text"):
+            a["appearance"] = dict(a["appearance"], hat_text_image=text_image(a["appearance"]["hat_text"],
+                                                                             a["appearance"].get("hat_text_color", (1.0, 0.8, 0.05))))
+    for p in spec["props"]:
+        if p["kind"] == "sign" and p.get("text"):
+            p["image"] = text_image(p["text"], p.get("text_color", (0.08, 0.08, 0.10)))
     return spec
+
+
+TEXT_IMAGE_VERSION = "1.0.0"
+
+
+def text_image(text: str, color, px: int = 160) -> str:
+    """Render text (\\n for new lines) to a transparent PNG decal; content-addressed cache. Returns the path.
+    The aspect ratio (w/h) is stored in the file name tail so Blender can size the plane without reading the image."""
+    from PIL import Image, ImageDraw, ImageFont
+    key = hash_obj({"t": text, "c": list(color), "px": px, "v": TEXT_IMAGE_VERSION})[:16]
+    out_dir = STUDIO_ROOT / ".cache" / "text"
+    hit = sorted(out_dir.glob(f"text_{key}_*.png")) if out_dir.exists() else []
+    if hit:
+        return str(hit[0])
+    font = ImageFont.truetype(str(STUDIO_ROOT / "assets/fonts/Anton-Regular.ttf"), px)
+    lines = text.split("\n")
+    dr = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    boxes = [dr.textbbox((0, 0), ln, font=font) for ln in lines]
+    w = max(b[2] - b[0] for b in boxes) + px // 3
+    lh = int(px * 1.15)
+    h = lh * len(lines) + px // 4
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    rgb = tuple(int(round(255 * (c ** (1 / 2.2)))) for c in color)  # linear -> sRGB texture
+    for i, (ln, b) in enumerate(zip(lines, boxes)):
+        d.text(((w - (b[2] - b[0])) / 2 - b[0], px // 8 + i * lh - b[1] + (lh - (b[3] - b[1])) / 2), ln, font=font, fill=rgb + (255,))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"text_{key}_{w / h:.4f}.png"
+    tmp = path.with_suffix(".tmp.png")
+    img.save(tmp)
+    tmp.replace(path)
+    return str(path)

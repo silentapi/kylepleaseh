@@ -1,0 +1,33 @@
+{
+  "attempts": [
+    {
+      "attempt": 0,
+      "cpu_s": 39.41,
+      "elapsed_s": 13.309,
+      "error_class": null,
+      "exit_code": 0,
+      "frame_seconds": [
+        11.363
+      ],
+      "frames": [
+        21,
+        21
+      ],
+      "frames_done": 1,
+      "peak_child_rss_mb": 2177.8,
+      "stderr_log": "chunk_00021_00021_a0_1798241591.stderr.log",
+      "stdout_log": "chunk_00021_00021_a0_1798241591.stdout.log",
+      "timed_out": false
+    }
+  ],
+  "failed": [],
+  "manifest": "/home/user/kylepleaseh/animation-studio/productions/first-story/previews/keyframes_r6/raw/k22_ten/frame_manifest.json",
+  "reasons": {
+    "21": "stale (scene or profile changed)"
+  },
+  "rendered": [
+    21
+  ],
+  "skipped_valid": [],
+  "status": "ok"
+}

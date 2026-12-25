@@ -46,7 +46,7 @@ def _unit(c: Color) -> Color:
 
 # ----------------------------------------------------------------------------- cast
 class Hair(Strict):
-    style: Literal["cap", "flat", "tophat", "bald", "spiky", "long", "bun", "afro", "swoop"]
+    style: Literal["cap", "flat", "tophat", "tall_hat", "bald", "spiky", "long", "bun", "afro", "swoop"]
     color: Color = (0.1, 0.08, 0.06)
 
 
@@ -64,6 +64,9 @@ class Appearance(Strict):
     head: Literal["block", "round"] = "block"      # round = rounded cylinder inside the same head box
     finish: Literal["matte", "plastic"] = "matte"  # plastic = glossier toy-plastic shading
     face: Literal["cartoon", "toy"] = "cartoon"    # toy = small classic block-toy face atlas
+    # D-027: text painted on the front of a tall_hat (e.g. a fake number); rendered host-side to a decal image
+    hat_text: str | None = None
+    hat_text_color: Color = (1.0, 0.80, 0.05)
 
     @field_validator("skin", "shirt", "pants", "shoes")
     @classmethod
@@ -225,8 +228,10 @@ class Event(Strict):
 
 class PropDef(Strict):
     id: ID
-    kind: Literal["box", "cylinder"]
+    kind: Literal["box", "cylinder", "sign"]   # sign (D-027) = box with a text decal on its -Y face
     size: tuple[float, float, float] | None = None
+    text: str | None = None
+    text_color: Color = (0.08, 0.08, 0.10)
     center: tuple[float, float, float] = (0.0, 0.0, 0.0)
     radius: float | None = None
     height: float | None = None

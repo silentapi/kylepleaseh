@@ -306,3 +306,23 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - Full read at D-021 pacing: 78.9 s (`previews/voice_r6_full_read.m4a`; timeline `audio/voice_r6_timeline.json`).
   Paid cache entries copied to `audio/voice_r3_cache/`.
 - Owner then asked for key-scene stills (not the whole video) to read along with the audio and to review for fixes.
+
+## D-027 — Key-scene stills; root-cause of the look gap; hybrid Blender → AI re-render (2026-12-25)
+- Owner asked for key-scene stills (not the whole video) to read along with the rev 6 read. Tool
+  `productions/first-story/tools/keyframes_r6.py` renders 16 key frames through the real shot builder with badges/FX/
+  captions/day cards composited (`previews/keyframes_r6/`, git-ignored). Opt-in extensions added (defaults unchanged):
+  `tall_hat` + `hat_text` decal, `sign` prop kind (text decal), host-side `text_image()`, suburb `sky_height`,
+  camera `clip_end`. Self-review found: same house behind every shot, cameras too far, sky edge, cluttered climax,
+  captions on faces; second pass fixed street offsets, closer framing, captions.
+- Owner: "still looks significantly worse than the example… a major thing wrong". Side-by-side analysis: refs use
+  extreme close-ups / deep wide-angle streets, rich GI/AO rendering, detailed per-scene sets, props in hand, printed
+  clothing, one huge bordered badge. Test B (Cycles vs EEVEE, same frame) looked nearly identical → lighting is not the
+  main gap; the primitive geometry/materials are.
+- Higgsfield tests (owner D-020 budget; balance 100.23 before): A) text-to-image Pip scene (1 cr, Seedream 5.5): reference-
+  class polish but style drifts to soft Lego/Pixar figures, neighbours hold signs. C) **hybrid**: our raw Blender frame
+  as reference + "re-render, keep composition/characters" (1 cr each, k03 + k30): keeps exact staging, characters,
+  blocky style and the painted hat number while adding GI, sky, materials, detailed houses, DOF — closes most of the gap.
+  D) motion test: Grok Imagine Video 1.5 Lite 480p 5 s from the hybrid k30 frame (5 cr) — result pending review.
+- Proposed pipeline: Blender = layout/consistency/timing; AI re-render per shot keyframe (~1 cr); our compositor adds
+  crisp badges/captions/FX on top (AI garbles numbers); selected key moments animated image-to-video (~5 cr / 5 s);
+  remaining shots get camera moves on the re-rendered still. Budget ≈ 36 stills + ~10 clips ≈ 86 cr. Needs owner OK.

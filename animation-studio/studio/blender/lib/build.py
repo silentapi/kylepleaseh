@@ -102,6 +102,11 @@ def atlas_material(name, image_path, n_cells, ink_emission=0.0):
     return m
 
 
+def _aspect(path):
+    """Text decals carry their width/height ratio in the file name tail (see compiler.shotspec.text_image)."""
+    return float(str(path).rsplit("_", 1)[1][:-4])
+
+
 # ----------------------------------------------------------------------------- geometry
 def box_mesh(name, size, center=(0, 0, 0), bevel=0.0):
     mesh = bpy.data.meshes.new(name)
@@ -266,6 +271,17 @@ def build_actor(actor, rig, atlases, frame_start, collection=None):
             brim = box_mesh(f"{aid}.brim", (hs[0] * 1.3, hs[1] * 1.3, 0.03), (0, 0, hs[2] * 1.0))
             brim.materials.append(mat(f"{aid}.hair", hair["color"], 0.5))
             obj(f"{aid}.brim", brim, parent=head, collection=collection)
+        elif hair["style"] == "tall_hat":  # D-027: a tall crown that can carry painted text on its front
+            m = box_mesh(f"{aid}.hair", (hs[0] * 0.82, hs[1] * 0.82, hs[2] * 1.5), (0, 0, hs[2] * 1.75), bevel=0.012)
+            brim = box_mesh(f"{aid}.brim", (hs[0] * 1.32, hs[1] * 1.32, 0.03), (0, 0, hs[2] * 1.0))
+            brim.materials.append(mat(f"{aid}.hair", hair["color"], 0.45))
+            obj(f"{aid}.brim", brim, parent=head, collection=collection)
+            if ap.get("hat_text_image"):
+                tw = hs[0] * 0.78
+                th = tw / _aspect(ap["hat_text_image"])
+                tp = plane_mesh(f"{aid}.hat_text", tw, th)
+                tp.materials.append(atlas_material(f"{aid}.hat_text", ap["hat_text_image"], 1))
+                obj(f"{aid}.hat_text", tp, parent=head, loc=(0, -hs[1] * 0.41 - 0.004, hs[2] * 1.75), collection=collection)
         elif hair["style"] == "bald":
             m = None
         elif hair["style"] in ("spiky", "long", "bun", "afro", "swoop"):
@@ -320,9 +336,21 @@ def build_prop(prop, frame_start, collection=None):
         bm.to_mesh(m)
         bm.free()
         m.materials.append(mat(prop["id"], prop["color"], prop.get("roughness", 0.5), prop.get("emit", 0.0)))
+    elif kind == "sign":  # D-027: box + text decal on its -Y face
+        m = box_mesh(prop["id"], prop["size"], prop.get("center", (0, 0, 0)), bevel=prop.get("bevel", 0.01))
+        m.materials.append(mat(prop["id"], prop["color"], prop.get("roughness", 0.5), prop.get("emit", 0.0)))
     else:
         raise ValueError("unknown prop kind " + kind)
     o = obj(prop["id"], m, collection=collection)
+    if kind == "sign" and prop.get("image"):
+        sx, sy, sz = prop["size"]
+        cx, cy, cz = prop.get("center", (0, 0, 0))
+        tw = sx * 0.9
+        th = min(tw / _aspect(prop["image"]), sz * 0.9)
+        tw = th * _aspect(prop["image"])
+        tp = plane_mesh(prop["id"] + ".text", tw, th)
+        tp.materials.append(atlas_material(prop["id"] + ".text", prop["image"], 1))
+        obj(prop["id"] + ".text", tp, parent=o, loc=(cx, cy - sy / 2 - 0.004, cz), collection=collection)
     o.rotation_mode = "XYZ"
     t = prop["tracks"]
     bake_vec(o, "location", t["loc"], frame_start)
@@ -335,7 +363,7 @@ def build_camera(cam, frame_start, sensor_width=36.0):
     cd = bpy.data.cameras.new("camera")
     cd.sensor_fit = "VERTICAL" if cam.get("sensor_fit") == "VERTICAL" else "AUTO"
     cd.sensor_width = sensor_width
-    cd.clip_start, cd.clip_end = 0.05, 300
+    cd.clip_start, cd.clip_end = 0.05, cam.get("clip_end", 300)  # D-027: opt-in far clip for tall sky backdrops
     o = obj("camera", cd)
     o.rotation_mode = "XYZ"
     bpy.context.scene.camera = o
