@@ -278,3 +278,13 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   picked (closer to reference huss). Full read at D-021 pacing: 56.8 s, first huss at 6.3 s
   (`previews/voice_r4_1_full_read.m4a`, timeline `audio/voice_r4_1_timeline.json`).
 - Look-dev: low/close reference framing (`low` camera) + deeper sky + RGB screen-blend glow tested and adopted as targets.
+
+## D-024 — Script revision 5: polish pass in the genre's narration style (2026-12-25)
+- Owner on rev 4.1: "still feels a little weird… plot is good… a polished script that feels like something I'd actually
+  watch". Diagnosis from re-reading the reference transcripts: rev 4.1 was joke-stacked fragments with no connective
+  tissue, mixed tense, unintroduced characters, frequent voice switches and a picture-only clue; over-cutting for a 60 s
+  target worsened the choppiness (refs run 64–112 s). Rules written to `docs/research/narration_style.md`.
+- Rev 5 = same plot rewritten to those rules. A blind A/B subagent read preferred rev 5 over rev 4.1 (7/10) and found two
+  logic bugs (grandma outranking the mayor; mayor's real badge visible unless the hat hides it). Both fixed, along with its
+  line fixes. ~70 s, 31 lines, 17 reused paid lines, 14 new (614 chars). Awaiting owner approval + new voice batch ask
+  (≤700 credits; 78 remain from the r4.1 approval).

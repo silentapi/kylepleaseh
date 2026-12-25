@@ -1,73 +1,72 @@
-# HUSS: script, revision 4.1 (rev 4 + three independent reviews)
+# HUSS: script, revision 5 (polish pass, for owner approval)
 
 **Premise (BRIEF):** In this town everyone has a number above their head for how many times they've farted.
 
-**Logline:** Pip has never farted once. In his town that matters: the mayor (one million) banishes anyone still at zero by
-age twelve, and Pip turns twelve on Saturday. He trains like an athlete (*huss, huss, huss, huss!*), fails, and faces
-banishment in front of the whole town. Then the wind blows the mayor's hat off.
+**Owner (rev 4.1):** "It still feels a little weird. The general plot is good… just like a polished script that feels like
+something I'd actually watch."
 
-**Rev 4.1** (owner: "do a few reviews… make sure it looks good… the overall premise is good"): three independent reviews (retention/structure with research, comedy punch-up, cold-read teen viewer; D-023) found the hat line gave the twist away, a dead zone at 9–27 s, a flat montage with no re-hook, a hero rescued by luck, Dot never introduced, and too few concrete gags. Fixes: the hat plant is disguised as a brag, with a picture-only rewatch clue; a goldfish gag; a false-hope hiccup re-hook; the legend moved to the low point; Pip demands "take off your hat" and Dot grabs it; wet paint, fogged glasses, popcorn and wig gags; Dot's callback ends the film. Rev 4 is kept in `revisions/r4/`.
+**What changed in rev 5:** the same plot, rewritten to the genre's narration style (D-024, `docs/research/narration_style.md`):
+- Lines are linked as one story ("You see", "So", "But", "Then"). The world is described in present tense; the story is told in past tense.
+- Every character is introduced by relationship before they speak ("My big sister Dot was really supportive.").
+- The hat clue is now spoken, so the turn can be followed at speed: "Friday night, I saw the mayor painting the number on his hat."
+- **Ticking clock at the climax:** "You've got ten seconds, Zero." Then "Three! Two!" Then "Then I remembered the paintbrush."
+- **Logic fixes:**
+  - The mayor's tall hat hides his real badge.
+  - Grandma (50,000) ranks below the mayor, so Pip's 1,000,001 beats everyone.
+  - "Twelve years of farts came out at once" replaces the legend setup.
+- A blind A/B read against rev 4.1 preferred rev 5 (7/10); its line fixes are applied. Rev 4.1 is kept in `revisions/r4-1/`.
 
-**Why rev 4** (owner: rev 3 "kind of weak… there needs to be like a conflict… make me want to watch to the end… tense and
-exciting or dramatic"). Rev 3.1 is kept in `revisions/r3-1/`. Built on what keeps the references watched (D-022):
-- **Open loop by 0:12.** "I turn twelve on Saturday" asks *will he be banished?* Only the climax answers it.
-- **Ticking clock.** On-screen day cards: MONDAY, THURSDAY, FRIDAY NIGHT, SATURDAY.
-- **Planted twist.** The mayor "never takes off his hat" (0:15) pays off when the wind takes it and his number turns out to be painted on.
-- **Planted payoff.** "When a zero finally goes, it all comes out at once" (0:19) pays off in the finale.
-- **Reversal and closed loop.** The villain is the real zero, and the deadline flips onto him: "He has until Saturday."
-- **Huss in sentence 3** (meme format, D-020), twice more in the training montage, and once to close.
-
-**Voice/pacing (D-021, approved by ear):** Adam (Pip), Laura (Dot and the crowd), Bill (the mayor); eleven_v4 ×1.10 →
-the fastest treatment with natural sentence pauses.
+**Voice and pacing:** unchanged (D-021). Adam (Pip), Laura (Dot), Bill (the mayor); eleven_v4 ×1.10; the fastest treatment with natural pauses.
 
 ## Cast
 | id | name | look | count |
 |---|---|---|---|
-| pip | Pip (narrator, hero, 11) | orange tee, spiky cyan hair, red glasses; a sweatband once training starts | **0** |
+| pip | Pip (narrator, turning 12) | orange tee, spiky cyan hair, red glasses; a sweatband once training starts | **0** |
 | dot | Dot, his big sister | purple top, orange bun, headphones | 3,310 |
-| bigsby | Mayor Bigsby (villain) | green suit, **tall top hat with the number painted on its front**, gold bowtie | "1,000,000" (painted), real **0** |
-| bunt, gus, rio, nana, baker | townsfolk | | big green badges |
+| bigsby | Mayor Bigsby | green suit, very tall top hat with "1,000,000" painted in gold (the hat hides his real badge) | real **0** |
+| grandma | Pip's grandma | cardigan, wig | 50,000 |
+| baker, neighbours | townsfolk | | big green badges |
 
-## Beats (about 63 s, 182 words)
-| # | shot | what you see | words |
-|---|---|---|---|
-| 1 | sh01_town | Wide candy street; a badge over every head. | PIP: "In this town, everybody has a number over their head." |
-| 2 | sh02_bunt | Mrs. Bunt wiggles; green cloud; her badge ticks up. | PIP: "It counts every fart you've ever done." |
-| 3 | sh03_except | Big green badges… then Pip, red **0**, squatting; yellow **HUSS!** on each beat. | PIP: "Everybody's number is huge. Except mine! Huss, huss, huss, huss!" |
-| 4 | sh04_goldfish | Pip's red 0 beside a fishbowl; the goldfish has a tiny green **40** badge. | PIP: "Zero. Even our goldfish is at forty." |
-| 5 | sh05_rule | Town hall sign: BANISHED, with an arrow to the mountain; the mayor stamps a paper. **(stakes)** | PIP: "The mayor has one rule. Still zero at twelve? You get banished." |
-| 6 | sh06_birthday | Calendar: SATURDAY circled, "12!". Pip gulps. **(open loop / clock)** | PIP: "I turn twelve on Saturday." |
-| 7 | sh07_mayor | Mayor Bigsby; a gold "1,000,000" on the front of his tall hat; sparkles. **(plant, disguised as a brag)** | PIP: "The mayor? One million. So big he wears it on his hat." |
-| 8 | sh08_dot | Dot (pop caption: MY SISTER) points and laughs. | DOT: "Your butt is broken." |
-| 9 | sh09_beans | Card MONDAY. Pip shovels beans, then curls a can. | PIP: "Beans for breakfast. Huss, huss, huss, huss!" |
-| 10 | sh10_jacks | Card THURSDAY. Jumping jacks on every huss; **through a window behind him, the mayor repaints the number on his hat**; Pip does a double take (rewatch clue). | PIP: "Five a.m. Every day. Huss, huss, huss, huss!" |
-| 11 | sh11_hiccup | Card FRIDAY. Pip freezes, hopeful; the badge flickers… a "hic" bubble. **(false hope / re-hook)** | PIP: "Friday, I felt something. Hiccup." |
-| 12 | sh12_still | Close on the badge: 0. | PIP: "Still zero." |
-| 13 | sh13_legend | Nana whispers to kids in spooky light. **(plant: payoff)** | PIP: "Legend says when a zero goes, it all comes out at once." |
-| 14 | sh14_saturday | Card SATURDAY. Plaza packed, Pip on a little stage; the baker hands out popcorn (his badge is a **peeling sticker**: rewatch gag). | PIP: "The whole town came. The baker sold popcorn." |
-| 15 | sh15_try | Pip strains and shakes; his glasses fog white; a tiny squeak; badge still 0. | PIP: "I pushed so hard my glasses fogged. Nothing." |
-| 16 | sh16_banish | Dot leads the crowd chant, pointing. **(darkest moment)** | DOT: "Banish him!" |
-| 17 | sh17_lastwords | The mayor looms. | BIGSBY: "Any last words, zero?" |
-| 18 | sh18_demand | Pip points at the hat. **(hero's choice, from the clue in sh10)** | PIP: "Just one. Take off your hat." |
-| 19 | sh19_no | The mayor clutches his hat. | BIGSBY: "No!" |
-| 20 | sh20_grab | Dot snatches the hat. | PIP: "My sister grabbed it." |
-| 21 | sh21_painted | Close on the hat: gold paint drips; Dot's fingers are gold. | PIP: "His number was painted on. Still wet." |
-| 22 | sh22_zero | The mayor's real badge: red **0**; crowd gasps; record scratch. **(twist)** | PIP: "Underneath? Zero." |
-| 23 | sh23_turn | The crowd turns and points at the mayor. **(reversal)** | DOT: "Banish the mayor!" |
-| 24 | sh24_laugh | Pip bursts out laughing… his eyes go wide. | PIP: "I laughed. Big mistake." |
-| 25 | sh25_blast | **Three giant clouds**, camera shake; Nana's wig flies off-frame; Pip's badge rolls 0 → **1,000,001**. **(payoff)** | PIP: "It all came out at once. Nana's wig is still missing." |
-| 26 | sh26_number | Gold 1,000,001; confetti; the crowd cheers. | PIP: "One million... and one." |
-| 27 | sh27_rules | Pip in the mayor's hat coaching the mayor (in a sweatband) through squats; the calendar shows SATURDAY. **(closed loop)** | PIP: "Now I make the rules. He has until Saturday. Huss, huss, huss, huss!" |
-| 28 | sh28_button | Dot points at the mayor, the same pose as sh08. **(callback)** | DOT: "Your butt is broken." |
-
-## Sound
-- Huss = Adam's voice inside the lines. Farts (sh02, sh25), squeak (sh15) and "hic" (sh11) are our own synth SFX.
-- Additional sound: record scratch (sh22); wind/whoosh for the grab (sh20); crowd chant built from Dot's lines plus a synth crowd; bouncy music ducked under the voice.
+## Beats (about 70 s, 223 words)
+| # | shot | what you see | words | audio |
+|---|---|---|---|---|
+| 1 | sh01_town | Wide candy street; a badge over every head. | PIP: "In this town, everybody has a number over their head." | reused |
+| 2 | sh02_bunt | A neighbour wiggles; green cloud; her badge ticks up. | PIP: "It counts every fart you've ever done." | reused |
+| 3 | sh03_except | Big green badges… then Pip, red 0, squatting; yellow HUSS! on each beat. | PIP: "Everybody's number is huge. Except mine! Huss, huss, huss, huss!" | reused |
+| 4 | sh04_zero | Pip's red 0 beside a fishbowl; the goldfish has a tiny green 40. | PIP: "Zero. Even our goldfish is at forty." | reused |
+| 5 | sh05_everything | Montage: people with big numbers get bowed to. | PIP: "You see, here, the bigger your number, the cooler you are." | **new** |
+| 6 | sh06_grandma | Grandma on a gold bench marked RESERVED; badge 50,000. | PIP: "My grandma's at fifty thousand. She gets her own bench." | **new** |
+| 7 | sh07_mayor | Mayor Bigsby, very tall top hat with a gold "1,000,000" painted on the front; no badge floats above it (the hat hides his real one); sparkles. | PIP: "The mayor? One million. So big he wears it on his hat." | reused |
+| 8 | sh08_rule | The mayor stamps BANISHED; arrow sign to the dark mountain. | PIP: "And he made one rule. Still zero at twelve? You get banished." | **new** |
+| 9 | sh09_birthday | Calendar: SATURDAY circled, "12!". Pip gulps. | PIP: "I was turning twelve on Saturday." | **new** |
+| 10 | sh10_sister | Dot on the couch with headphones. | PIP: "My big sister Dot was really supportive." | **new** |
+| 11 | sh11_dot | Dot points and laughs. | DOT: "Your butt is broken." | reused |
+| 12 | sh12_train | Pip ties on a sweatband. | PIP: "So I started training." | reused |
+| 13 | sh13_beans | Card MONDAY. Shovels beans, curls a can. | PIP: "Beans for breakfast. Huss, huss, huss, huss!" | reused |
+| 14 | sh14_jacks | Card THURSDAY. Dawn jumping jacks. | PIP: "Five a.m. Every day. Huss, huss, huss, huss!" | reused |
+| 15 | sh15_still | Close on the badge: 0. | PIP: "Still zero." | reused |
+| 16 | sh16_window | Card FRIDAY NIGHT. Through a window: the mayor, alone, brush in hand, touching up the gold number. | PIP: "Friday night, I saw the mayor painting the number on his hat." | **new** |
+| 17 | sh17_saturday | Card SATURDAY. Packed plaza, Pip on a little stage; the baker hands out popcorn. | PIP: "Saturday, the whole town came to watch. The baker sold popcorn." | **new** |
+| 18 | sh18_ten | The mayor looms; a big 10 on screen starts counting down. | MAYOR: "You've got ten seconds, Zero." | **new** |
+| 19 | sh19_push | Pip strains; glasses fog white; tiny squeak; 0. | PIP: "I pushed so hard my glasses fogged. Nothing." | reused |
+| 20 | sh20_count | Dot leads the crowd counting down. | DOT: "Three! Two!" | **new** |
+| 21 | sh21_remember | Flash-cut to the window; Pip's eyes go wide. | PIP: "Then I remembered the paintbrush." | **new** |
+| 22 | sh22_wait | Pip points at the hat. | PIP: "I yelled, take off your hat!" | **new** |
+| 23 | sh23_no | The mayor clutches his hat. | MAYOR: "No!" | reused |
+| 24 | sh24_grab | Dot snatches the hat. | PIP: "Dot grabbed it." | **new** |
+| 25 | sh25_zero | Gold drips from Dot's fingers; with the hat gone, the mayor's real badge pops up: red 0; gasps; record scratch. | PIP: "The paint was still wet. And under the hat? His real number. Zero." | **new** |
+| 26 | sh26_turn | The crowd turns on the mayor. | DOT: "Banish the mayor!" | reused |
+| 27 | sh27_laugh | Pip bursts out laughing… eyes go wide. | PIP: "I laughed. Big mistake." | reused |
+| 28 | sh28_blast | Three giant clouds, camera shake; Grandma's wig flies; badge rolls 0 → 1,000,001. | PIP: "Twelve years of farts came out at once. Grandma lost her wig." | **new** |
+| 29 | sh29_number | Gold 1,000,001; confetti; cheers. | PIP: "One million... and one." | reused |
+| 30 | sh30_rules | Pip in the mayor's hat coaching the mayor (sweatband) through squats; calendar SATURDAY. | PIP: "Now I make the rules. He has until Saturday. Huss, huss, huss, huss!" | reused |
+| 31 | sh31_button | Dot points at the mayor, the same pose as sh11. | DOT: "Your butt is broken." | reused |
 
 ## Voicing
-- **Reused:** 9 lines, already paid.
-- **New:** 19 lines, about 670 characters, plus a second take of the closing huss line. That is about 740, within the owner's 800-credit approval.
+- **Reused:** 17 lines, already paid.
+- **New:** 14 lines, 614 characters.
+- **Ask:** up to 700 ElevenLabs credits, which leaves room for retakes.
 
 ## Originality notes
-- The characters, banishment rule, painted-hat twist, legend, goldfish, popcorn, wig and ending are invented for this film.
-- The opening follows the meme's shared "In this town… except me… huss" format.
+- The characters, rule, painted hat, goldfish, grandma's bench and wig, popcorn, countdown and ending are invented for this film.
+- Only the "In this town… except me… huss" opening format is shared with the meme.

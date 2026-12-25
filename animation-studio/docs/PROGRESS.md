@@ -106,3 +106,4 @@ Evidence: `reports/m2/`.
 - 2026-12-25: D-021 pacing locked (fastest voice + natural 0.36 s sentence pauses, 41 s, huss at 6.2 s). Next: rev 3.1 shots + storyboard in toy look.
 - 2026-12-25: D-022 script rev 4 drafted (stakes/clock/twist); awaiting owner approval + voice batch ask (≤800 cr).
 - 2026-12-25: D-023 script rev 4.1 (3 reviews merged), r4.1 voice batch (722 chars) recorded + QC'd; full read 56.8 s sent for owner listen. Next: rev 4.1 storyboard in toy look.
+- 2026-12-25: D-024 script rev 5 (narration-style polish, blind A/B preferred, logic fixes); awaiting owner approval + voice ask (≤700 cr).

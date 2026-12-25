@@ -1,0 +1,219 @@
+[
+ [
+  "sh01_town",
+  "pip",
+  "In this town, everybody has a number over their head.",
+  "sh01_t1",
+  "Wide candy street; a badge over every head."
+ ],
+ [
+  "sh02_bunt",
+  "pip",
+  "It counts every fart you've ever done.",
+  "sh02_t1",
+  "A neighbour wiggles; green cloud; her badge ticks up."
+ ],
+ [
+  "sh03_except",
+  "pip",
+  "Everybody's number is huge. Except mine! Huss, huss, huss, huss!",
+  "sh03new_t1",
+  "Big green badges\u2026 then Pip, red 0, squatting; yellow HUSS! on each beat."
+ ],
+ [
+  "sh04_zero",
+  "pip",
+  "Zero. Even our goldfish is at forty.",
+  "sh04_goldfish_t1",
+  "Pip's red 0 beside a fishbowl; the goldfish has a tiny green 40."
+ ],
+ [
+  "sh05_everything",
+  "pip",
+  "You see, here, the bigger your number, the cooler you are.",
+  null,
+  "Montage: people with big numbers get bowed to."
+ ],
+ [
+  "sh06_grandma",
+  "pip",
+  "My grandma's at fifty thousand. She gets her own bench.",
+  null,
+  "Grandma on a gold bench marked RESERVED; badge 50,000."
+ ],
+ [
+  "sh07_mayor",
+  "pip",
+  "The mayor? One million. So big he wears it on his hat.",
+  "sh07_mayor_t1",
+  "Mayor Bigsby, very tall top hat with a gold \"1,000,000\" painted on the front; no badge floats above it (the hat hides his real one); sparkles."
+ ],
+ [
+  "sh08_rule",
+  "pip",
+  "And he made one rule. Still zero at twelve? You get banished.",
+  null,
+  "The mayor stamps BANISHED; arrow sign to the dark mountain."
+ ],
+ [
+  "sh09_birthday",
+  "pip",
+  "I was turning twelve on Saturday.",
+  null,
+  "Calendar: SATURDAY circled, \"12!\". Pip gulps."
+ ],
+ [
+  "sh10_sister",
+  "pip",
+  "My big sister Dot was really supportive.",
+  null,
+  "Dot on the couch with headphones."
+ ],
+ [
+  "sh11_dot",
+  "dot",
+  "Your butt is broken.",
+  "sh06_t1",
+  "Dot points and laughs."
+ ],
+ [
+  "sh12_train",
+  "pip",
+  "So I started training.",
+  "sh07_t1",
+  "Pip ties on a sweatband."
+ ],
+ [
+  "sh13_beans",
+  "pip",
+  "Beans for breakfast. Huss, huss, huss, huss!",
+  "sh09_t1",
+  "Card MONDAY. Shovels beans, curls a can."
+ ],
+ [
+  "sh14_jacks",
+  "pip",
+  "Five a.m. Every day. Huss, huss, huss, huss!",
+  "sh10_t1",
+  "Card THURSDAY. Dawn jumping jacks."
+ ],
+ [
+  "sh15_still",
+  "pip",
+  "Still zero.",
+  "sh11_t1",
+  "Close on the badge: 0."
+ ],
+ [
+  "sh16_window",
+  "pip",
+  "Friday night, I saw the mayor painting the number on his hat.",
+  null,
+  "Card FRIDAY NIGHT. Through a window: the mayor, alone, brush in hand, touching up the gold number."
+ ],
+ [
+  "sh17_saturday",
+  "pip",
+  "Saturday, the whole town came to watch. The baker sold popcorn.",
+  null,
+  "Card SATURDAY. Packed plaza, Pip on a little stage; the baker hands out popcorn."
+ ],
+ [
+  "sh18_ten",
+  "bigsby",
+  "You've got ten seconds, Zero.",
+  null,
+  "The mayor looms; a big 10 on screen starts counting down."
+ ],
+ [
+  "sh19_push",
+  "pip",
+  "I pushed so hard my glasses fogged. Nothing.",
+  "sh15_try_t1",
+  "Pip strains; glasses fog white; tiny squeak; 0."
+ ],
+ [
+  "sh20_count",
+  "dot",
+  "Three! Two!",
+  null,
+  "Dot leads the crowd counting down."
+ ],
+ [
+  "sh21_remember",
+  "pip",
+  "Then I remembered the paintbrush.",
+  null,
+  "Flash-cut to the window; Pip's eyes go wide."
+ ],
+ [
+  "sh22_wait",
+  "pip",
+  "I yelled, take off your hat!",
+  null,
+  "Pip points at the hat."
+ ],
+ [
+  "sh23_no",
+  "bigsby",
+  "No!",
+  "sh19_no_t1",
+  "The mayor clutches his hat."
+ ],
+ [
+  "sh24_grab",
+  "pip",
+  "Dot grabbed it.",
+  null,
+  "Dot snatches the hat."
+ ],
+ [
+  "sh25_zero",
+  "pip",
+  "The paint was still wet. And under the hat? His real number. Zero.",
+  null,
+  "Gold drips from Dot's fingers; with the hat gone, the mayor's real badge pops up: red 0; gasps; record scratch."
+ ],
+ [
+  "sh26_turn",
+  "dot",
+  "Banish the mayor!",
+  "sh23_turn_t1",
+  "The crowd turns on the mayor."
+ ],
+ [
+  "sh27_laugh",
+  "pip",
+  "I laughed. Big mistake.",
+  "sh24_laugh_t1",
+  "Pip bursts out laughing\u2026 eyes go wide."
+ ],
+ [
+  "sh28_blast",
+  "pip",
+  "Twelve years of farts came out at once. Grandma lost her wig.",
+  null,
+  "Three giant clouds, camera shake; Grandma's wig flies; badge rolls 0 \u2192 1,000,001."
+ ],
+ [
+  "sh29_number",
+  "pip",
+  "One million... and one.",
+  "sh19_t1",
+  "Gold 1,000,001; confetti; cheers."
+ ],
+ [
+  "sh30_rules",
+  "pip",
+  "Now I make the rules. He has until Saturday. Huss, huss, huss, huss!",
+  "sh27_rules_t2",
+  "Pip in the mayor's hat coaching the mayor (sweatband) through squats; calendar SATURDAY."
+ ],
+ [
+  "sh31_button",
+  "dot",
+  "Your butt is broken.",
+  "sh06_t1",
+  "Dot points at the mayor, the same pose as sh11."
+ ]
+]
