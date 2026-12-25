@@ -100,3 +100,25 @@ def test_fixture_harness_refused_for_real_productions(env):
         ap.record_fixture("storyboard", "first_story", "r1", {"x": "1"}, {})
     rec = ap.record_fixture("storyboard", "fixture_m5", "r1", {"x": "1"}, {})
     assert rec["operator"] == "test-harness" and "NOT a human approval" in rec["operator_statement"]
+
+
+def test_resample_setting_speeds_up_and_rescales_words(env):
+    tts, ap, pl = env
+    base = tts.VoiceRequest("mock_elevenlabs", "v", "Huss huss huss huss", "m")
+    fast = tts.VoiceRequest("mock_elevenlabs", "v", "Huss huss huss huss", "m", (("resample", 1.25),))
+    assert base.key() != fast.key()
+    from studio.common.io import hash_obj
+    plan = {"items": [base.key(), fast.key()]}
+    appr = ap.record("voice_batch", "prod_test", "r1", {"batch_plan": hash_obj(plan)},
+                     {"plan": plan, "items": [base.key(), fast.key()]}, "yes")
+    a = tts.synthesize(base, approval=appr)
+    b = tts.synthesize(fast, approval=appr)
+    assert abs(b["samples"] - a["samples"] / 1.25) < 0.01 * a["samples"]
+    for wa, wb in zip(a["words"], b["words"]):
+        assert abs(wb["start_sample"] - wa["start_sample"] / 1.25) <= 2
+        assert abs(wb["end_sample"] - wa["end_sample"] / 1.25) <= 2
+    bad = tts.VoiceRequest("mock_elevenlabs", "v", "x", "m", (("resample", 3.0),))
+    with pytest.raises(ValueError):
+        tts.synthesize(bad, approval=ap.record("voice_batch", "prod_test", "r1", {"batch_plan": hash_obj({"items": [bad.key()]})},
+                                               {"plan": {"items": [bad.key()]}, "items": [bad.key()]}, "yes"))
+    assert tts.MockPaidProvider.calls.count("x") == 0  # refused before the provider call

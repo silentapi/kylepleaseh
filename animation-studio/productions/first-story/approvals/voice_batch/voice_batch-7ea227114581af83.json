@@ -1,0 +1,26 @@
+{
+  "digests": {
+    "batch_plan": "2b5961e68f97f2efaebc2929843ca2fbaa58b2fd930213eb7b061b691b3d752a"
+  },
+  "id": "voice_batch-7ea227114581af83",
+  "kind": "voice_batch",
+  "operator": "owner (via chat)",
+  "operator_statement": "u can spend 2000 more credits testing if u need to",
+  "production": "first-story",
+  "recorded_by": "agent transcription (see trust model)",
+  "revision": "r3-test",
+  "schema_version": 1,
+  "scope": {
+    "items": [
+      "0fa08ccaed150919b20f2b708c71e7b696cd44da39c3e928dd1e5f8f56051a9b"
+    ],
+    "plan": {
+      "chars": 46,
+      "items": [
+        "0fa08ccaed150919b20f2b708c71e7b696cd44da39c3e928dd1e5f8f56051a9b"
+      ],
+      "purpose": "live adapter smoke test, rev 3 line sh08"
+    }
+  },
+  "timestamp": "2026-12-25T21:52:55Z"
+}

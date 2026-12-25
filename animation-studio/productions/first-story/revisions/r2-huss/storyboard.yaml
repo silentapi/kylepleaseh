@@ -1,0 +1,111 @@
+schema_version: 1
+production: first-story
+premise: In this town everyone has a number above their head for how many times they've farted.
+logline: In a town where a big fart count makes you cool, the only kid stuck on zero gets one shot at the Huss Festival, and it turns out he's
+  been saving it.
+shots:
+- shot: sh01_town
+  purpose: 'hook: the world and its numbers'
+  est_seconds: 2.6
+  beat: Wide candy street; neighbours with badges.
+  still_frame: 40
+- shot: sh02_bunt
+  purpose: 'prove the rule on screen: huss -> number goes up'
+  est_seconds: 2.4
+  beat: 'Mrs. Bunt wiggles: HUSS! 4,201 -> 4,202.'
+  still_frame: 26
+- shot: sh03_lineup
+  purpose: bigger is cooler
+  est_seconds: 2.8
+  beat: Rio, Gus and Nana show off green badges. Rio hops.
+  still_frame: 60
+- shot: sh04_mayor
+  purpose: 'the town''s hero: one million'
+  est_seconds: 2.4
+  beat: Mayor Bigsby, gold 1,000,000, sparkles and confetti.
+  still_frame: 40
+- shot: sh05_pip
+  purpose: introduce the hero and his problem
+  est_seconds: 2.0
+  beat: 'Pip, red badge: 0. Record scratch.'
+  still_frame: 40
+- shot: sh06_stare
+  purpose: everyone notices
+  est_seconds: 2.2
+  beat: Neighbours turn and stare. Gasp.
+  still_frame: 30
+- shot: sh07_dot
+  purpose: the sibling dig
+  est_seconds: 1.8
+  beat: Dot points and laughs.
+  still_frame: 20
+- shot: sh08_beans
+  purpose: attempt 1
+  est_seconds: 1.8
+  beat: Pip strains and wiggles; stink lines, no huss. 0.
+  still_frame: 30
+- shot: sh09_soda
+  purpose: attempt 2 (burps don't count)
+  est_seconds: 2.0
+  beat: Pip burps. White BURP. Still 0.
+  still_frame: 10
+- shot: sh10_jump
+  purpose: attempt 3
+  est_seconds: 2.4
+  beat: Pip bounces three times. Boing x3. Still 0.
+  still_frame: 20
+- shot: sh11_sad
+  purpose: low point
+  est_seconds: 2.2
+  beat: Pip alone and sad.
+  still_frame: 30
+- shot: sh12_festival
+  purpose: 'the mandatory chant: the whole town HUSSes'
+  est_seconds: 2.6
+  beat: Plaza packed; crowd chants HUSS! HUSS! HUSS! HUSS!, clouds pop, badges tick.
+  still_frame: 40
+- shot: sh13_call
+  purpose: the challenge
+  est_seconds: 2.6
+  beat: The mayor points straight at Pip.
+  still_frame: 50
+- shot: sh14_watch
+  purpose: pressure
+  est_seconds: 1.8
+  beat: Close on Pip, eyes wide.
+  still_frame: 30
+- shot: sh15_joke
+  purpose: the setup
+  est_seconds: 2.4
+  beat: Dot leans in with a joke.
+  still_frame: 40
+- shot: sh16_what
+  purpose: beat
+  est_seconds: 1.0
+  beat: Pip, confused.
+  still_frame: 12
+- shot: sh17_stick
+  purpose: the punchline
+  est_seconds: 1.0
+  beat: Dot, deadpan.
+  still_frame: 12
+- shot: sh18_payoff
+  purpose: 'the payoff: HUSS! HUSS! HUSS!'
+  est_seconds: 3.4
+  beat: 'Pip cracks up, then HUSS x3: giant clouds, shake, badge rolls 0 -> 1,000,001.'
+  still_frame: 38
+- shot: sh19_compare
+  purpose: the new record
+  est_seconds: 2.4
+  beat: Mayor's gold 1,000,000 next to Pip's 1,000,001. Mayor's jaw drops.
+  still_frame: 50
+- shot: sh20_cheer
+  purpose: the town celebrates
+  est_seconds: 3.0
+  beat: Crowd cheers, confetti, Pip bounces.
+  still_frame: 40
+- shot: sh21_button
+  purpose: button gag
+  est_seconds: 2.4
+  beat: Pip to camera; a tiny cloud; 1,000,002.
+  still_frame: 56

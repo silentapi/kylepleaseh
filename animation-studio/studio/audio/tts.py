@@ -1,6 +1,8 @@
 """Voice synthesis: providers, content-addressed cache, 48 kHz normalization, paid-call gate.
 
-Cache key = sha256(provider, model, voice, settings, exact text). Cached audio bytes and
+Cache key = sha256(provider, model, voice, settings, exact text). The optional `resample` setting
+(e.g. 1.10) is a CapCut-style speed-up with pitch preservation off: speed and pitch rise together
+and word timings are divided by the factor (D-015/D-016). Cached audio bytes and
 metadata are never regenerated or deleted automatically (providers are not assumed to be
 deterministic). Paid providers refuse to run without an approval record bound to the exact
 batch-plan digest (studio/approvals.py), and never retry automatically after an ambiguous failure.
@@ -104,9 +106,11 @@ class ElevenLabsProvider(Provider):
     def synthesize(self, req: VoiceRequest, out_raw: Path) -> dict:
         import base64
         import urllib.request
-        key = os.environ.get("ELEVENLABS_API_KEY")
+        # The key normally lives in the environment's network proxy, which overwrites this header;
+        # STUDIO_ELEVENLABS_VIA_PROXY=1 says so. A key in ELEVENLABS_API_KEY also works.
+        key = os.environ.get("ELEVENLABS_API_KEY") or ("proxy-injected" if os.environ.get("STUDIO_ELEVENLABS_VIA_PROXY") == "1" else "")
         if not key:
-            raise PaidCallRefused("ELEVENLABS_API_KEY not configured")
+            raise PaidCallRefused("ElevenLabs key not configured (ELEVENLABS_API_KEY or STUDIO_ELEVENLABS_VIA_PROXY=1)")
         s = dict(req.settings)
         body = json.dumps({"text": req.text, "model_id": req.model or "eleven_multilingual_v2",
                            "voice_settings": {k: v for k, v in s.items() if k in ("stability", "similarity_boost", "style")}}).encode()
@@ -150,11 +154,21 @@ def _chars_to_words(chars, starts, ends):
 PROVIDERS = {p.name: p for p in (KokoroProvider(), MockPaidProvider(), ElevenLabsProvider())}
 
 
-def normalize_wav(src: Path, dst: Path) -> int:
-    """Any input -> 48 kHz mono s16 PCM WAV. Returns sample count (measured from the file)."""
+def _rate(path: Path) -> int:
+    import wave
+    with wave.open(str(path), "rb") as wf:
+        return wf.getframerate()
+
+
+def normalize_wav(src: Path, dst: Path, resample: float = 1.0) -> int:
+    """Any input -> 48 kHz mono s16 PCM WAV. Returns sample count (measured from the file).
+    resample != 1 reinterprets the source rate (asetrate), raising speed and pitch together."""
     tmp = dst.with_suffix(".tmp.wav")
+    af = "aresample=resampler=soxr"
+    if abs(resample - 1.0) > 1e-9:
+        af = f"asetrate={_rate(src) * resample:.6f}," + af
     subprocess.run([str(tool_path("ffmpeg")), "-v", "error", "-y", "-i", str(src), "-ac", "1", "-ar", str(SAMPLE_RATE),
-                    "-c:a", "pcm_s16le", "-af", "aresample=resampler=soxr", str(tmp)], check=True)
+                    "-c:a", "pcm_s16le", "-af", af, str(tmp)], check=True)
     os.replace(tmp, dst)
     import wave
     with wave.open(str(dst), "rb") as wf:
@@ -178,6 +192,9 @@ def synthesize(req: VoiceRequest, approval: dict | None = None) -> dict:
     hit = cached(req)
     if hit:
         return {**hit, "cache": "hit"}
+    rs = float(dict(req.settings).get("resample", 1.0))
+    if not 0.5 <= rs <= 2.0:  # validated before any (possibly paid) provider call
+        raise ValueError(f"resample factor out of range: {rs}")
     prov = PROVIDERS[req.provider]
     if prov.paid:
         from studio.approvals import check_paid_item
@@ -190,10 +207,10 @@ def synthesize(req: VoiceRequest, approval: dict | None = None) -> dict:
         res = prov.synthesize(req, raw)
         raw_copy = d / "source_raw.wav"
         atomic_write_bytes(raw_copy, raw.read_bytes())  # keep the provider's original bytes
-    n = normalize_wav(raw_copy, d / "audio_48k.wav")
+    n = normalize_wav(raw_copy, d / "audio_48k.wav", rs)
     words = []
     for w in res["words"]:
-        s, e = seconds_to_sample(str(round(w["start"], 6))), seconds_to_sample(str(round(w["end"], 6)))
+        s, e = seconds_to_sample(str(round(w["start"] / rs, 6))), seconds_to_sample(str(round(w["end"] / rs, 6)))
         words.append({"text": w["text"], "start_sample": min(s, n), "end_sample": min(max(e, s), n),
                       "whitespace": w.get("whitespace", " ")})
     meta = {"schema_version": 1, "request": {"provider": req.provider, "model": req.model, "voice": req.voice,

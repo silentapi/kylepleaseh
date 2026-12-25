@@ -179,3 +179,24 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   - A falling-pitch post-bend (`huss_bend.py`) did not measurably help. It is kept as an option.
 - **Asset:** `productions/first-story/audio/trend/huss_x4_original_trend.wav`, with `PROVENANCE.md`.
 - **Spend under the second 2,000-credit approval:** about 984 + 264.5 + 228 = **about 1,477**. Account meter: 1,378 / 40,000.
+
+## D-017 — HUSS recipe locked; ElevenLabs adapter live; script revision 3 drafted (2026-12-25)
+- **Owner choice (by ear):** "I like the second and third ones" in round-4 audition, i.e. Adam
+  (`pNInz6obpgDQGcFmaJgB`) on `eleven_v4` saying the huss *in the same TTS call, straight after a narration
+  sentence* ("…Except me! Huss, huss, huss, huss!" / "Nobody trains like me. Huss, huss, huss, huss!"),
+  resampled ×1.10 (speed and pitch together). Isolated huss requests whisper on v4/v3; never use them.
+- **Consistency:** all narration uses the same ×1.10 resample, matching the clean-reference calibration (D-016).
+- **Engine:** `studio/audio/tts.py` gains a `resample` voice setting (part of the cache key; validated
+  0.5–2.0 *before* any paid call; word timings divided by the factor) and proxy-injected key support
+  (`STUDIO_ELEVENLABS_VIA_PROXY=1`; the key itself is never in the repo or env). Test added
+  (`test_resample_setting_speeds_up_and_rescales_words`); fast suite 65 passed.
+- **Live smoke test** of the real adapter (first time against the live API): one sh08 line, 47 chars,
+  under the owner's 2,000-credit testing approval. ASR heard "Nobody trains like me. / Hush, hush, hush,
+  hush!"; huss feature distance to the trend reference 1.15 vs 1.24 for the owner-picked take #3; syllables
+  0.37–0.40 s apart (reference 0.40). Account meter now 1,488 / 40,000.
+- **Script revision 3** drafted (`productions/first-story/script.md`): huss = training pant, deadpan "In this
+  town…" narrator, five huss lines each after a sentence. Revision 2 preserved in `revisions/r2-huss/`.
+  `production.yaml` voices switched to ElevenLabs v4 ×1.10: Adam (Pip/narrator); Laura and Bill *proposed*
+  for Dot and the mayor, pending the owner's pick (free audition of stock previews sent).
+- **Spend:** script ≈ 670 characters per full take; budgeted ≈ 1,200 credits with huss retakes.
+  **Not yet approved**: needs an explicit operator voice-batch approval before synthesis.

@@ -1,0 +1,65 @@
+schema_version: 1
+id: first-story
+title: "HUSS"
+seed: 2027
+world: {town: "Puffington", palette: candy_town}
+narrator: {provider: kokoro, voice: am_eric, settings: {speed: 1.12}}
+render: {view_transform: Standard, look: "None", exposure: 0.0, label_style: pill, caption_style: pop}
+cast:
+  - id: pip
+    name: Pip
+    appearance: {skin: [1.0, 0.80, 0.22], shirt: [1.0, 0.30, 0.02], pants: [0.10, 0.20, 0.60], shoes: [0.95, 0.95, 0.95],
+                 hair: {style: spiky, color: [0.05, 0.75, 0.95]}, accessories: [glasses], accessory_color: [0.90, 0.10, 0.15]}
+    voice: {provider: kokoro, voice: am_eric, settings: {speed: 1.12}}
+    initial_state: {count: 0}
+    labels: &badge [{key: count, format: "{:,}", roll_frames: 36,
+                     tones: [{max: 0, fill: red}, {min: 1000000, fill: gold}, {min: 10000, fill: green}]}]
+  - id: dot
+    name: Dot
+    appearance: {skin: [1.0, 0.80, 0.22], shirt: [0.55, 0.25, 1.0], pants: [0.20, 0.75, 0.90], shoes: [1.0, 0.85, 0.10],
+                 hair: {style: bun, color: [0.95, 0.40, 0.10]}, accessories: [headphones],
+                 accessory_color: [0.98, 0.98, 0.98], accessory_color2: [0.10, 0.80, 0.40]}
+    voice: {provider: kokoro, voice: af_sky, settings: {speed: 1.1}}
+    initial_state: {count: 3310}
+    labels: *badge
+  - id: bigsby
+    name: Mayor Bigsby
+    appearance: {skin: [0.95, 0.78, 0.62], shirt: [0.08, 0.55, 0.20], pants: [0.08, 0.30, 0.12], shoes: [0.05, 0.05, 0.05],
+                 arms: shirt, hair: {style: tophat, color: [0.06, 0.06, 0.07]}, accessories: [bowtie],
+                 accessory_color2: [1.0, 0.80, 0.05]}
+    voice: {provider: kokoro, voice: am_fenrir, settings: {speed: 1.05}}
+    initial_state: {count: 1000000}
+    labels: *badge
+  - id: bunt
+    name: Mrs. Bunt
+    appearance: {skin: [0.62, 0.42, 0.28], shirt: [1.0, 0.30, 0.60], pants: [0.98, 0.98, 0.96], shoes: [1.0, 0.30, 0.60],
+                 hair: {style: long, color: [0.08, 0.05, 0.04]}}
+    initial_state: {count: 4201}
+    labels: *badge
+  - id: gus
+    name: Gus
+    appearance: {skin: [0.85, 0.62, 0.45], shirt: [0.15, 0.35, 0.85], pants: [0.10, 0.18, 0.45], shoes: [0.10, 0.08, 0.06],
+                 arms: shirt, hair: {style: cap, color: [0.15, 0.35, 0.85]}}
+    initial_state: {count: 77005}
+    labels: *badge
+  - id: rio
+    name: Rio
+    appearance: {skin: [0.45, 0.30, 0.20], shirt: [0.55, 0.95, 0.10], pants: [0.15, 0.15, 0.20], shoes: [1.0, 0.25, 0.20],
+                 arms: shirt, hair: {style: afro, color: [0.10, 0.07, 0.05]}}
+    initial_state: {count: 12880}
+    labels: *badge
+  - id: nana
+    name: Nana Pell
+    appearance: {skin: [0.95, 0.80, 0.70], shirt: [0.70, 0.55, 0.95], pants: [0.40, 0.30, 0.55], shoes: [0.95, 0.40, 0.60],
+                 arms: shirt, hair: {style: swoop, color: [0.95, 0.95, 0.97]}, accessories: [glasses],
+                 accessory_color: [0.95, 0.75, 0.10]}
+    initial_state: {count: 88413}
+    labels: *badge
+locations:
+  - id: street
+    module: suburb
+    params: {palette: candy_town, time: day, length: 60, house_colors: [0, 1, 2, 3, 4, 5, 6]}
+  - id: plaza
+    module: suburb
+    params: {palette: candy_town, time: day, length: 60, plaza: true, house_colors: [3, 0, 5, 1, 4, 2]}
+music: {generator: bouncy_theme, gain_db: -16}

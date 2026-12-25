@@ -1,0 +1,104 @@
+schema_version: 1
+id: sh12_festival
+location: plaza
+purpose: 'the mandatory chant: the whole town HUSSes'
+min_frames: 78
+tail: 10
+actors:
+- id: bunt
+  start:
+    loc: [-2.6, 4.2, 0.0]
+    yaw_deg: 25
+- id: gus
+  start:
+    loc: [-1.2, 4.9, 0.0]
+    yaw_deg: 10
+- id: rio
+  start:
+    loc: [1.2, 4.9, 0.0]
+    yaw_deg: -10
+- id: nana
+  start:
+    loc: [2.6, 4.2, 0.0]
+    yaw_deg: -25
+- id: bigsby
+  start:
+    loc: [0.0, 6.3, 0.0]
+    yaw_deg: 0
+- id: dot
+  start:
+    loc: [-1.7, 2.3, 0.0]
+    yaw_deg: 160
+- id: pip
+  start:
+    loc: [1.7, 2.3, 0.0]
+    yaw_deg: -160
+    eyes: wide
+lines: []
+actions:
+- {id: c_bunt, actor: bunt, action: cheer, start: 0, duration: 72}
+- {id: c_gus, actor: gus, action: cheer, start: 2, duration: 72}
+- {id: c_rio, actor: rio, action: cheer, start: 4, duration: 72}
+- {id: c_nana, actor: nana, action: cheer, start: 6, duration: 72}
+- {id: c_bigsby, actor: bigsby, action: cheer, start: 8, duration: 72}
+events:
+- id: chant
+  at: 4
+  effects:
+  - {type: play_sound, sound: 'chant:4:0', gain_db: 2.0}
+- id: cap0
+  at: 4
+  effects:
+  - {type: caption, text: HUSS!, color: yellow, frames: 12}
+- id: cap1
+  at: 17
+  effects:
+  - {type: caption, text: HUSS!, color: yellow, frames: 12}
+- id: cap2
+  at: 30
+  effects:
+  - {type: caption, text: HUSS!, color: yellow, frames: 12}
+- id: cap3
+  at: 43
+  effects:
+  - {type: caption, text: HUSS!, color: yellow, frames: 12}
+- id: h_gus
+  at: 6
+  effects:
+  - {type: increment_state, actor: gus, key: count, amount: 1}
+  - {type: fx, fx: huss_cloud, actor: gus, frames: 24, size: 1.4}
+- id: h_nana
+  at: 19
+  effects:
+  - {type: increment_state, actor: nana, key: count, amount: 1}
+  - {type: fx, fx: huss_cloud, actor: nana, frames: 24, size: 1.4}
+- id: h_rio
+  at: 32
+  effects:
+  - {type: increment_state, actor: rio, key: count, amount: 1}
+  - {type: fx, fx: huss_cloud, actor: rio, frames: 24, size: 1.4}
+- id: h_bunt
+  at: 45
+  effects:
+  - {type: increment_state, actor: bunt, key: count, amount: 1}
+  - {type: fx, fx: huss_cloud, actor: bunt, frames: 24, size: 1.4}
+camera:
+  preset: custom
+  eye: [0.0, -1.2, 2.2]
+  target: [0.0, 5.0, 2.0]
+  lens: 24
+  purpose: festival wide over Pip and Dot's shoulders
+  eye_end: [0.0, -0.6, 2.15]
+  dof_fstop: 5.6
+lights:
+- id: fill
+  type: AREA
+  loc: [0.0, -2.7, 3.2]
+  target: [0.0, 5.0, 1.3]
+  energy: 220
+  color: [1.0, 0.95, 0.9]
+  size: 4
+world_color: [0.42, 0.62, 1.0]
+world_strength: 0.9
+labels_visible: true
+ambience: street_ambience

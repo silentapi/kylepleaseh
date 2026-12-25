@@ -3,14 +3,14 @@ id: first-story
 title: "HUSS"
 seed: 2027
 world: {town: "Puffington", palette: candy_town}
-narrator: {provider: kokoro, voice: am_eric, settings: {speed: 1.12}}
+narrator: {provider: elevenlabs, voice: pNInz6obpgDQGcFmaJgB, model: eleven_v4, settings: {resample: 1.10}}  # Adam (D-016/D-017)
 render: {view_transform: Standard, look: "None", exposure: 0.0, label_style: pill, caption_style: pop}
 cast:
   - id: pip
     name: Pip
     appearance: {skin: [1.0, 0.80, 0.22], shirt: [1.0, 0.30, 0.02], pants: [0.10, 0.20, 0.60], shoes: [0.95, 0.95, 0.95],
                  hair: {style: spiky, color: [0.05, 0.75, 0.95]}, accessories: [glasses], accessory_color: [0.90, 0.10, 0.15]}
-    voice: {provider: kokoro, voice: am_eric, settings: {speed: 1.12}}
+    voice: {provider: elevenlabs, voice: pNInz6obpgDQGcFmaJgB, model: eleven_v4, settings: {resample: 1.10}}  # Adam
     initial_state: {count: 0}
     labels: &badge [{key: count, format: "{:,}", roll_frames: 36,
                      tones: [{max: 0, fill: red}, {min: 1000000, fill: gold}, {min: 10000, fill: green}]}]
@@ -19,7 +19,7 @@ cast:
     appearance: {skin: [1.0, 0.80, 0.22], shirt: [0.55, 0.25, 1.0], pants: [0.20, 0.75, 0.90], shoes: [1.0, 0.85, 0.10],
                  hair: {style: bun, color: [0.95, 0.40, 0.10]}, accessories: [headphones],
                  accessory_color: [0.98, 0.98, 0.98], accessory_color2: [0.10, 0.80, 0.40]}
-    voice: {provider: kokoro, voice: af_sky, settings: {speed: 1.1}}
+    voice: {provider: elevenlabs, voice: FGY2WhTYpPnrIDTdsKH5, model: eleven_v4, settings: {resample: 1.10}}  # Laura (proposed)
     initial_state: {count: 3310}
     labels: *badge
   - id: bigsby
@@ -27,7 +27,7 @@ cast:
     appearance: {skin: [0.95, 0.78, 0.62], shirt: [0.08, 0.55, 0.20], pants: [0.08, 0.30, 0.12], shoes: [0.05, 0.05, 0.05],
                  arms: shirt, hair: {style: tophat, color: [0.06, 0.06, 0.07]}, accessories: [bowtie],
                  accessory_color2: [1.0, 0.80, 0.05]}
-    voice: {provider: kokoro, voice: am_fenrir, settings: {speed: 1.05}}
+    voice: {provider: elevenlabs, voice: pqHfZKP75CvOlQylNhV4, model: eleven_v4, settings: {resample: 1.10}}  # Bill (proposed)
     initial_state: {count: 1000000}
     labels: *badge
   - id: bunt

@@ -1,0 +1,53 @@
+schema_version: 1
+id: sh03_lineup
+location: street
+purpose: bigger is cooler
+min_frames: 45
+tail: 10
+actors:
+- id: rio
+  start:
+    loc: [7.7, 1.1, 0.0]
+    yaw_deg: 8
+- id: gus
+  start:
+    loc: [9.0, 1.3, 0.0]
+    yaw_deg: 0
+- id: nana
+  start:
+    loc: [10.3, 1.1, 0.0]
+    yaw_deg: -8
+lines:
+- {id: n3, speaker: narrator, text: 'Huss means fart. And here, bigger is cooler.', at: 6}
+actions:
+- id: hp
+  actor: rio
+  action: hop
+  start: {line: n3, word: -1, edge: start, offset: -6}
+  duration: 16
+  params: {hops: 1, height: 0.3}
+- id: pr
+  actor: nana
+  action: expression
+  start: 0
+  duration: 20
+  params: {brows: raised}
+events: []
+camera:
+  preset: custom
+  eye: [9.0, -4.4, 1.35]
+  target: [9.0, 1.2, 1.85]
+  lens: 26
+  purpose: three-shot, proud lineup
+  dof_fstop: 4.0
+lights:
+- id: fill
+  type: AREA
+  loc: [4.5, -5.9, 2.5]
+  target: [9.0, 1.2, 1.3]
+  energy: 220
+  color: [1.0, 0.95, 0.9]
+  size: 4
+world_color: [0.42, 0.62, 1.0]
+world_strength: 0.9
+labels_visible: true
