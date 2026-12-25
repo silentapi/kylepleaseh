@@ -243,3 +243,11 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - Owner authorised Higgsfield spend: "You can spend any amount of pigs field credits you like. just remember this is all
   we have so balance it accordingly" — overrides the no-asset-spend rule for the 100 Higgsfield credits only. Plan: one
   small restyle test on a finished shot first; scale up only if clearly better.
+
+## D-021 — Narration pacing locked: fastest voice, natural sentence pauses (2026-12-25)
+- Owner: removing pauses made "one long run-on sentence… they're normal. it's just the voices are high-pitched because
+  they're sped up"; "The fastest One is my favorite". Reference sentence gaps measured from ASR segments: median 0.36 s
+  (v1 0.30, v2 0.46, v3 0.32).
+- Film pacing = voice processing of audition C (extra resample ×1.15 on the ×1.10 cache, then atempo ×1.3), with the
+  voice's own sentence pauses kept (only pauses > 0.45 s capped, lead/tail air trimmed) and 0.36 s between lines.
+  Result: 41.3 s of voice, 2.88 words/s including pauses (references 2.8–3.5), first huss at 6.2 s.
