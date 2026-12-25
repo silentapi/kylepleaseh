@@ -14,3 +14,6 @@ Derived by reading the reference narrations sentence by sentence; use it for eve
 10. **End with a short button or reversal**, often a callback to the opening or an earlier line.
 11. **Length:** references run 64–112 s and 200–390 words. Don't over-cut for length: fragments read as choppy.
 12. **Check before voicing:** run a blind A/B read and check logic (rankings, what's visible on screen, tense).
+13. **Cause and effect (owner, rev 5 feedback):** every beat links to the previous one with "because/therefore" or "but",
+    never "and then". Every payoff (and its size: "twelve years") must be set up in the spoken words. Every character
+    action needs a stated motive. Keep a **because** column in the beat table and have an independent reader audit it.

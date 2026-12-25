@@ -288,3 +288,14 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   logic bugs (grandma outranking the mayor; mayor's real badge visible unless the hat hides it). Both fixed, along with its
   line fixes. ~70 s, 31 lines, 17 reused paid lines, 14 new (614 chars). Awaiting owner approval + new voice batch ask
   (≤700 credits; 78 remain from the r4.1 approval).
+
+## D-025 — Script revision 6: causal through-line (2026-12-25)
+- Owner on rev 5: "I don't understand why 12 years came out… every action just happens out of nowhere… should be cause and
+  effect… still have a through line." Audit found unmotivated beats: why Pip is zero, why the rule exists, why Pip sees the
+  painting, why Dot acts, why the payoff happens, why Pip makes the rules.
+- Rev 6 spine: Pip clenches when nervous → Grandma: "not broken, backed up; relax and it all comes out" → deadline makes him
+  try harder → tighter → training run past the mayor's window reveals the painting ("why paint a number you already
+  have?") → countdown at peak pressure → Pip exposes him (Dot acts out of loyalty: "nobody banishes her little brother")
+  → "who'd suspect the guy banishing zeros?" → attention leaves Pip → he relaxes → twelve years come out → biggest number
+  runs the town → he makes the rules. An independent cause-and-effect check found 4 weak links, all fixed.
+- ~85 s, 36 lines, 16 reused, 20 new. Awaiting owner approval + voice ask (≤1,100 credits). Rule 13 added to the style guide.
