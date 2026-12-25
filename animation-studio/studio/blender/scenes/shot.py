@@ -15,7 +15,8 @@ def build(spec, profile):
     env = spec["environment"]
     importlib.import_module("envs." + env["module"]).build(env.get("params", {}), spec["seed"])
     for a in spec["actors"]:
-        B.build_actor(a, spec["rig"], spec["atlases"], fs)
+        toy = a["appearance"].get("face") == "toy"
+        B.build_actor(a, spec["rig"], spec["atlases_toy"] if toy else spec["atlases"], fs)
     for p in spec.get("props", []):
         B.build_prop(p, fs)
     B.build_lights(spec["lights"])
@@ -24,5 +25,5 @@ def build(spec, profile):
     scene.render.film_transparent = False
     if hasattr(scene, "eevee"):
         scene.eevee.use_shadows = True
-        if hasattr(scene.eevee, "use_raytracing"):
+        if hasattr(scene.eevee, "use_raytracing") and "use_raytracing" not in profile.get("eevee", {}):
             scene.eevee.use_raytracing = profile.get("raytracing", False)

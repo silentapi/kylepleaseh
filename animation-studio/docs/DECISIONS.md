@@ -200,3 +200,29 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   for Dot and the mayor, pending the owner's pick (free audition of stock previews sent).
 - **Spend:** script ≈ 670 characters per full take; budgeted ≈ 1,200 credits with huss retakes.
   **Not yet approved**: needs an explicit operator voice-batch approval before synthesis.
+
+## D-018 — Revision 3 script approved; voice batch run (2026-12-25)
+- Owner: "The script changes are good and you can spend the $1,20011 lab credits and you can use any voice you
+  want for the mayor" (approves `script.md` rev 3 text and up to 1,200 ElevenLabs credits). Storyboard approval
+  for rev 3 is still required (no shots/stills shown yet).
+- Voices: Adam (Pip/narrator), Laura (Dot, proposed earlier, not objected to), Bill (mayor, agent's choice as allowed).
+  All eleven_v4, resample ×1.10. Huss lines got two takes each.
+- Batch: 25 requests, 858 characters (cap 1,200), approval `first-story/approvals/voice_batch/*` bound to the plan.
+  QC by ASR + huss feature distance: picks in `audio/voice_r3_picks.json` (sh08 t1, sh09 t2, sh10 t2, sh18 t1,
+  sh21 t1). Rejected: sh10 t1 (shouted "HUS!"), sh18 t2 (huss not transcribed, likely whispered). Flag: ASR hears
+  "Husk Festival" in sh12 — needs the owner's ear. Paid cache entries copied to `audio/voice_r3_cache/`.
+
+## D-019 — Toy (Roblox-style) look options; Higgsfield research (2026-12-25)
+- Owner: video must look "the same style as the reference like identical". Style is matched; characters, story
+  and art stay original (package rule against copying a creator's characters/assets).
+- Look-dev (`scripts/lookdev.py`, evidence in `docs/research/lookdev/`): Standard view, exposure −0.1, sun 3.5
+  from front-high, world 0.35, no fill → saturated walls/sky like the reference (rev-2 lighting was clipping to pastel).
+- New *opt-in* appearance options (rig geometry/kinematics unchanged; defaults reproduce older films exactly):
+  `head: round` (revolved rounded cylinder inside the head box; face decals bent onto it, no decal shadows),
+  `finish: plastic` (glossier, coat), `face: toy` (new toy atlas 1.0.0: tiny oval eyes, thin brows, small mouth;
+  same cells, so lip-sync is unchanged). Glasses fit toy faces/round heads; chunky spiky hair on round heads.
+  Skin colours must be linear values (sRGB 235,190,150 ≈ linear 0.95,0.62,0.38 at our light level).
+- Tests: `tests/test_toy_style.py`; full suite 76 passed (incl. Blender).
+- Higgsfield (Lite plan, 100 credits, no unlimited): quotes — Seedance 2.6 720p 35 cr/5 s; Seedance 2.5 480p draft
+  15 cr/5 s; Grok Video Lite 480p 5 cr/5 s; FLUX 3 video edit ≈1 cr/s (max 15 s); images 0.15–1 cr. Nothing spent:
+  CLAUDE.md forbids asset-generation spend without the owner's explicit override.

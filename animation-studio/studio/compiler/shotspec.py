@@ -28,6 +28,17 @@ def ensure_atlases() -> dict:
     return {n: {"path": str(p), "cells": cells[n]} for n, p in paths.items()}
 
 
+def ensure_toy_atlases() -> dict:
+    """Toy-style face atlases (D-019), versioned separately from the cartoon set."""
+    from studio.characters.face_atlas import BROW_CELLS, EYE_CELLS, MOUTH_CELLS, TOY_ATLAS_VERSION, build_toy_atlases
+    d = STUDIO_ROOT / "assets" / "characters" / "face_atlas_toy" / TOY_ATLAS_VERSION
+    paths = {n: d / f"face_{n}_toy_v{TOY_ATLAS_VERSION}.png" for n in ("mouth", "eyes", "brows")}
+    if not all(p.exists() for p in paths.values()):
+        build_toy_atlases(d)
+    cells = {"mouth": MOUTH_CELLS, "eyes": EYE_CELLS, "brows": BROW_CELLS}
+    return {n: {"path": str(p), "cells": cells[n]} for n, p in paths.items()}
+
+
 def camera_tracks(cam: dict, n_frames: int, actor_tracks: dict) -> dict:
     """Camera keys: eye/target either fixed points or linear moves; targets may follow an actor."""
     def resolve(spec, k):
@@ -88,9 +99,12 @@ def build_shot_spec(shot: dict, seed: int, fps: int = 30) -> dict:
     for p in shot.get("props", []):
         tr = compile_prop_tracks(p, [e for e in shot.get("prop_events", []) if e["prop"] == p["id"]], actor_tracks, n)
         props.append({**{k: v for k, v in p.items() if k not in ("loc", "rot")}, "tracks": tr})
-    return {"fps": fps, "frame_start": shot.get("frame_start", 1), "frames": n, "seed": seed, "rig": rig_spec(),
+    spec = {"fps": fps, "frame_start": shot.get("frame_start", 1), "frames": n, "seed": seed, "rig": rig_spec(),
             "atlases": ensure_atlases(), "environment": shot["environment"], "actors": actors, "props": props,
             "lights": shot["lights"], "world_color": shot.get("world_color", (0.03, 0.035, 0.05)), "world_strength": shot.get("world_strength", 1.0),
             "camera": {"tracks": apply_shakes(camera_tracks(shot["camera"], n, actor_tracks), shot.get("shakes", []), seed),
                        "dof_fstop": shot["camera"].get("dof_fstop")},
             "final_states": {k: v["final_state"] for k, v in actor_tracks.items()}}
+    if any(a["appearance"].get("face") == "toy" for a in shot["actors"]):  # key absent otherwise: older specs unchanged
+        spec["atlases_toy"] = ensure_toy_atlases()
+    return spec

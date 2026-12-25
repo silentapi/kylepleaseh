@@ -60,6 +60,10 @@ class Appearance(Strict):
     accessories: list[Literal["glasses", "goggles", "goggles_up", "headphones", "bowtie"]] = []
     accessory_color: Color = (0.08, 0.08, 0.1)
     accessory_color2: Color = (0.95, 0.25, 0.3)
+    # D-019 visual-only options (rig geometry/kinematics unchanged; defaults keep older films identical):
+    head: Literal["block", "round"] = "block"      # round = rounded cylinder inside the same head box
+    finish: Literal["matte", "plastic"] = "matte"  # plastic = glossier toy-plastic shading
+    face: Literal["cartoon", "toy"] = "cartoon"    # toy = small classic block-toy face atlas
 
     @field_validator("skin", "shirt", "pants", "shoes")
     @classmethod

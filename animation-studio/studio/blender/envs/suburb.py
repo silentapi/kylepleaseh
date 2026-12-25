@@ -90,11 +90,14 @@ def build(params, seed):
     # sun + sky backdrop (vertical frames often look up: never show void)
     t = params.get("time", "day")
     sun = bpy.data.lights.new("sun", "SUN")
-    sun.energy = {"day": 3.0, "golden": 2.2}[t]
+    sun.energy = params.get("sun_energy", {"day": 3.0, "golden": 2.2}[t])
     sun.color = {"day": (1.0, 0.96, 0.88), "golden": (1.0, 0.72, 0.45)}[t]
     sun.angle = math.radians(3.0)
     so = obj("sun", sun)
     so.rotation_euler = {"day": (math.radians(35), 0, math.radians(-28)), "golden": (math.radians(62), 0, math.radians(-40))}[t]
+    if "sun_rot_deg" in params:  # look-dev override (x tilt from zenith, z heading)
+        rx, rz = params["sun_rot_deg"]
+        so.rotation_euler = (math.radians(rx), 0, math.radians(rz))
     sky = tuple(params.get("sky", pal["sky"]))
     sw = kit.block("skywall", (L + 600, 1.0, 300), (0, 230, -20), sky, rough=1.0, emit=1.0, bevel=0.0, collection=C)
     sw2 = kit.block("skywall_s", (L + 600, 1.0, 300), (0, -120, -20), sky, rough=1.0, emit=1.0, bevel=0.0, collection=C)

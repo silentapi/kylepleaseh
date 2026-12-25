@@ -162,3 +162,93 @@ def contact_sheet(atlases: dict[str, dict], out: str | Path, skin=(255, 205, 60)
             d.text((ci * CELL + 8, ri * (CELL + 30) + 8), c, fill=(255, 255, 255))
     sheet.save(out)
     return Path(out)
+
+
+# ----------------------------------------------------------------------------- toy style (D-019)
+# Classic block-toy faces: tiny dark oval eyes, thin brows, a small simple mouth. Same cell names and
+# order as the cartoon atlases, so actions and lip-sync work unchanged. Original artwork, drawn in code.
+TOY_ATLAS_VERSION = "1.0.0"
+
+
+def _toy_mouth(d: ImageDraw.ImageDraw, ox: int, shape: str) -> None:
+    cx, cy = ox + CELL // 2, CELL // 2
+    w, lw = 34, 9
+    if shape == "X":
+        d.arc([cx - w, cy - 30, cx + w, cy + 12], 20, 160, fill=INK, width=lw)
+    elif shape == "A":
+        d.line([(cx - w + 6, cy), (cx + w - 6, cy)], fill=INK, width=lw)
+    elif shape == "B":
+        d.rounded_rectangle([cx - w + 2, cy - 7, cx + w - 2, cy + 9], radius=6, fill=INK)
+        d.rectangle([cx - w + 8, cy - 4, cx + w - 8, cy + 1], fill=TEETH)
+    elif shape == "C":
+        d.chord([cx - w, cy - 22, cx + w, cy + 22], 0, 180, fill=INK)
+    elif shape == "D":
+        d.chord([cx - w - 4, cy - 34, cx + w + 4, cy + 34], 0, 180, fill=INK)
+        d.ellipse([cx - 16, cy + 12, cx + 16, cy + 30], fill=TONGUE)
+    elif shape == "E":
+        d.ellipse([cx - 20, cy - 12, cx + 20, cy + 16], fill=INK)
+    elif shape == "F":
+        d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill=INK)
+    elif shape == "G":
+        d.chord([cx - w, cy - 16, cx + w, cy + 16], 0, 180, fill=INK)
+        d.rectangle([cx - w + 10, cy, cx + w - 10, cy + 5], fill=TEETH)
+    elif shape == "H":
+        d.chord([cx - w, cy - 28, cx + w, cy + 28], 0, 180, fill=INK)
+        d.ellipse([cx - 13, cy + 4, cx + 13, cy + 20], fill=TONGUE)
+    else:
+        raise ValueError(shape)
+
+
+def _toy_eyes(d: ImageDraw.ImageDraw, ox: int, state: str) -> None:
+    for side in (-1, 1):
+        cx, cy = ox + CELL // 2 + side * 44, CELL // 2
+        rx, ry = 13, 21
+        if state == "closed":
+            d.arc([cx - 16, cy - 8, cx + 16, cy + 14], 200, 340, fill=INK, width=7)
+            continue
+        if state == "squint":
+            d.line([(cx - 15, cy - 4 * side), (cx + 15, cy + 4 * side)], fill=INK, width=8)
+            continue
+        if state == "half":
+            ry = 10
+        if state == "wide":
+            rx, ry = 17, 27
+        px = {"look_left": -8, "look_right": 8}.get(state, 0)
+        py = -10 if state == "look_up" else 0
+        d.ellipse([cx + px - rx, cy + py - ry, cx + px + rx, cy + py + ry], fill=INK)
+        g = 4
+        d.ellipse([cx + px + 3 - g, cy + py - ry // 2 - g, cx + px + 3 + g, cy + py - ry // 2 + g], fill=WHITE)
+        if state in ("angry", "sad"):
+            inner_x, outer_x = cx - side * (rx + 8), cx + side * (rx + 8)
+            hi, lo = cy - ry - 2, cy - ry + 16
+            inner_y, outer_y = (lo, hi) if state == "angry" else (hi, lo)
+            d.polygon([(inner_x, inner_y), (outer_x, outer_y), (outer_x, cy - ry - 30), (inner_x, cy - ry - 30)], fill=(0, 0, 0, 0))
+
+
+def _toy_brows(d: ImageDraw.ImageDraw, ox: int, state: str) -> None:
+    if state == "none":
+        return
+    for side in (-1, 1):
+        cx, cy = ox + CELL // 2 + side * 44, CELL // 2 + 6
+        inner, outer = cx - side * 16, cx + side * 16
+        pts = {"neutral": [(inner, cy), (outer, cy - 3)], "raised": [(inner, cy - 16), (outer, cy - 18)],
+               "angry": [(inner, cy + 12), (outer, cy - 8)], "sad": [(inner, cy - 12), (outer, cy + 8)],
+               "skeptical": [(inner, cy - (18 if side > 0 else 0)), (outer, cy - (18 if side > 0 else 0) - 4)]}.get(state)
+        if pts is None:
+            raise ValueError(state)
+        d.line(pts, fill=INK, width=8)
+
+
+def build_toy_atlases(out_dir: str | Path) -> dict[str, dict]:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    result = {}
+    for name, cells, fn in (("mouth", MOUTH_CELLS, _toy_mouth), ("eyes", EYE_CELLS, _toy_eyes), ("brows", BROW_CELLS, _toy_brows)):
+        img = _strip(len(cells))
+        d = ImageDraw.Draw(img)
+        for i, c in enumerate(cells):
+            fn(d, i * CELL, c)
+        p = out / f"face_{name}_toy_v{TOY_ATLAS_VERSION}.png"
+        img.save(p, optimize=True)
+        result[name] = {"path": str(p), "cells": cells}
+    return result

@@ -101,3 +101,4 @@ Evidence: `reports/m2/`.
 - 2026-12-15: HUSS breakthrough (D-015): eleven_multilingual_v2 / flash / turbo voice 'huss' naturally; round-3 audition sent.
 - 2026-12-16: Clean trend HUSS extracted (D-016); recreation via v4 in-context x1.10; round-4 A/B sent.
 - 2026-12-25: D-017 HUSS recipe locked (Adam v4 in-context ×1.10); resample setting + live adapter smoke test; script rev 3 drafted; awaiting owner: script approval, Dot/mayor voices, full voice batch (~1,200 credits).
+- 2026-12-25: D-018 rev 3 voice batch done (858 chars); D-019 toy/Roblox look options + look-dev; Higgsfield quotes (nothing spent). Next: rev 3 shots + storyboard in the new look.

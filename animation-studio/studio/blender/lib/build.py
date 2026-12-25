@@ -53,8 +53,8 @@ def bake_vec(id_data, data_path, vecs, frame_start, dims=3):
 _MATS = {}
 
 
-def mat(name, rgb, rough=0.6, emit=0.0, metallic=0.0):
-    key = (name, tuple(round(c, 4) for c in rgb), rough, emit, metallic)
+def mat(name, rgb, rough=0.6, emit=0.0, metallic=0.0, coat=0.0):
+    key = (name, tuple(round(c, 4) for c in rgb), rough, emit, metallic, coat)
     if key in _MATS:
         return _MATS[key]
     m = bpy.data.materials.new(name)
@@ -63,6 +63,9 @@ def mat(name, rgb, rough=0.6, emit=0.0, metallic=0.0):
     b.inputs["Base Color"].default_value = (*rgb, 1)
     b.inputs["Roughness"].default_value = rough
     b.inputs["Metallic"].default_value = metallic
+    if coat and "Coat Weight" in b.inputs:  # toy-plastic sheen (D-019)
+        b.inputs["Coat Weight"].default_value = coat
+        b.inputs["Coat Roughness"].default_value = 0.25
     if emit:
         b.inputs["Emission Color"].default_value = (*rgb, 1)
         b.inputs["Emission Strength"].default_value = emit
@@ -117,6 +120,69 @@ def box_mesh(name, size, center=(0, 0, 0), bevel=0.0):
     return mesh
 
 
+def round_head_mesh(name, size, center, segments=64, corner=0.22, arc_steps=6):
+    """Rounded vertical cylinder (toy-figure head) filling the head box: diameter = box width.
+    Built by revolving a rounded-rectangle profile, so the whole surface is smooth and watertight."""
+    r, h = size[0] / 2, size[2]
+    c = corner * h
+    prof = [(0.0, 0.0)]  # (radius, z) from bottom centre up to top centre
+    for k in range(arc_steps + 1):  # bottom rounded rim
+        a = -math.pi / 2 + (math.pi / 2) * k / arc_steps
+        prof.append((r - c + c * math.cos(a), c + c * math.sin(a)))
+    for k in range(arc_steps + 1):  # top rounded rim
+        a = (math.pi / 2) * k / arc_steps
+        prof.append((r - c + c * math.cos(a), h - c + c * math.sin(a)))
+    prof.append((0.0, h))
+    verts, faces = [], []
+    ring = prof[1:-1]
+    for i in range(segments):
+        t = 2 * math.pi * i / segments
+        ct, st = math.cos(t), math.sin(t)
+        for (pr, pz) in ring:
+            verts.append((pr * ct, pr * st * size[1] / size[0], pz - h / 2))
+    n = len(ring)
+    bot, top = len(verts), len(verts) + 1
+    verts += [(0, 0, -h / 2), (0, 0, h / 2)]
+    for i in range(segments):
+        j = (i + 1) % segments
+        for k in range(n - 1):
+            faces.append((i * n + k, j * n + k, j * n + k + 1, i * n + k + 1))
+        faces.append((bot, j * n, i * n))
+        faces.append((top, i * n + n - 1, j * n + n - 1))
+    verts = [(x + center[0], y + center[1], z + center[2]) for x, y, z in verts]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    for p in mesh.polygons:
+        p.use_smooth = True
+    return mesh
+
+
+def curved_plane_mesh(name, w, h, radius, cx, cols=24):
+    """Like plane_mesh, but bent to sit on a vertical cylinder of `radius` whose axis is at local x=-cx."""
+    mesh = bpy.data.meshes.new(name)
+    verts, faces, uvs = [], [], []
+    for i in range(cols + 1):
+        u = i / cols
+        x = -w / 2 + w * u
+        ax = min(abs(cx + x), radius)
+        y = radius - math.sqrt(radius * radius - ax * ax)  # recede (+Y) with the surface
+        verts += [(x, y, -h / 2), (x, y, h / 2)]
+    for i in range(cols):
+        a, b = 2 * i, 2 * i + 2
+        faces.append((a, b, b + 1, a + 1))
+    mesh.from_pydata(verts, [], faces)
+    uvl = mesh.uv_layers.new(name="UVMap")
+    for poly in mesh.polygons:
+        for li in poly.loop_indices:
+            vi = mesh.loops[li].vertex_index
+            uvl.data[li].uv = ((vi // 2) / cols, vi % 2)
+    mesh.update()
+    if mesh.polygons[0].normal.y > 0:
+        mesh.flip_normals()
+    return mesh
+
+
 def plane_mesh(name, w, h):
     """XZ plane facing -Y with UVs 0..1 (u along +X as seen from the front)."""
     mesh = bpy.data.meshes.new(name)
@@ -151,9 +217,15 @@ def build_actor(actor, rig, atlases, frame_start, collection=None):
     root = obj(f"{aid}", None, collection=collection)
     root.empty_display_size = 0.3
     pelvis = obj(f"{aid}.pelvis", None, parent=root, loc=(0, 0, hip_z), collection=collection)
-    bev = ap.get("bevel", 0.012)
-    mats = {"skin": mat(f"{aid}.skin", ap["skin"], 0.55), "shirt": mat(f"{aid}.shirt", ap["shirt"], 0.7),
-            "pants": mat(f"{aid}.pants", ap["pants"], 0.75)}
+    plastic = ap.get("finish", "matte") == "plastic"
+    round_head = ap.get("head", "block") == "round"
+    bev = ap.get("bevel", 0.03 if plastic else 0.012)
+    if plastic:
+        mats = {"skin": mat(f"{aid}.skin", ap["skin"], 0.42, coat=0.25), "shirt": mat(f"{aid}.shirt", ap["shirt"], 0.5, coat=0.15),
+                "pants": mat(f"{aid}.pants", ap["pants"], 0.52, coat=0.15)}
+    else:
+        mats = {"skin": mat(f"{aid}.skin", ap["skin"], 0.55), "shirt": mat(f"{aid}.shirt", ap["shirt"], 0.7),
+                "pants": mat(f"{aid}.pants", ap["pants"], 0.75)}
     part_mat = {"torso": "shirt", "head": "skin", "arm_l": ap.get("arms", "skin"), "arm_r": ap.get("arms", "skin"),
                 "leg_l": "pants", "leg_r": "pants"}
     objs = {}
@@ -164,7 +236,10 @@ def build_actor(actor, rig, atlases, frame_start, collection=None):
             parent, loc = root, pivot
         else:
             parent, loc = pelvis, (pivot[0], pivot[1], pivot[2] - hip_z)
-        m = box_mesh(f"{aid}.{pname}", spec["size"], spec["center"], bevel=bev)
+        if pname == "head" and round_head:
+            m = round_head_mesh(f"{aid}.{pname}", spec["size"], spec["center"])
+        else:
+            m = box_mesh(f"{aid}.{pname}", spec["size"], spec["center"], bevel=bev)
         mname = part_mat[pname]
         m.materials.append(mats[mname] if mname in mats else mat(f"{aid}.{pname}", mname, 0.6))
         o = obj(f"{aid}.{pname}", m, parent=parent, loc=loc, collection=collection)
@@ -194,7 +269,7 @@ def build_actor(actor, rig, atlases, frame_start, collection=None):
         elif hair["style"] == "bald":
             m = None
         elif hair["style"] in ("spiky", "long", "bun", "afro", "swoop"):
-            m = _hair_extra(aid, hair, hs, head, collection)
+            m = _hair_extra(aid, hair, hs, head, collection, rnd=round_head)
         else:
             raise ValueError("unknown hair style " + hair["style"])
         if m is not None:
@@ -208,10 +283,12 @@ def build_actor(actor, rig, atlases, frame_start, collection=None):
         layer, dy, (cx, cz), side = fl["name"], -fl["dy"], fl["center"], fl["side"]
         a = atlases[layer]
         n = len(a["cells"])
-        pm = plane_mesh(f"{aid}.{layer}", side, side)
+        pm = curved_plane_mesh(f"{aid}.{layer}", side, side, hs[0] / 2, cx) if round_head else plane_mesh(f"{aid}.{layer}", side, side)
         mt = atlas_material(f"{aid}.{layer}", a["path"], n)
         pm.materials.append(mt)
         fo = obj(f"{aid}.{layer}", pm, parent=head, loc=(cx, face_y + dy, cz), collection=collection)
+        if round_head:
+            fo.visible_shadow = False  # bent decals would stripe the head with their own shadows
         face_objs[layer] = (fo, mt, n)
     # ------------------------------------------------------------- bake tracks
     t = actor["tracks"]
@@ -312,11 +389,29 @@ def cone_mesh(name, r1, r2, h, segments=8):
     return m
 
 
-def _hair_extra(aid, hair, hs, head, collection):
+def _hair_extra(aid, hair, hs, head, collection, rnd=False):
     """Personality hair styles (D-010). Returns the base cap mesh; extra pieces are parented to the head."""
     hm = mat(f"{aid}.hair", hair["color"], 0.7)
     W, D, H = hs
     style = hair["style"]
+    if rnd and style == "spiky":  # D-019: chunky spiky mass on a rounded cap that hugs the round head
+        base = round_head_mesh(f"{aid}.hair", (W * 1.08, D * 1.08, H * 0.34), (0, 0.01, H * 0.97))
+        extra, k = [], 0
+        ring = [(0.0, 0.0, 0.62, 0.0, 0.0)]
+        for i in range(7):  # inner crown
+            a = 2 * math.pi * i / 7
+            ring.append((0.24 * math.cos(a), 0.22 * math.sin(a), 0.5, 0.5 * math.sin(a), -0.5 * math.cos(a)))
+        for i in range(11):  # outer ring, leaning out
+            a = 2 * math.pi * (i + 0.5) / 11
+            ring.append((0.42 * math.cos(a), 0.4 * math.sin(a), 0.38, 0.95 * math.sin(a), -0.95 * math.cos(a)))
+        for fx, fy, ln, rx, ry in ring:
+            cm = cone_mesh(f"{aid}.spike{k}", W * 0.26, 0.0, H * ln, segments=5)
+            o = obj(f"{aid}.spike{k}", cm, parent=head, loc=(fx * W, fy * D + 0.01, H * 1.06), collection=collection)
+            o.rotation_euler = (-ry, rx, math.radians(45 + 17 * k))
+            o.data.materials.append(hm)
+            extra.append(o)
+            k += 1
+        return base
     if style == "afro":
         return box_mesh(f"{aid}.hair", (W * 1.35, D * 1.3, H * 0.62), (0, 0.03, H * 1.08), bevel=0.09)
     base = box_mesh(f"{aid}.hair", (W * 1.06, D * 1.06, H * 0.2), (0, 0.0, H * 0.99), bevel=0.02)
@@ -372,27 +467,42 @@ def build_accessories(aid, ap, hs, head, torso_spec, torso, rig, collection):
     fy = -D / 2 - rig["face_plane_offset"] - 0.012
     eye_z = H * 0.55
     ex = 0.218 * H  # eye centres in head space (atlas eye-pair offset 62/256 of a 0.9*HEAD plane)
+    toy, rnd = ap.get("face") == "toy", ap.get("head") == "round"
+    k = 1.0
+    if toy:  # toy atlas eyes sit at 44/256 of the plane and are smaller (D-019)
+        ex, k = 44 / 256 * 0.9 * H, 0.72
+
+    def fyx(x):  # face-front depth at x: follows the round head's curve
+        if not rnd:
+            return fy
+        r = W / 2
+        return fy + (r - math.sqrt(max(r * r - x * x, 0.0)))
 
     def piece(nm, size, center, mt=am):
         m = box_mesh(f"{aid}.{nm}", size, (0, 0, 0), bevel=0.0)
         m.materials.append(mt)
-        return obj(f"{aid}.{nm}", m, parent=head, loc=center, collection=collection)
+        o = obj(f"{aid}.{nm}", m, parent=head, loc=center, collection=collection)
+        if rnd and nm.startswith("g"):
+            o.visible_shadow = False  # thin frames smudge the toy face with shadow
+        return o
     if "glasses" in acc or "goggles" in acc:
         g = "goggles" in acc
         rw, rh, t = (0.15, 0.13, 0.024) if g else (0.13, 0.115, 0.014)
+        rw, rh = rw * k, rh * k
         zc = eye_z + (H * 0.33 if g and "goggles_up" in acc else 0.0)
         for sx in (-1, 1):
             x = sx * ex
-            piece(f"g{sx}t", (rw, t, t), (x, fy, zc + rh / 2))
-            piece(f"g{sx}b", (rw, t, t), (x, fy, zc - rh / 2))
-            piece(f"g{sx}l", (t, t, rh), (x - rw / 2, fy, zc))
-            piece(f"g{sx}r", (t, t, rh), (x + rw / 2, fy, zc))
-            piece(f"g{sx}arm", (t, D * 0.9, t), (sx * (W / 2 + 0.006), 0.0, zc + rh / 2 - t))
-        piece("gbridge", (2 * ex - rw, t, t), (0, fy, zc + rh / 4))
+            piece(f"g{sx}t", (rw, t, t), (x, fyx(x), zc + rh / 2))
+            piece(f"g{sx}b", (rw, t, t), (x, fyx(x), zc - rh / 2))
+            piece(f"g{sx}l", (t, t, rh), (x - rw / 2, fyx(x - rw / 2), zc))
+            piece(f"g{sx}r", (t, t, rh), (x + rw / 2, fyx(x + rw / 2), zc))
+            if not rnd:  # straight arms only fit a flat-sided head
+                piece(f"g{sx}arm", (t, D * 0.9, t), (sx * (W / 2 + 0.006), 0.0, zc + rh / 2 - t))
+        piece("gbridge", (max(2 * ex - rw, 0.01), t, t), (0, fy, zc + rh / 4))
         if g:
             lens = mat(f"{aid}.lens", (0.55, 0.85, 1.0), 0.05)
             for sx in (-1, 1):
-                piece(f"glens{sx}", (rw - t, 0.004, rh - t), (sx * ex, fy + 0.004, zc), lens)
+                piece(f"glens{sx}", (rw - t, 0.004, rh - t), (sx * ex, fyx(sx * ex) + 0.004, zc), lens)
             piece("gstrap", (W * 1.04, D * 1.04, 0.03), (0, 0, zc))
     if "headphones" in acc:
         piece("hp_band", (0.04, D * 0.35, 0.04), (0, 0, H * 1.12))
