@@ -326,3 +326,12 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - Proposed pipeline: Blender = layout/consistency/timing; AI re-render per shot keyframe (~1 cr); our compositor adds
   crisp badges/captions/FX on top (AI garbles numbers); selected key moments animated image-to-video (~5 cr / 5 s);
   remaining shots get camera moves on the re-rendered still. Budget ≈ 36 stills + ~10 clips ≈ 86 cr. Needs owner OK.
+- Motion test D result (5 cr): Grok Lite 480p animates the hybrid frame convincingly (mayor recoils, clutches bald head,
+  camera push-in); blocky style holds; output only 400x736; the hat's "1,000,000" got garbled (we overlay numbers anyway).
+  Higgsfield balance now ≈92.2 cr.
+- Owner sent 3 more references (v5–v7). v5 = genuine Roblox game footage (not reproducible here). v6/v7 (dice, butter
+  tubs; "In this hood… but not me. Flip ×6") = simple flat-shaded low-poly 3D — render fidelity close to ours; what makes
+  them work is a cut every 1–2 s, mostly extreme close-ups of faces and props, a dedicated set + props per beat, bigger
+  expressive faces, and visual punchlines. Their script structure matches ours (premise, "you see", named neighbours,
+  grandma twist, callback). Two candidate paths: (A) hybrid Blender→AI re-render (+ a few AI motion clips), costs credits;
+  (B) rebuild our Blender shot grammar toward v6/v7 (close-ups, per-beat sets/props, expressive faces), free but more work.
