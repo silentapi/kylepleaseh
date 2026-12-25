@@ -1,0 +1,37 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "de2d64774a1ba28d0a6d9b2e163f3c0cc632489bcff5bf2aa5b767d01de5f7ac",
+  "created": "2026-12-25T21:57:04Z",
+  "elapsed_s": 0.53,
+  "key": "efd92662305344ed320cec872ee307c5108a60265847d0fc8e381e01dee56a95",
+  "provider_meta": {
+    "request_id": "iqnEDqXPCNdrQzYTojGv"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "A stick.",
+    "voice": "FGY2WhTYpPnrIDTdsKH5"
+  },
+  "sample_rate": 48000,
+  "samples": 41891,
+  "schema_version": 1,
+  "source_sha256": "3b37f191401944cba8b066fca1f70f1ebae9f54133739ece0a0f9f7c8f467355",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "A",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 41891,
+      "start_sample": 10473,
+      "text": "stick.",
+      "whitespace": " "
+    }
+  ]
+}

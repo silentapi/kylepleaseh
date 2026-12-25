@@ -1,0 +1,55 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "420be460ffd3ff529cd1ced66f626c23e721be0b0b78653767a93ca15882c018",
+  "created": "2026-12-25T21:57:00Z",
+  "elapsed_s": 0.77,
+  "key": "c809d75798c6c346cec978d02f759edd277c520c6fc2e8fdb3a90beee6759f91",
+  "provider_meta": {
+    "request_id": "97AEq5lp9iduQ4FNgGIJ"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Then came the Huss Festival.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 83782,
+  "schema_version": 1,
+  "source_sha256": "0c39d20b4323082d7e9076ad1a3ff6a5c02590573946de9288bfa9d1755caaa6",
+  "words": [
+    {
+      "end_sample": 13964,
+      "start_sample": 0,
+      "text": "Then",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 17455,
+      "text": "came",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 34909,
+      "start_sample": 31418,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 48873,
+      "start_sample": 38400,
+      "text": "Huss",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 83782,
+      "start_sample": 52364,
+      "text": "Festival.",
+      "whitespace": " "
+    }
+  ]
+}

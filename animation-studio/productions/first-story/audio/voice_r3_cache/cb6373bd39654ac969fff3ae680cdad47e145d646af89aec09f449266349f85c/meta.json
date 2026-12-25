@@ -1,0 +1,49 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "494dd5cc64ccd8e7da5d20c680cbdfc74c64cb6363a8a74e38cbf4569c84cfcf",
+  "created": "2026-12-25T21:56:52Z",
+  "elapsed_s": 0.73,
+  "key": "cb6373bd39654ac969fff3ae680cdad47e145d646af89aec09f449266349f85c",
+  "provider_meta": {
+    "request_id": "fQ5SRRpNSqsbnfPTWCi9"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Your butt is broken.",
+    "voice": "FGY2WhTYpPnrIDTdsKH5"
+  },
+  "sample_rate": 48000,
+  "samples": 87273,
+  "schema_version": 1,
+  "source_sha256": "b82cbe4f0a84cf6a13f6b600ebaee2a1e4720dadb2ba539f316aec4c3022a0b0",
+  "words": [
+    {
+      "end_sample": 10473,
+      "start_sample": 0,
+      "text": "Your",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 17455,
+      "text": "butt",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 38400,
+      "start_sample": 31418,
+      "text": "is",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 87273,
+      "start_sample": 41891,
+      "text": "broken.",
+      "whitespace": " "
+    }
+  ]
+}

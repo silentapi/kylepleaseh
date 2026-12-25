@@ -1,0 +1,61 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "b9d20876639e0309ab26070b7dd2d1eb1eca58955aab8b8b0b02062e3cd6d575",
+  "created": "2026-12-25T21:57:01Z",
+  "elapsed_s": 0.99,
+  "key": "7baea8cfe320ed6aa54be40808197c495459e812a4a20f55b4cb3e74b373a016",
+  "provider_meta": {
+    "request_id": "jNKO2VZ8GNRx4Bek7AOB"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "And now... the kid with zero!",
+    "voice": "pqHfZKP75CvOlQylNhV4"
+  },
+  "sample_rate": 48000,
+  "samples": 129164,
+  "schema_version": 1,
+  "source_sha256": "eeaeddfe26930337e649adf3c9e7582916eecdc141fec7312d7e3d0c8188f6b8",
+  "words": [
+    {
+      "end_sample": 10473,
+      "start_sample": 0,
+      "text": "And",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 45382,
+      "start_sample": 13964,
+      "text": "now...",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 55855,
+      "start_sample": 50618,
+      "text": "the",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 69818,
+      "start_sample": 59345,
+      "text": "kid",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 83782,
+      "start_sample": 73309,
+      "text": "with",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 129164,
+      "start_sample": 87273,
+      "text": "zero!",
+      "whitespace": " "
+    }
+  ]
+}

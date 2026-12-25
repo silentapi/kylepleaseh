@@ -1,0 +1,202 @@
+{
+  "digests": {
+    "batch_plan": "d814502edcf7272d7e727351e9f1fb32f342a2cd5f4268586ff66dfa00375095"
+  },
+  "id": "voice_batch-116313623dfa52c2",
+  "kind": "voice_batch",
+  "operator": "owner (via chat)",
+  "operator_statement": "The script changes are good and you can spend the $1,20011 lab credits and you can use any voice you want for the mayor",
+  "production": "first-story",
+  "recorded_by": "agent transcription (see trust model)",
+  "revision": "r3",
+  "schema_version": 1,
+  "scope": {
+    "items": [
+      "a4341ff66e7ef3ec93dfa2e7882ebed30ada14840acf975c43f51a9bf8eb64c0",
+      "6cfb44dff886620adb5468accc70ea6560ab8c7ba0f39f63f336423bdf24436f",
+      "131c0d23194a2ae6e037a673c4457b54536a9e2c523271cbc391c0edf94d85a2",
+      "730772ffae4de637bd957df38028536738c307c906f0d24324e33e11314bcc04",
+      "3137489a391ec19fa805eca47161dd577558528b149d6cffe64b55c4c0a13ca6",
+      "cb6373bd39654ac969fff3ae680cdad47e145d646af89aec09f449266349f85c",
+      "7db0bf5ae63f54f3a0d53765772cdddbc027d96d01a72c093054c0df75d4cff4",
+      "5a44077ef8f1e8855167e13d0175079a4ff001f42b66227544d548f4c44aff75",
+      "c80a6482b548725546179c313f73ef8d3d88d325242fef470bb06129b5363fc1",
+      "9d36dad12d3826c9460622a49ee97ea99020d4086385f497c51f87cc77d502ef",
+      "0367ac6f14c9c55fc81e6894c3a534ec6ca3a85ab09a1976d115c8e7611c9d8e",
+      "04c18ae918fe1b8ee71caeee38687233b03995d9f0abffbc7abd17987e1e0a60",
+      "d2d308052d1dd8a4b320e9766ab45d2046a5d697a977529e8cc6150f90519649",
+      "c809d75798c6c346cec978d02f759edd277c520c6fc2e8fdb3a90beee6759f91",
+      "7baea8cfe320ed6aa54be40808197c495459e812a4a20f55b4cb3e74b373a016",
+      "5324ef97da4baef406efaece32a0a1f640cb18a74679c24546b29dedc54e76ac",
+      "c7750b3fcf65f4cbb7dae5d2c9959a4c4d7fe9a8f701840cf82f9728da5d3038",
+      "3481c1e871c9c5a75b51cc6d74ffd196d1daf515008b95edda1c24a46fd9c682",
+      "efd92662305344ed320cec872ee307c5108a60265847d0fc8e381e01dee56a95",
+      "a7060788c4076dbe1b6f108648215f39c4d2bd6ee31ffa4bf20927a9e70a8b0b",
+      "ddd96d6f7535d2761ac68e7012b19134d83319d69c7d2e75640d2ea2e460ea73",
+      "0c822f9e59414110f1f6b4358a8f9ab44a20ffcaaebbdec5a27418c74ed1d35a",
+      "d80db1ff4931a93e46b3b4e1e330fa4659371e3c29c12429f23184c734cdc9f1",
+      "64bb01e3ed7ff732abc836f24e50133f65cd4c65b3c98871dc0913ab7d7a50ad",
+      "66ab7e66393642d69a7c5cc7935e1fae7121b1971a45daff6d10ffd7d1399f57"
+    ],
+    "plan": {
+      "cap_chars": 1200,
+      "chars_total": 858,
+      "items": [
+        {
+          "chars": 53,
+          "id": "sh01_t1",
+          "key": "a4341ff66e7ef3ec93dfa2e7882ebed30ada14840acf975c43f51a9bf8eb64c0",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 38,
+          "id": "sh02_t1",
+          "key": "6cfb44dff886620adb5468accc70ea6560ab8c7ba0f39f63f336423bdf24436f",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 57,
+          "id": "sh03_t1",
+          "key": "131c0d23194a2ae6e037a673c4457b54536a9e2c523271cbc391c0edf94d85a2",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 23,
+          "id": "sh04_t1",
+          "key": "730772ffae4de637bd957df38028536738c307c906f0d24324e33e11314bcc04",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 25,
+          "id": "sh05_t1",
+          "key": "3137489a391ec19fa805eca47161dd577558528b149d6cffe64b55c4c0a13ca6",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 20,
+          "id": "sh06_t1",
+          "key": "cb6373bd39654ac969fff3ae680cdad47e145d646af89aec09f449266349f85c",
+          "voice": "FGY2WhTYpPnrIDTdsKH5"
+        },
+        {
+          "chars": 22,
+          "id": "sh07_t1",
+          "key": "7db0bf5ae63f54f3a0d53765772cdddbc027d96d01a72c093054c0df75d4cff4",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 46,
+          "id": "sh08_t2",
+          "key": "5a44077ef8f1e8855167e13d0175079a4ff001f42b66227544d548f4c44aff75",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 44,
+          "id": "sh09_t1",
+          "key": "c80a6482b548725546179c313f73ef8d3d88d325242fef470bb06129b5363fc1",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 44,
+          "id": "sh09_t2",
+          "key": "9d36dad12d3826c9460622a49ee97ea99020d4086385f497c51f87cc77d502ef",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 44,
+          "id": "sh10_t1",
+          "key": "0367ac6f14c9c55fc81e6894c3a534ec6ca3a85ab09a1976d115c8e7611c9d8e",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 44,
+          "id": "sh10_t2",
+          "key": "04c18ae918fe1b8ee71caeee38687233b03995d9f0abffbc7abd17987e1e0a60",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 11,
+          "id": "sh11_t1",
+          "key": "d2d308052d1dd8a4b320e9766ab45d2046a5d697a977529e8cc6150f90519649",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 28,
+          "id": "sh12_t1",
+          "key": "c809d75798c6c346cec978d02f759edd277c520c6fc2e8fdb3a90beee6759f91",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 29,
+          "id": "sh13_t1",
+          "key": "7baea8cfe320ed6aa54be40808197c495459e812a4a20f55b4cb3e74b373a016",
+          "voice": "pqHfZKP75CvOlQylNhV4"
+        },
+        {
+          "chars": 23,
+          "id": "sh14_t1",
+          "key": "5324ef97da4baef406efaece32a0a1f640cb18a74679c24546b29dedc54e76ac",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 33,
+          "id": "sh15_t1",
+          "key": "c7750b3fcf65f4cbb7dae5d2c9959a4c4d7fe9a8f701840cf82f9728da5d3038",
+          "voice": "FGY2WhTYpPnrIDTdsKH5"
+        },
+        {
+          "chars": 5,
+          "id": "sh16_t1",
+          "key": "3481c1e871c9c5a75b51cc6d74ffd196d1daf515008b95edda1c24a46fd9c682",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 8,
+          "id": "sh17_t1",
+          "key": "efd92662305344ed320cec872ee307c5108a60265847d0fc8e381e01dee56a95",
+          "voice": "FGY2WhTYpPnrIDTdsKH5"
+        },
+        {
+          "chars": 45,
+          "id": "sh18_t1",
+          "key": "a7060788c4076dbe1b6f108648215f39c4d2bd6ee31ffa4bf20927a9e70a8b0b",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 45,
+          "id": "sh18_t2",
+          "key": "ddd96d6f7535d2761ac68e7012b19134d83319d69c7d2e75640d2ea2e460ea73",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 23,
+          "id": "sh19_t1",
+          "key": "0c822f9e59414110f1f6b4358a8f9ab44a20ffcaaebbdec5a27418c74ed1d35a",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 42,
+          "id": "sh20_t1",
+          "key": "d80db1ff4931a93e46b3b4e1e330fa4659371e3c29c12429f23184c734cdc9f1",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 53,
+          "id": "sh21_t1",
+          "key": "64bb01e3ed7ff732abc836f24e50133f65cd4c65b3c98871dc0913ab7d7a50ad",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        },
+        {
+          "chars": 53,
+          "id": "sh21_t2",
+          "key": "66ab7e66393642d69a7c5cc7935e1fae7121b1971a45daff6d10ffd7d1399f57",
+          "voice": "pNInz6obpgDQGcFmaJgB"
+        }
+      ],
+      "model": "eleven_v4",
+      "production": "first-story",
+      "revision": "r3"
+    }
+  },
+  "timestamp": "2026-12-25T21:56:45Z"
+}

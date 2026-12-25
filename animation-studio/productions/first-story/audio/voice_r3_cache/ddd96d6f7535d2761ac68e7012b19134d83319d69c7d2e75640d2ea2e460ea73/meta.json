@@ -1,0 +1,74 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "5d94a1ef2d9a08e9bb0d01abac5d7699c8e5ba5e0ee0694f485c44f0ff8cadfd",
+  "created": "2026-12-25T21:57:07Z",
+  "elapsed_s": 1.42,
+  "key": "ddd96d6f7535d2761ac68e7012b19134d83319d69c7d2e75640d2ea2e460ea73",
+  "provider_meta": {
+    "request_id": "bRp56PPaWAgUFWHTuiAq"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1,
+      "take": 2
+    },
+    "text": "And then it happened. Huss, huss, huss, huss!",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 178036,
+  "schema_version": 1,
+  "source_sha256": "092d241f684be76fda74a669625e487073cd1cc99e307b1511344313c8d7d946",
+  "words": [
+    {
+      "end_sample": 10473,
+      "start_sample": 0,
+      "text": "And",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 24436,
+      "start_sample": 13964,
+      "text": "then",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 34909,
+      "start_sample": 31418,
+      "text": "it",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 73309,
+      "start_sample": 41891,
+      "text": "happened.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 104727,
+      "start_sample": 83782,
+      "text": "Huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 125673,
+      "start_sample": 106473,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 146618,
+      "start_sample": 127418,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 178036,
+      "start_sample": 148364,
+      "text": "huss!",
+      "whitespace": " "
+    }
+  ]
+}

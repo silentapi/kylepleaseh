@@ -1,0 +1,61 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "1f665c2769a6585fbc09dc11cf19783cee65bf9dd59fb3e6796e9569f962c784",
+  "created": "2026-12-25T21:57:03Z",
+  "elapsed_s": 1.04,
+  "key": "c7750b3fcf65f4cbb7dae5d2c9959a4c4d7fe9a8f701840cf82f9728da5d3038",
+  "provider_meta": {
+    "request_id": "j68hRZC7krHP0UIQlNyF"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Hey Pip. What's brown and sticky?",
+    "voice": "FGY2WhTYpPnrIDTdsKH5"
+  },
+  "sample_rate": 48000,
+  "samples": 129164,
+  "schema_version": 1,
+  "source_sha256": "b130b61349011ae50b662272a657616a5e1bc9896c9afc895e6ae785906a34c7",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "Hey",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 10473,
+      "text": "Pip.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 59345,
+      "start_sample": 45382,
+      "text": "What's",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 83782,
+      "start_sample": 62836,
+      "text": "brown",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 94255,
+      "start_sample": 87273,
+      "text": "and",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 129164,
+      "start_sample": 101236,
+      "text": "sticky?",
+      "whitespace": " "
+    }
+  ]
+}

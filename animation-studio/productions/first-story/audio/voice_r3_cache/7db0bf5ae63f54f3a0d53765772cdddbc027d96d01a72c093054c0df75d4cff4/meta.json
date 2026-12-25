@@ -1,0 +1,49 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "c86cf4532879d1ce7ebe093fd3abfafc65d50ccafc68a95cdb9fa50c173d5736",
+  "created": "2026-12-25T21:56:52Z",
+  "elapsed_s": 0.71,
+  "key": "7db0bf5ae63f54f3a0d53765772cdddbc027d96d01a72c093054c0df75d4cff4",
+  "provider_meta": {
+    "request_id": "3NpZiLWqLZYKeqfbB6Us"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "So I started training.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 76800,
+  "schema_version": 1,
+  "source_sha256": "11fda80f331c7feaf9b34fe344abfa5b6c8e04b749b748a853035cf111d9f1db",
+  "words": [
+    {
+      "end_sample": 10473,
+      "start_sample": 0,
+      "text": "So",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 31418,
+      "start_sample": 24436,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 48873,
+      "start_sample": 40145,
+      "text": "started",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 76800,
+      "start_sample": 59345,
+      "text": "training.",
+      "whitespace": " "
+    }
+  ]
+}

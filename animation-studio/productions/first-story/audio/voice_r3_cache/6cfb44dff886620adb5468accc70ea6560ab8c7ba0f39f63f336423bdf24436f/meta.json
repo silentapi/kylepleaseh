@@ -1,0 +1,67 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "94a0f21bee1c99ee59da3afe804d6697d5e06c16d12012d7f8413ff5b9aa186a",
+  "created": "2026-12-25T21:56:47Z",
+  "elapsed_s": 0.88,
+  "key": "6cfb44dff886620adb5468accc70ea6560ab8c7ba0f39f63f336423bdf24436f",
+  "provider_meta": {
+    "request_id": "RE5ad7NmIyLvB304Qsc2"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "It counts every fart you've ever done.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 118691,
+  "schema_version": 1,
+  "source_sha256": "ddbc790d2b7b62e95c1e8a9f18b98cd253497d7c3e7d1aff6b2beeb8af3a3126",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "It",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 24436,
+      "start_sample": 10473,
+      "text": "counts",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 45382,
+      "start_sample": 27927,
+      "text": "every",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 66327,
+      "start_sample": 52364,
+      "text": "fart",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 80291,
+      "start_sample": 68073,
+      "text": "you've",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 90764,
+      "start_sample": 83782,
+      "text": "ever",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 118691,
+      "start_sample": 94255,
+      "text": "done.",
+      "whitespace": " "
+    }
+  ]
+}

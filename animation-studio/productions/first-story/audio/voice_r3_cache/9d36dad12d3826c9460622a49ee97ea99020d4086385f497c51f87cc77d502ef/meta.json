@@ -1,0 +1,68 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "47e89b392681cb7ab8e514e125e50c988eabee3872cc6cc94ca5ca775291ae59",
+  "created": "2026-12-25T21:56:56Z",
+  "elapsed_s": 1.26,
+  "key": "9d36dad12d3826c9460622a49ee97ea99020d4086385f497c51f87cc77d502ef",
+  "provider_meta": {
+    "request_id": "x24OLZBxTZlKKVGMlcJa"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1,
+      "take": 2
+    },
+    "text": "Beans for breakfast. Huss, huss, huss, huss!",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 150109,
+  "schema_version": 1,
+  "source_sha256": "951df20183e9604e08dad0f130476d878713b63a6b512bce8d9062d0303af643",
+  "words": [
+    {
+      "end_sample": 20945,
+      "start_sample": 0,
+      "text": "Beans",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 24436,
+      "text": "for",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 62836,
+      "start_sample": 31418,
+      "text": "breakfast.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 87273,
+      "start_sample": 69818,
+      "text": "Huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 104727,
+      "start_sample": 89018,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 122182,
+      "start_sample": 106473,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 150109,
+      "start_sample": 123927,
+      "text": "huss!",
+      "whitespace": " "
+    }
+  ]
+}

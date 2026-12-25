@@ -1,0 +1,73 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "0f1d02a78cc195e9a59b7411210a95a1a8dbdf314f1e7441fd2908c4dcd59fc8",
+  "created": "2026-12-25T21:56:58Z",
+  "elapsed_s": 1.4,
+  "key": "0367ac6f14c9c55fc81e6894c3a534ec6ca3a85ab09a1976d115c8e7611c9d8e",
+  "provider_meta": {
+    "request_id": "L9C2MyNEh2yoFpe2kXjF"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Five a.m. Every day. Huss, huss, huss, huss!",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 195491,
+  "schema_version": 1,
+  "source_sha256": "03201dd0d6ad5f03279a51ea81f68b3ca680f54fc3e9c417e561f2440f8721ce",
+  "words": [
+    {
+      "end_sample": 17455,
+      "start_sample": 0,
+      "text": "Five",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 38400,
+      "start_sample": 20945,
+      "text": "a.m.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 69818,
+      "start_sample": 55855,
+      "text": "Every",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 97745,
+      "start_sample": 76800,
+      "text": "day.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 122182,
+      "start_sample": 104727,
+      "text": "Huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 143127,
+      "start_sample": 125673,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 164073,
+      "start_sample": 146618,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 195491,
+      "start_sample": 167564,
+      "text": "huss!",
+      "whitespace": " "
+    }
+  ]
+}

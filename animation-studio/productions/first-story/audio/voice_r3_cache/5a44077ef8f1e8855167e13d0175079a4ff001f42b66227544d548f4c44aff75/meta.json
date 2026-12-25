@@ -1,0 +1,74 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "95acf50946d212ae559ab68a2001b68fb5bfa3f9a540169a45529a480b4d7787",
+  "created": "2026-12-25T21:56:54Z",
+  "elapsed_s": 1.22,
+  "key": "5a44077ef8f1e8855167e13d0175079a4ff001f42b66227544d548f4c44aff75",
+  "provider_meta": {
+    "request_id": "KJGelqVGZYgKjL79UydW"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1,
+      "take": 2
+    },
+    "text": "Nobody trains like me. Huss, huss, huss, huss!",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 153600,
+  "schema_version": 1,
+  "source_sha256": "42f1ef76833d1247e4701f5a20ad146896ed6864a411dc171720c98c71c9c107",
+  "words": [
+    {
+      "end_sample": 24436,
+      "start_sample": 0,
+      "text": "Nobody",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 41891,
+      "start_sample": 27927,
+      "text": "trains",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 52364,
+      "start_sample": 47127,
+      "text": "like",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 69818,
+      "start_sample": 55855,
+      "text": "me.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 94255,
+      "start_sample": 80291,
+      "text": "Huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 111709,
+      "start_sample": 97745,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 129164,
+      "start_sample": 113455,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 153600,
+      "start_sample": 130909,
+      "text": "huss!",
+      "whitespace": " "
+    }
+  ]
+}

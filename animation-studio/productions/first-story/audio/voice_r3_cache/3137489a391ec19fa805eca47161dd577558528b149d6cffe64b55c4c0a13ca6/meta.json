@@ -1,0 +1,55 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "1b0bb02f59098282da26c059a5bb5c965fad21d176d4e3a00143120788f9eb48",
+  "created": "2026-12-25T21:56:51Z",
+  "elapsed_s": 0.99,
+  "key": "3137489a391ec19fa805eca47161dd577558528b149d6cffe64b55c4c0a13ca6",
+  "provider_meta": {
+    "request_id": "5eQfOCkLsRD8F84be4OF"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Me? Zero. Not once. Ever.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 157091,
+  "schema_version": 1,
+  "source_sha256": "7601662d5cabae4150c6f2d3197ab31e58e6bb681da761c60f277e3e3245d930",
+  "words": [
+    {
+      "end_sample": 17455,
+      "start_sample": 0,
+      "text": "Me?",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 71564,
+      "start_sample": 41891,
+      "text": "Zero.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 90764,
+      "start_sample": 80291,
+      "text": "Not",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 123927,
+      "start_sample": 97745,
+      "text": "once.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 157091,
+      "start_sample": 132655,
+      "text": "Ever.",
+      "whitespace": " "
+    }
+  ]
+}

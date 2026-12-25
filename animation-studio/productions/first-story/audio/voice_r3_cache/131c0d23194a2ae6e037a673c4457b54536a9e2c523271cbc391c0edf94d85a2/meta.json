@@ -1,0 +1,61 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "22bb2c6203abc54f69d15e84552750f72739577d98efc141dcb62f4ccdcf3e7a",
+  "created": "2026-12-25T21:56:49Z",
+  "elapsed_s": 1.54,
+  "key": "131c0d23194a2ae6e037a673c4457b54536a9e2c523271cbc391c0edf94d85a2",
+  "provider_meta": {
+    "request_id": "hmsSNy1hgyeAjVIjfypl"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Gus? Seventy-seven thousand. Nana? Eighty-eight thousand.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 212945,
+  "schema_version": 1,
+  "source_sha256": "1a782f593711c565212b8fd7af8496c7f51306d58db23b2caadf557f21d96da1",
+  "words": [
+    {
+      "end_sample": 33164,
+      "start_sample": 0,
+      "text": "Gus?",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 73309,
+      "start_sample": 45382,
+      "text": "Seventy-seven",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 118691,
+      "start_sample": 80291,
+      "text": "thousand.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 157091,
+      "start_sample": 122182,
+      "text": "Nana?",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 178036,
+      "start_sample": 162327,
+      "text": "Eighty-eight",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 212945,
+      "start_sample": 185018,
+      "text": "thousand.",
+      "whitespace": " "
+    }
+  ]
+}

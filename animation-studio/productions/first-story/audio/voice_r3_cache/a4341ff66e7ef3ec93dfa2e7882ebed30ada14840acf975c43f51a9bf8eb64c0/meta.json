@@ -1,0 +1,85 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "81fee0c674eb6c7f6f15bd3d9181311e169a3887eb91817fc9021976348680d2",
+  "created": "2026-12-25T21:56:47Z",
+  "elapsed_s": 1.34,
+  "key": "a4341ff66e7ef3ec93dfa2e7882ebed30ada14840acf975c43f51a9bf8eb64c0",
+  "provider_meta": {
+    "request_id": "RFIxiOeAvLuhrds8xhr2"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "In this town, everybody has a number over their head.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 143127,
+  "schema_version": 1,
+  "source_sha256": "d34a679c62497102f433c163c5019f47f368deb17a933eac6e78e931617d7bf1",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "In",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 13964,
+      "start_sample": 10473,
+      "text": "this",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 45382,
+      "start_sample": 17455,
+      "text": "town,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 69818,
+      "start_sample": 48873,
+      "text": "everybody",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 80291,
+      "start_sample": 73309,
+      "text": "has",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 84960,
+      "start_sample": 82604,
+      "text": "a",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 97745,
+      "start_sample": 87273,
+      "text": "number",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 108218,
+      "start_sample": 101236,
+      "text": "over",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 118691,
+      "start_sample": 111709,
+      "text": "their",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 143127,
+      "start_sample": 125673,
+      "text": "head.",
+      "whitespace": " "
+    }
+  ]
+}

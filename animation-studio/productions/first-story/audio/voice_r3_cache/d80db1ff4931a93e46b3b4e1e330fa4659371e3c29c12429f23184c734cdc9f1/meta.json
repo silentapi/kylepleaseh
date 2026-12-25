@@ -1,0 +1,73 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "c37b01dc45fadde06e50e88003bd3d4f6129625f450551bee535bc5a2aee9185",
+  "created": "2026-12-25T21:57:09Z",
+  "elapsed_s": 1.1,
+  "key": "d80db1ff4931a93e46b3b4e1e330fa4659371e3c29c12429f23184c734cdc9f1",
+  "provider_meta": {
+    "request_id": "vl88ivRzudyuJ6e3OQID"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "Turns out I wasn't broken. I was training.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 150109,
+  "schema_version": 1,
+  "source_sha256": "fecfc2595ff40ad216411f03bdd50cf24f2189d2767313632798af246e7c6a7c",
+  "words": [
+    {
+      "end_sample": 13964,
+      "start_sample": 0,
+      "text": "Turns",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 17455,
+      "text": "out",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 41891,
+      "start_sample": 38400,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 55855,
+      "start_sample": 45382,
+      "text": "wasn't",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 80291,
+      "start_sample": 59345,
+      "text": "broken.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 104727,
+      "start_sample": 101236,
+      "text": "I",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 115200,
+      "start_sample": 109964,
+      "text": "was",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 150109,
+      "start_sample": 127418,
+      "text": "training.",
+      "whitespace": " "
+    }
+  ]
+}

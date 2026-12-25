@@ -1,0 +1,49 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "54191024fc2ac6dc9baac16a82cc69ff750b01d8bd767742c38537aae4d38437",
+  "created": "2026-12-25T21:56:50Z",
+  "elapsed_s": 1.07,
+  "key": "730772ffae4de637bd957df38028536738c307c906f0d24324e33e11314bcc04",
+  "provider_meta": {
+    "request_id": "AsBBgIhSOMxy3JZuMDab"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1
+    },
+    "text": "The mayor? One million.",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 97745,
+  "schema_version": 1,
+  "source_sha256": "7e497719a6c45b312d3391ef778db7451bb39071c612111cb91e6fac56bd739a",
+  "words": [
+    {
+      "end_sample": 6982,
+      "start_sample": 0,
+      "text": "The",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 27927,
+      "start_sample": 10473,
+      "text": "mayor?",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 59345,
+      "start_sample": 52364,
+      "text": "One",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 97745,
+      "start_sample": 66327,
+      "text": "million.",
+      "whitespace": " "
+    }
+  ]
+}

@@ -1,0 +1,1024 @@
+{
+ "approval_id": "voice_batch-116313623dfa52c2",
+ "lines": {
+  "sh01_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/a4341ff66e7ef3ec93dfa2e7882ebed30ada14840acf975c43f51a9bf8eb64c0/audio_48k.wav",
+   "cache": "miss",
+   "samples": 143127,
+   "text": "In this town, everybody has a number over their head.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "In",
+     0,
+     6982
+    ],
+    [
+     "this",
+     10473,
+     13964
+    ],
+    [
+     "town,",
+     17455,
+     45382
+    ],
+    [
+     "everybody",
+     48873,
+     69818
+    ],
+    [
+     "has",
+     73309,
+     80291
+    ],
+    [
+     "a",
+     82604,
+     84960
+    ],
+    [
+     "number",
+     87273,
+     97745
+    ],
+    [
+     "over",
+     101236,
+     108218
+    ],
+    [
+     "their",
+     111709,
+     118691
+    ],
+    [
+     "head.",
+     125673,
+     143127
+    ]
+   ]
+  },
+  "sh02_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/6cfb44dff886620adb5468accc70ea6560ab8c7ba0f39f63f336423bdf24436f/audio_48k.wav",
+   "cache": "miss",
+   "samples": 118691,
+   "text": "It counts every fart you've ever done.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "It",
+     0,
+     6982
+    ],
+    [
+     "counts",
+     10473,
+     24436
+    ],
+    [
+     "every",
+     27927,
+     45382
+    ],
+    [
+     "fart",
+     52364,
+     66327
+    ],
+    [
+     "you've",
+     68073,
+     80291
+    ],
+    [
+     "ever",
+     83782,
+     90764
+    ],
+    [
+     "done.",
+     94255,
+     118691
+    ]
+   ]
+  },
+  "sh03_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/131c0d23194a2ae6e037a673c4457b54536a9e2c523271cbc391c0edf94d85a2/audio_48k.wav",
+   "cache": "miss",
+   "samples": 212945,
+   "text": "Gus? Seventy-seven thousand. Nana? Eighty-eight thousand.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Gus?",
+     0,
+     33164
+    ],
+    [
+     "Seventy-seven",
+     45382,
+     73309
+    ],
+    [
+     "thousand.",
+     80291,
+     118691
+    ],
+    [
+     "Nana?",
+     122182,
+     157091
+    ],
+    [
+     "Eighty-eight",
+     162327,
+     178036
+    ],
+    [
+     "thousand.",
+     185018,
+     212945
+    ]
+   ]
+  },
+  "sh04_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/730772ffae4de637bd957df38028536738c307c906f0d24324e33e11314bcc04/audio_48k.wav",
+   "cache": "miss",
+   "samples": 97745,
+   "text": "The mayor? One million.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "The",
+     0,
+     6982
+    ],
+    [
+     "mayor?",
+     10473,
+     27927
+    ],
+    [
+     "One",
+     52364,
+     59345
+    ],
+    [
+     "million.",
+     66327,
+     97745
+    ]
+   ]
+  },
+  "sh05_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/3137489a391ec19fa805eca47161dd577558528b149d6cffe64b55c4c0a13ca6/audio_48k.wav",
+   "cache": "miss",
+   "samples": 157091,
+   "text": "Me? Zero. Not once. Ever.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Me?",
+     0,
+     17455
+    ],
+    [
+     "Zero.",
+     41891,
+     71564
+    ],
+    [
+     "Not",
+     80291,
+     90764
+    ],
+    [
+     "once.",
+     97745,
+     123927
+    ],
+    [
+     "Ever.",
+     132655,
+     157091
+    ]
+   ]
+  },
+  "sh06_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/cb6373bd39654ac969fff3ae680cdad47e145d646af89aec09f449266349f85c/audio_48k.wav",
+   "cache": "miss",
+   "samples": 87273,
+   "text": "Your butt is broken.",
+   "voice": "FGY2WhTYpPnrIDTdsKH5",
+   "words": [
+    [
+     "Your",
+     0,
+     10473
+    ],
+    [
+     "butt",
+     17455,
+     27927
+    ],
+    [
+     "is",
+     31418,
+     38400
+    ],
+    [
+     "broken.",
+     41891,
+     87273
+    ]
+   ]
+  },
+  "sh07_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/7db0bf5ae63f54f3a0d53765772cdddbc027d96d01a72c093054c0df75d4cff4/audio_48k.wav",
+   "cache": "miss",
+   "samples": 76800,
+   "text": "So I started training.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "So",
+     0,
+     10473
+    ],
+    [
+     "I",
+     24436,
+     31418
+    ],
+    [
+     "started",
+     40145,
+     48873
+    ],
+    [
+     "training.",
+     59345,
+     76800
+    ]
+   ]
+  },
+  "sh08_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/0fa08ccaed150919b20f2b708c71e7b696cd44da39c3e928dd1e5f8f56051a9b/audio_48k.wav",
+   "cache": "hit",
+   "samples": 160582,
+   "text": "Nobody trains like me. Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Nobody",
+     0,
+     24436
+    ],
+    [
+     "trains",
+     27927,
+     41891
+    ],
+    [
+     "like",
+     47127,
+     52364
+    ],
+    [
+     "me.",
+     55855,
+     73309
+    ],
+    [
+     "Huss,",
+     80291,
+     97745
+    ],
+    [
+     "huss,",
+     99491,
+     115200
+    ],
+    [
+     "huss,",
+     116945,
+     132655
+    ],
+    [
+     "huss!",
+     134400,
+     160582
+    ]
+   ]
+  },
+  "sh08_t2": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/5a44077ef8f1e8855167e13d0175079a4ff001f42b66227544d548f4c44aff75/audio_48k.wav",
+   "cache": "miss",
+   "samples": 153600,
+   "text": "Nobody trains like me. Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Nobody",
+     0,
+     24436
+    ],
+    [
+     "trains",
+     27927,
+     41891
+    ],
+    [
+     "like",
+     47127,
+     52364
+    ],
+    [
+     "me.",
+     55855,
+     69818
+    ],
+    [
+     "Huss,",
+     80291,
+     94255
+    ],
+    [
+     "huss,",
+     97745,
+     111709
+    ],
+    [
+     "huss,",
+     113455,
+     129164
+    ],
+    [
+     "huss!",
+     130909,
+     153600
+    ]
+   ]
+  },
+  "sh09_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/c80a6482b548725546179c313f73ef8d3d88d325242fef470bb06129b5363fc1/audio_48k.wav",
+   "cache": "miss",
+   "samples": 146618,
+   "text": "Beans for breakfast. Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Beans",
+     0,
+     20945
+    ],
+    [
+     "for",
+     24436,
+     27927
+    ],
+    [
+     "breakfast.",
+     31418,
+     62836
+    ],
+    [
+     "Huss,",
+     69818,
+     85527
+    ],
+    [
+     "huss,",
+     87273,
+     102982
+    ],
+    [
+     "huss,",
+     104727,
+     118691
+    ],
+    [
+     "huss!",
+     120436,
+     146618
+    ]
+   ]
+  },
+  "sh09_t2": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/9d36dad12d3826c9460622a49ee97ea99020d4086385f497c51f87cc77d502ef/audio_48k.wav",
+   "cache": "miss",
+   "samples": 150109,
+   "text": "Beans for breakfast. Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Beans",
+     0,
+     20945
+    ],
+    [
+     "for",
+     24436,
+     27927
+    ],
+    [
+     "breakfast.",
+     31418,
+     62836
+    ],
+    [
+     "Huss,",
+     69818,
+     87273
+    ],
+    [
+     "huss,",
+     89018,
+     104727
+    ],
+    [
+     "huss,",
+     106473,
+     122182
+    ],
+    [
+     "huss!",
+     123927,
+     150109
+    ]
+   ]
+  },
+  "sh10_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/0367ac6f14c9c55fc81e6894c3a534ec6ca3a85ab09a1976d115c8e7611c9d8e/audio_48k.wav",
+   "cache": "miss",
+   "samples": 195491,
+   "text": "Five a.m. Every day. Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Five",
+     0,
+     17455
+    ],
+    [
+     "a.m.",
+     20945,
+     38400
+    ],
+    [
+     "Every",
+     55855,
+     69818
+    ],
+    [
+     "day.",
+     76800,
+     97745
+    ],
+    [
+     "Huss,",
+     104727,
+     122182
+    ],
+    [
+     "huss,",
+     125673,
+     143127
+    ],
+    [
+     "huss,",
+     146618,
+     164073
+    ],
+    [
+     "huss!",
+     167564,
+     195491
+    ]
+   ]
+  },
+  "sh10_t2": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/04c18ae918fe1b8ee71caeee38687233b03995d9f0abffbc7abd17987e1e0a60/audio_48k.wav",
+   "cache": "miss",
+   "samples": 192000,
+   "text": "Five a.m. Every day. Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Five",
+     0,
+     13964
+    ],
+    [
+     "a.m.",
+     17455,
+     38400
+    ],
+    [
+     "Every",
+     55855,
+     69818
+    ],
+    [
+     "day.",
+     73309,
+     96000
+    ],
+    [
+     "Huss,",
+     104727,
+     122182
+    ],
+    [
+     "huss,",
+     125673,
+     143127
+    ],
+    [
+     "huss,",
+     146618,
+     164073
+    ],
+    [
+     "huss!",
+     165818,
+     192000
+    ]
+   ]
+  },
+  "sh11_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/d2d308052d1dd8a4b320e9766ab45d2046a5d697a977529e8cc6150f90519649/audio_48k.wav",
+   "cache": "miss",
+   "samples": 66327,
+   "text": "Still zero.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Still",
+     0,
+     20945
+    ],
+    [
+     "zero.",
+     27927,
+     66327
+    ]
+   ]
+  },
+  "sh12_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/c809d75798c6c346cec978d02f759edd277c520c6fc2e8fdb3a90beee6759f91/audio_48k.wav",
+   "cache": "miss",
+   "samples": 83782,
+   "text": "Then came the Huss Festival.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Then",
+     0,
+     13964
+    ],
+    [
+     "came",
+     17455,
+     27927
+    ],
+    [
+     "the",
+     31418,
+     34909
+    ],
+    [
+     "Huss",
+     38400,
+     48873
+    ],
+    [
+     "Festival.",
+     52364,
+     83782
+    ]
+   ]
+  },
+  "sh13_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/7baea8cfe320ed6aa54be40808197c495459e812a4a20f55b4cb3e74b373a016/audio_48k.wav",
+   "cache": "miss",
+   "samples": 129164,
+   "text": "And now... the kid with zero!",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "words": [
+    [
+     "And",
+     0,
+     10473
+    ],
+    [
+     "now...",
+     13964,
+     45382
+    ],
+    [
+     "the",
+     50618,
+     55855
+    ],
+    [
+     "kid",
+     59345,
+     69818
+    ],
+    [
+     "with",
+     73309,
+     83782
+    ],
+    [
+     "zero!",
+     87273,
+     129164
+    ]
+   ]
+  },
+  "sh14_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/5324ef97da4baef406efaece32a0a1f640cb18a74679c24546b29dedc54e76ac/audio_48k.wav",
+   "cache": "miss",
+   "samples": 69818,
+   "text": "Everybody was watching.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Everybody",
+     0,
+     27927
+    ],
+    [
+     "was",
+     33164,
+     38400
+    ],
+    [
+     "watching.",
+     45382,
+     69818
+    ]
+   ]
+  },
+  "sh15_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/c7750b3fcf65f4cbb7dae5d2c9959a4c4d7fe9a8f701840cf82f9728da5d3038/audio_48k.wav",
+   "cache": "miss",
+   "samples": 129164,
+   "text": "Hey Pip. What's brown and sticky?",
+   "voice": "FGY2WhTYpPnrIDTdsKH5",
+   "words": [
+    [
+     "Hey",
+     0,
+     6982
+    ],
+    [
+     "Pip.",
+     10473,
+     27927
+    ],
+    [
+     "What's",
+     45382,
+     59345
+    ],
+    [
+     "brown",
+     62836,
+     83782
+    ],
+    [
+     "and",
+     87273,
+     94255
+    ],
+    [
+     "sticky?",
+     101236,
+     129164
+    ]
+   ]
+  },
+  "sh16_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/3481c1e871c9c5a75b51cc6d74ffd196d1daf515008b95edda1c24a46fd9c682/audio_48k.wav",
+   "cache": "miss",
+   "samples": 24436,
+   "text": "What?",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "What?",
+     0,
+     24436
+    ]
+   ]
+  },
+  "sh17_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/efd92662305344ed320cec872ee307c5108a60265847d0fc8e381e01dee56a95/audio_48k.wav",
+   "cache": "miss",
+   "samples": 41891,
+   "text": "A stick.",
+   "voice": "FGY2WhTYpPnrIDTdsKH5",
+   "words": [
+    [
+     "A",
+     0,
+     6982
+    ],
+    [
+     "stick.",
+     10473,
+     41891
+    ]
+   ]
+  },
+  "sh18_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/a7060788c4076dbe1b6f108648215f39c4d2bd6ee31ffa4bf20927a9e70a8b0b/audio_48k.wav",
+   "cache": "miss",
+   "samples": 171055,
+   "text": "And then it happened. Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "And",
+     0,
+     10473
+    ],
+    [
+     "then",
+     13964,
+     24436
+    ],
+    [
+     "it",
+     31418,
+     38400
+    ],
+    [
+     "happened.",
+     41891,
+     73309
+    ],
+    [
+     "Huss,",
+     83782,
+     101236
+    ],
+    [
+     "huss,",
+     104727,
+     122182
+    ],
+    [
+     "huss,",
+     123927,
+     139636
+    ],
+    [
+     "huss!",
+     141382,
+     171055
+    ]
+   ]
+  },
+  "sh18_t2": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/ddd96d6f7535d2761ac68e7012b19134d83319d69c7d2e75640d2ea2e460ea73/audio_48k.wav",
+   "cache": "miss",
+   "samples": 178036,
+   "text": "And then it happened. Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "And",
+     0,
+     10473
+    ],
+    [
+     "then",
+     13964,
+     24436
+    ],
+    [
+     "it",
+     31418,
+     34909
+    ],
+    [
+     "happened.",
+     41891,
+     73309
+    ],
+    [
+     "Huss,",
+     83782,
+     104727
+    ],
+    [
+     "huss,",
+     106473,
+     125673
+    ],
+    [
+     "huss,",
+     127418,
+     146618
+    ],
+    [
+     "huss!",
+     148364,
+     178036
+    ]
+   ]
+  },
+  "sh19_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/0c822f9e59414110f1f6b4358a8f9ab44a20ffcaaebbdec5a27418c74ed1d35a/audio_48k.wav",
+   "cache": "miss",
+   "samples": 111709,
+   "text": "One million... and one.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "One",
+     0,
+     10473
+    ],
+    [
+     "million...",
+     17455,
+     69818
+    ],
+    [
+     "and",
+     73309,
+     80291
+    ],
+    [
+     "one.",
+     87273,
+     111709
+    ]
+   ]
+  },
+  "sh20_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/d80db1ff4931a93e46b3b4e1e330fa4659371e3c29c12429f23184c734cdc9f1/audio_48k.wav",
+   "cache": "miss",
+   "samples": 150109,
+   "text": "Turns out I wasn't broken. I was training.",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Turns",
+     0,
+     13964
+    ],
+    [
+     "out",
+     17455,
+     27927
+    ],
+    [
+     "I",
+     38400,
+     41891
+    ],
+    [
+     "wasn't",
+     45382,
+     55855
+    ],
+    [
+     "broken.",
+     59345,
+     80291
+    ],
+    [
+     "I",
+     101236,
+     104727
+    ],
+    [
+     "was",
+     109964,
+     115200
+    ],
+    [
+     "training.",
+     127418,
+     150109
+    ]
+   ]
+  },
+  "sh21_t1": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/64bb01e3ed7ff732abc836f24e50133f65cd4c65b3c98871dc0913ab7d7a50ad/audio_48k.wav",
+   "cache": "miss",
+   "samples": 178036,
+   "text": "Now everybody trains like me. Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Now",
+     0,
+     13964
+    ],
+    [
+     "everybody",
+     24436,
+     41891
+    ],
+    [
+     "trains",
+     45382,
+     59345
+    ],
+    [
+     "like",
+     62836,
+     69818
+    ],
+    [
+     "me.",
+     73309,
+     94255
+    ],
+    [
+     "Huss,",
+     96000,
+     115200
+    ],
+    [
+     "huss,",
+     116945,
+     132655
+    ],
+    [
+     "huss,",
+     134400,
+     150109
+    ],
+    [
+     "huss!",
+     151855,
+     178036
+    ]
+   ]
+  },
+  "sh21_t2": {
+   "wav": "/home/user/kylepleaseh/animation-studio/.cache/audio/66ab7e66393642d69a7c5cc7935e1fae7121b1971a45daff6d10ffd7d1399f57/audio_48k.wav",
+   "cache": "miss",
+   "samples": 174545,
+   "text": "Now everybody trains like me. Huss, huss, huss, huss!",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "words": [
+    [
+     "Now",
+     0,
+     13964
+    ],
+    [
+     "everybody",
+     24436,
+     41891
+    ],
+    [
+     "trains",
+     45382,
+     59345
+    ],
+    [
+     "like",
+     62836,
+     69818
+    ],
+    [
+     "me.",
+     73309,
+     94255
+    ],
+    [
+     "Huss,",
+     96000,
+     111709
+    ],
+    [
+     "huss,",
+     113455,
+     129164
+    ],
+    [
+     "huss,",
+     130909,
+     146618
+    ],
+    [
+     "huss!",
+     148364,
+     174545
+    ]
+   ]
+  }
+ }
+}

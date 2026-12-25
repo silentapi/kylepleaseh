@@ -1,0 +1,80 @@
+{
+  "approval_id": "voice_batch-116313623dfa52c2",
+  "audio_sha256": "d6a4c95090383ec24dff8f984611df843bf51f4f1e980e226bcc4c150912dae5",
+  "created": "2026-12-25T21:57:11Z",
+  "elapsed_s": 1.12,
+  "key": "66ab7e66393642d69a7c5cc7935e1fae7121b1971a45daff6d10ffd7d1399f57",
+  "provider_meta": {
+    "request_id": "wWf6lvkWlGmv3yxa2hKv"
+  },
+  "request": {
+    "model": "eleven_v4",
+    "provider": "elevenlabs",
+    "settings": {
+      "resample": 1.1,
+      "take": 2
+    },
+    "text": "Now everybody trains like me. Huss, huss, huss, huss!",
+    "voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "sample_rate": 48000,
+  "samples": 174545,
+  "schema_version": 1,
+  "source_sha256": "4ea7af00fa081bf05e2784cf67d4d617cde71cc45c6781a5cb9adefd654dd799",
+  "words": [
+    {
+      "end_sample": 13964,
+      "start_sample": 0,
+      "text": "Now",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 41891,
+      "start_sample": 24436,
+      "text": "everybody",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 59345,
+      "start_sample": 45382,
+      "text": "trains",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 69818,
+      "start_sample": 62836,
+      "text": "like",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 94255,
+      "start_sample": 73309,
+      "text": "me.",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 111709,
+      "start_sample": 96000,
+      "text": "Huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 129164,
+      "start_sample": 113455,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 146618,
+      "start_sample": 130909,
+      "text": "huss,",
+      "whitespace": " "
+    },
+    {
+      "end_sample": 174545,
+      "start_sample": 148364,
+      "text": "huss!",
+      "whitespace": " "
+    }
+  ]
+}

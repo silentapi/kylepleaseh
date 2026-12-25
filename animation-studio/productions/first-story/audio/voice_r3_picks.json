@@ -1,0 +1,27 @@
+{
+ "approval_id": "voice_batch-116313623dfa52c2",
+ "picks": {
+  "sh01": "sh01_t1",
+  "sh02": "sh02_t1",
+  "sh03": "sh03_t1",
+  "sh04": "sh04_t1",
+  "sh05": "sh05_t1",
+  "sh06": "sh06_t1",
+  "sh07": "sh07_t1",
+  "sh08": "sh08_t1",
+  "sh09": "sh09_t2",
+  "sh10": "sh10_t2",
+  "sh11": "sh11_t1",
+  "sh12": "sh12_t1",
+  "sh13": "sh13_t1",
+  "sh14": "sh14_t1",
+  "sh15": "sh15_t1",
+  "sh16": "sh16_t1",
+  "sh17": "sh17_t1",
+  "sh18": "sh18_t1",
+  "sh19": "sh19_t1",
+  "sh20": "sh20_t1",
+  "sh21": "sh21_t1"
+ },
+ "why": "huss takes chosen by feature distance to the trend reference + ASR (D-018)"
+}
