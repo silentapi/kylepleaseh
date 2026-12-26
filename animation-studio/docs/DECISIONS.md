@@ -385,3 +385,15 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   Grandma line unchanged / Dot, in her own voice, "I may tease him, but nobody banishes my brother!" / last line, Dot to the mayor,
   "Have you tried relaxing?" (calls back Grandma's advice). Needs owner approval of the words and of a paid voice batch (max 300 credits).
 - Picture impact once approved: s28_dot (lip sync) and s37_dot (new last line), plus any retimed shots.
+
+## D-031 — The reference music is "Numbers" by TEMPOREX; music options round 2 (2026-12-26)
+- Owner on D-030's four tracks: "I don't like any of those… you're not understanding the music". They are rejected.
+- **Song recognition** (shazamio fingerprints of the separated music): v3 = "Numbers" by TEMPOREX (original speed); v1 = a 150 BPM funk remix of
+  it; v6 = the same song sped up about 1.15x; v7 is the same music as v6 (similarity 0.99; its own lookup timed out); v2 matched "feature" by Moomed,
+  which sounds very close (0.83); v5 is different music (one weak match, not trusted). The web also ties the "In this town" sound to this song.
+- **Test used:** CLAP audio similarity to the five related references, after giving each candidate the same treatment (under our voice, AAC,
+  Demucs). References score 0.69-0.86 against each other (0.99 for v6/v7). Round 1: 0.17-0.44. Round 2 best: whistle organ x1.12 0.61, carousel x1.12 0.59,
+  dusty whistle x1.15 0.54. A score is not taste; the owner decides.
+- Prompts describe the style only (woozy bedroom pop, organ, whistle); no reference audio was uploaded and no melody was copied.
+- **Rights:** the recording is copyrighted. It is not baked into our file. Option: export without music and add the sound inside TikTok when posting.
+- Higgsfield spend for all music so far: 36.23 -> 12.55 credits. ElevenLabs: none.

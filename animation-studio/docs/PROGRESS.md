@@ -120,3 +120,4 @@ Evidence: `reports/m2/`.
   - sha256 `huss_r7_preview.mp4` b70905595178c731fce6b135d4932f2d1d1a64f3055d298031698fe11ff04a68
   - sha256 `huss_r7_preview_share.mp4` (the file sent) 1d044fa62e943f70ba3ba64cf5295f6b53ae395363220109a999d045d6b6791b
 - 2026-12-26: D-030 owner feedback on the r7 preview: add music, fix Dot's teasing lines. Four music options and full-length mixes sent; **waiting on** the music pick, rev 6.1 line approval and voice batch approval. No rendering until then.
+- 2026-12-26: D-031 round-1 music rejected; reference song identified; three round-2 mixes plus a no-music mix sent. **Waiting on** the music choice and the rev 6.1 lines and voice batch.

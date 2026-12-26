@@ -25,7 +25,10 @@ STEMS = E.P / "previews" / "film_r7" / "edit" / "mix"
 OUT = E.P / "previews" / "music_r7"
 # name: bpm, section A (bars), section B (bars). A plays before Saturday, B from Saturday on; loops stay on bar lines.
 TRACKS = {"1_storybell": (110, (0, 8), (8, 16)), "2_sneaky": (120, (0, 16), (0, 16)),
-          "3_musicbox_beat": (130, (4, 8), (8, 20)), "4_showdown": (132, (0, 20), (0, 20))}
+          "3_musicbox_beat": (130, (4, 8), (8, 20)), "4_showdown": (132, (0, 20), (0, 20)),
+          # round 2 (D-031): dreamy, woozy bedroom pop, sped up like the reference sounds
+          "9_whistle_organ": (108, (0, 8), (0, 8)), "8_carousel": (100, (0, 8), (0, 8)), "10_dusty_whistle": (94, (0, 8), (0, 8))}
+SPEED = {"9_whistle_organ": 1.12, "8_carousel": 1.12, "10_dusty_whistle": 1.15}  # tape-style: tempo and pitch together
 EXTRA = {"1_storybell": ",lowshelf=g=-7:f=120,acompressor=threshold=-24dB:ratio=5:attack=4:release=300"}  # tame its big sub hits
 
 
@@ -72,7 +75,9 @@ def cues():
 
 def build(name, gap):
     bpm, A, B = TRACKS[name]
-    raw = ff("-v", "error", "-i", SRC / f"{name}.mp3", "-af", "highpass=f=45,lowshelf=g=-3:f=110" + EXTRA.get(name, ""), "-f", "f32le", "-ar", SR, "-ac", 2, "-").stdout
+    sp = SPEED.get(name, 1.0)
+    bpm *= sp
+    raw = ff("-v", "error", "-i", SRC / f"{name}.mp3", "-af", f"aresample=48000,asetrate={round(48000 * sp)},aresample=48000," + "highpass=f=45,lowshelf=g=-3:f=110" + EXTRA.get(name, ""), "-f", "f32le", "-ar", SR, "-ac", 2, "-").stdout
     x = np.frombuffer(raw, "<f4").reshape(-1, 2)
     voice, sfx = read_wav(STEMS / "stem_narration.wav"), read_wav(STEMS / "stem_sfx.wav")
     n = int(E.END_S * SR)
