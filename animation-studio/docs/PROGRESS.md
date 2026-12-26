@@ -112,3 +112,10 @@ Evidence: `reports/m2/`.
 - 2026-12-25: D-027 key-scene stills; look-gap root cause = primitive assets; hybrid Blender→AI re-render test succeeded (3 cr); motion test (5 cr) pending.
 - 2026-12-26: D-028 hybrid preview built (40 blockouts, 44 AI stills, 5 clips, full edit); 56 cr spent, 36.23 left; awaiting owner review.
 - 2026-12-26: D-029 owner chose full Blender animation in the look of the AI stills; toy2/town2/pose2 kit built, 47 shots animated, preview render in progress.
+- 2026-12-26: D-029 preview rendered and sent to the owner; **awaiting owner approval** (no final render before that).
+  - All 1,914 frames at 720x1280, 6 spp, opened and size-checked (0 bad); 1080x1920 edit, 79.75 s, -16.3 LUFS, peak -0.9 dB; no freeze >= 0.4 s, no black, no silence >= 0.6 s.
+  - Reviewed by the agent as stills (1 per second) and three frame strips, not as playing video with sound. Evidence: `productions/first-story/previews/evidence_r7/`.
+  - Render took three background batches (2 h limit each, resumed from the manifest); two processes side by side averaged 8.1 s/frame over a 5 min sample vs about 10 s with one.
+  - Arm-snap scan (> 48 deg/frame) went from 253 hits (which also counted hand distance) to 56 rotation-only hits; the largest are in the blast, landing and jumping-jack shots.
+  - sha256 `huss_r7_preview.mp4` b70905595178c731fce6b135d4932f2d1d1a64f3055d298031698fe11ff04a68
+  - sha256 `huss_r7_preview_share.mp4` (the file sent) 1d044fa62e943f70ba3ba64cf5295f6b53ae395363220109a999d045d6b6791b

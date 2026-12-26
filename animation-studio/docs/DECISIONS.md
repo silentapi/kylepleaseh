@@ -364,6 +364,7 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   voice) and `edit_r7.py` (grade, tracked number badges, cards, captions; reuses the r6 mix).
 - Render: Cycles CPU, AgX Punchy +0.62 EV, OIDN. Measured at 540x960: 9.5 s/frame at 16 spp, 5.0 s at 8 spp, no visible
   difference on the compared frame, so 8 spp. No credits spent on this step.
+  The preview itself was rendered at 720x1280, 6 spp.
 - Story logic change in picture only: Pip's early "huss" attempts show steam and sweat, never green clouds, because his
   number must stay zero until the payoff. Words and audio are unchanged.
 - Open: preview needs owner approval (combined storyboard + preview gate). No final render before that.
