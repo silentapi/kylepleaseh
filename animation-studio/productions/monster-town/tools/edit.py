@@ -9,7 +9,7 @@ The episode module supplies the edit plan through optional globals:
   MUSIC_OFF [(t0, t1)]         music cut-outs;  MUSIC_GAP (LU under the voice, default 11)
   TAIL (s after the last word), GRADE {shot: dict(warm=, bloom=, cool=)}
   overlay(img, shot, i, t)     extra 2D drawing
-  HOOK (tab, text, t_end)      opening card over the first seconds
+  COLD_OPEN (t0, t1)           flash-forward: this stretch of the finished cut is also played first
   python productions/monster-town/tools/edit.py ep2_taker [--sub=w720] [--frames=t,t] [--out=name.mp4] [--reuse-parts] [--clean]
 """
 import importlib
@@ -141,10 +141,7 @@ def frame(f, sub):
     if cfg("BADGES", False) and s.id not in cfg("NO_BADGE", set()):
         badges(img, s, k, f)
     c = cfg("CARDS", {}).get(s.id)
-    hk = cfg("HOOK", None)  # (tab, text, t_end): opening warning card; HUSS analytics showed most viewers leave at 0:02
-    if hk and t < hk[2] and not c:
-        card(img, hk[0], hk[1], t)
-    elif c:
+    if c:
         card(img, c[0], c[1], t - s.t0)
     d = ImageDraw.Draw(img, "RGBA")
     if s.id in cfg("FLASH", set()) and t - s.t0 < 0.2:
@@ -259,6 +256,9 @@ def main():
             enc.stdin.write(frame(f, sub).tobytes())
         enc.stdin.close()
         sys.exit(enc.wait())
+    if "--cold-only" in sys.argv:  # re-apply the cold open to an existing <name>_nocold.mp4
+        cold_open(K.P / "previews" / kv.get("out", f"{K.EP['id']}.mp4"))
+        return
     reuse = "--reuse-parts" in sys.argv
     workers = [] if reuse else [subprocess.Popen([sys.executable, __file__, sys.argv[1], f"--sub={sub}", f"--part={p}/4"]) for p in range(4)]
     end = N / FPS
@@ -272,7 +272,25 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", mx["master"], *vf, "-c:v", "libx264", "-preset", "medium",
                     "-crf", kv.get("crf", "18"), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{end:.3f}", "-shortest", str(final)], check=True)
     json.dump(mx, open(out_dir / "mix_report.json", "w"), indent=1)
+    cold_open(final)
     print(final, mx)
+
+
+def cold_open(final):
+    """Flash-forward hook (D-039): the scariest moment, with its line, plays first; then a hard cut to "In this town".
+    The cut without it is kept as <name>_nocold.mp4."""
+    co = cfg("COLD_OPEN", None)
+    if not co:
+        return
+    base = final.with_name(final.stem + "_nocold.mp4")
+    if final.exists() and (not base.exists() or final.stat().st_mtime > base.stat().st_mtime):
+        final.replace(base)
+    t0, t1 = co
+    d = t1 - t0
+    fc = (f"[0:v]trim={t0:.3f}:{t1:.3f},setpts=PTS-STARTPTS[v0];[0:a]atrim={t0:.3f}:{t1:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={d - 0.08:.3f}:d=0.08[a0];"
+          "[0:v]setpts=PTS-STARTPTS[v1];[0:a]asetpts=PTS-STARTPTS[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(base), "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(final)], check=True)
 
 
 if __name__ == "__main__":

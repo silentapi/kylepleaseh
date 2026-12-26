@@ -474,5 +474,9 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 
 ## D-039 — Opening hook card from HUSS's TikTok numbers (2026-12-26)
 - Owner shared HUSS's first TikTok stats: 119 views, 13% likes, 0 comments, average watch 32%, most viewers leave at 0:02.
-- Edit-only change: `HOOK = (tab, text, t_end)` draws a WARNING card over the first line of each episode. Captions end with a question.
+- First try, a WARNING text card over the opening line, was rejected by the owner: "it has to be interesting hook like interesting story
+  not just show them the text". Replaced by a cold open: `COLD_OPEN = (t0, t1)` plays the scariest moment of the finished cut, with its line,
+  before "In this town" (ep2 the hand on Pip's ankle; ep3 Dot looks up and the eye looks back; ep4 "when that bell rings, I'm the closest
+  thing"; ep5 the giant ear at the window; ep1 Pip's fingers fading). Edit only, no re-render; the cut without it is kept as `*_nocold.mp4`.
+- Captions end with a question, since HUSS got likes but no comments.
 - Owner: keep 720p ("keep it at 7:20 like you had it"); deliver each episode as soon as it is ready, with its caption and hashtags.
