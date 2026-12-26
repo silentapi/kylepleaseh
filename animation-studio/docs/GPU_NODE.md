@@ -45,6 +45,15 @@ Finished videos: `animation-studio\productions\monster-town\previews\<ep>.mp4` o
 Two render processes on the 3080: about 280 frames in the first 3.3 min, so about 0.7 s per frame (GPU load about 80%).
 About 5,800 frames in all: about 70 min of rendering plus the five edits.
 
+## Dashboard
+Open http://localhost:8765 on the PC. Start it (detached) if it is not running:
+```
+Start-Process D:\Development\studio\node\venv\Scripts\python.exe -WindowStyle Hidden -WorkingDirectory D:\Development\studio -ArgumentList 'D:\Development\studio\animation-studio\scripts\gpu_node\dashboard.py','--port=8765'
+```
+Shows: video ready to post (caption Copy, Download), the run as one bar with finish times, what is rendering, each episode
+(voice, script), TikTok public numbers (add every new post to `docs/shortform/posted.json`), live log.
+UI tests: `node scripts/gpu_node/test_dashboard.js <test studio> <out dir>` (38 checks, Playwright).
+
 ## Problems we hit and the fixes
 | problem | symptom | fix |
 |---|---|---|
@@ -62,4 +71,8 @@ About 5,800 frames in all: about 70 min of rendering plus the five edits.
 | `git checkout <sha> -- <paths>` failed: "pathspec did not match" | the PC's shell had stayed in a subfolder from an earlier command | run git from `D:\Development\studio` (`cd` first) |
 | Voice files arrived after the run started | `render_all.ps1` decodes FLAC only when an episode starts, so that episode's edit was going to be skipped | decode `read.flac` to `read.wav` with `node\deps\ffmpeg*\bin\ffmpeg.exe` before starting the run |
 | The edit runs between renders | each episode's edit (CPU, a few minutes) delays the next episode's render | acceptable for now; a later improvement is to run edits in a second process |
+| GPU mostly idle with 2 processes | GPU about 5% between frames; each Blender process builds its scene on the CPU | 3 processes (`NODE_PROCS`, default 3) and video builds in a separate process (`edit_all.ps1`): about 64 frames a minute |
+| Caption burn-in failed on Windows | "No option name near ..." from ffmpeg | the path in the `ass=` filter must be quoted as well as colon-escaped (`ffpath()` in `edit.py`) |
+| A PowerShell one-liner was refused by the PC | "could load code" check on `(`, non-ASCII etc. | put the logic in a .ps1 file under `node\` and run that file |
+| Edit logs unreadable with grep | PowerShell `*>>` writes UTF-16 | read them with PowerShell `Get-Content`, or `iconv -f UTF-16LE` |
 
