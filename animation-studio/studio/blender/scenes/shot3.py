@@ -147,8 +147,8 @@ def actor_extras(a, spec):
     if L.get("glow_eyes"):
         g = L["glow_eyes"]
         glow_eyes(aid, arm, g.get("color", "#c45bff"), g.get("glow", 10.0), 0.032, 0.08, 0.53, front=0.004)
-    if L.get("scale"):
-        arm.scale = tuple(L["scale"])
+    if L.get("scale"):  # scale the root bone, not the object: the root's own travel stays in metres
+        arm.pose.bones["root"].scale = tuple(L["scale"])
     if L.get("brim"):
         b = L["brim"]
         bm = plastic(b.get("color", "#f2d27a"), rough=0.7, bump=0.2, bscale=30)
@@ -415,7 +415,7 @@ def p_shoes(p, root, m):
 def p_glowfish(p, root, m):
     S2.p_fish(p, root, m)
     for sy in (-1, 1):
-        new_obj(f"fglow{sy}", *move(S2._ball(0.016, 8, 14), (-0.07, sy * 0.05, 0.02)), emissive(p.get("color", "#c45bff"), 30.0), parent=root)
+        new_obj(f"fglow{sy}", *move(S2._ball(0.016, 8, 14), (-0.07, sy * 0.05, 0.02)), emissive(p.get("color", "#c45bff"), p.get("eye_glow", 30.0)), parent=root)
     ld = bpy.data.lights.new("fishlight", "POINT")
     ld.energy, ld.color = p.get("light_w", 4.0), T.col(p.get("color", "#c45bff"))
     T.link("fishlight", ld, loc=(0, 0, 0.1), parent=root)
@@ -444,6 +444,39 @@ def p_leftovers(p, root, m):  # what is left of the baker: apron flat on the gro
     parts.append((w, move(([(x, -z, y + 0.14) for x, y, z in v], f), (0.45, 0.25, 0.0))))
     parts.append((w, move(S2._ball(0.17, 10, 18, 1, 0.8, 0.9), (0.45, 0.07, 0.15))))
     _emit("leftovers", parts, root)
+
+
+def p_oar(p, root, m):  # handle along +z, blade at the bottom
+    _emit("oar", [(m["wood"], rbox(0.045, 0.045, 1.5, r=0.02, n=2, z0=-0.35)), (m["wood"], move(rbox(0.16, 0.03, 0.42, r=0.05, n=3), (0, 0, -0.75)))], root)
+
+
+def p_pillow(p, root, m):
+    _emit("pillow", [(pmat(p.get("color", "#f4f1ea"), rough=0.8, bump=0.3, bscale=30), rbox(0.26, 0.36, 0.1, r=0.05, n=5))], root)
+
+
+def p_pigeon(p, root, m):  # faces -Y
+    g, w = pmat("#8a8f9c", rough=0.6, vary=0.2, vscale=6), pmat("#6c7180", rough=0.6)
+    parts = [(g, S2._ball(0.09, 10, 18, 0.8, 1.2, 0.85)), (pmat("#7c6fa0", rough=0.4, coat=0.4), move(S2._ball(0.055, 10, 18), (0, -0.09, 0.08))),
+             (plastic("#f0a43a"), move(S2._ball(0.02, 6, 10, 0.7, 1.4, 0.7), (0, -0.145, 0.075))), (w, move(rbox(0.05, 0.12, 0.02, r=0.01, n=2), (0, 0.13, 0.0)))]
+    for sx in (-1, 1):
+        parts.append((w, move(S2._ball(0.06, 8, 14, 0.35, 1.0, 0.6), (sx * 0.07, 0.01, 0.02))))
+        parts.append((plastic("#e46a4a"), tube([(sx * 0.03, 0.0, -0.06), (sx * 0.03, -0.01, -0.13)], 0.008, seg=5)))
+    k = pmat("#111111", rough=0.2)
+    for sx in (-1, 1):
+        parts.append((k, move(S2._ball(0.01, 5, 8), (sx * 0.04, -0.12, 0.1))))
+    _emit("pigeon", parts, root)
+
+
+def p_feather(p, root, m):
+    _emit("feather", [(pmat("#c9ccd6", rough=0.7), S2._ball(1.0, 8, 14, 0.035, 0.012, 0.12)), (pmat("#9aa0ad"), tube([(0, 0, -0.14), (0, 0, 0.1)], 0.004, seg=4))], root)
+
+
+def p_porch(p, root, m):  # a porch roof on two posts; top surface at h + 0.12
+    h, w, d = p.get("h", 2.4), p.get("w", 2.6), p.get("d", 1.4)
+    rf = plastic(p.get("color", "#c84a3a"), rough=0.5)
+    parts = [(m["wood"], move(rbox(0.14, 0.14, h, r=0.02, n=2), (sx * (w / 2 - 0.15), -d / 2 + 0.15, 0))) for sx in (-1, 1)]
+    parts += [(rf, move(rbox(w, d, 0.12, r=0.03, n=2), (0, 0, h))), (m["wood"], move(rbox(w + 0.04, 0.1, 0.18, r=0.02, n=2), (0, -d / 2, h - 0.06)))]
+    _emit("porch", parts, root)
 
 
 NEW_PROPS = {k[2:]: v for k, v in globals().items() if k.startswith("p_")}

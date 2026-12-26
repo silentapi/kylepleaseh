@@ -40,8 +40,8 @@ s.cam(0, (-1.9, -3.6, 1.6), (-1.4, 1.0, 1.75), 30).cam(s.n, (1.9, -3.6, 1.6), (1
 s = night(S("s04", ST, sky="spooky"), moon=False, key=0.6)
 s.prop("drain", loc=GRATE, glow=22)
 k = s.w("s04", "Zero")
-t = s.actor("taker", x=GRATE[0], y=GRATE[1] + 0.1, z=-1.55, yaw=0, count=0, eyes="open", **ik("l", 0.42, -0.35, 1.55, 30), **ik("r", -0.42, -0.35, 1.55, 30), hl="open", hr="open")
-t.hit(2, 14, z=-1.18, e="out").hit(k - 2, k + 5, np=-12, ny=-8).hit(k + 14, k + 24, ny=8, np=-4)
+t = s.actor("taker", x=GRATE[0], y=GRATE[1] + 0.1, z=-2.7, yaw=0, count=0, eyes="open", **ik("l", 0.42, -0.35, 1.55, 30), **ik("r", -0.42, -0.35, 1.55, 30), hl="open", hr="open")
+t.hit(2, 14, z=-2.07, e="out").hit(k - 2, k + 5, np=-12, ny=-8).hit(k + 14, k + 24, ny=8, np=-4)
 s.cam(0, (GRATE[0] + 0.7, GRATE[1] - 3.2, 0.6), (GRATE[0], GRATE[1], 0.85), 28, fstop=2.2).cam(s.n, (GRATE[0] + 0.4, GRATE[1] - 2.6, 0.55), (GRATE[0], GRATE[1], 0.9), 28)
 
 # ======================================================================================== the town
@@ -97,8 +97,8 @@ s.cam(0, (0.0, -3.5, 1.2), (0.0, 9.0, 6.2), 30).cam(s.n, (0.0, -2.5, 1.2), (0.0,
 s = night(S("s12", ST, sky="spooky"), moon=True, key=0.7, lamp=(-1.8, 1.9, 0))
 s.prop("drain", loc=GRATE, glow=30)
 k = s.w("s12", "Something")
-t = s.actor("taker", x=GRATE[0], y=GRATE[1] + 0.1, z=-3.2, count=0, np=12, **ik("l", 0.5, -0.4, 1.9, 30), **ik("r", -0.5, -0.4, 1.9, 30), hl="open", hr="open")
-t.hit(k - 6, k + 14, z=-1.2, e="out").hit(k + 14, k + 28, z=0.0, np=0, lik=0, rik=0, lp=30, rp=30, e="back")
+t = s.actor("taker", x=GRATE[0], y=GRATE[1] + 0.1, z=-5.6, count=0, np=12, **ik("l", 0.5, -0.4, 1.9, 30), **ik("r", -0.5, -0.4, 1.9, 30), hl="open", hr="open")
+t.hit(k - 6, k + 14, z=-2.1, e="out").hit(k + 14, k + 28, z=0.0, np=0, lik=0, rik=0, lp=30, rp=30, e="back")
 s.cam(0, (GRATE[0] - 0.9, GRATE[1] - 3.0, 0.45), (GRATE[0], GRATE[1], 1.55), 28, fstop=2.2)
 
 s = night(S("s13", ST, sky="spooky"), moon=False, lamp=(-1.8, 1.9, 0))
@@ -173,7 +173,7 @@ s = night(S("s19b", ST, sky="spooky"), moon=False, key=0.7, lamp=(-1.8, 1.9, 0))
 s.prop("drain", loc=GRATE, glow=30)
 k = s.w("s19", "taken")
 t = s.actor("taker", x=GRATE[0], y=GRATE[1] + 0.1, count=0, eyes="open", lp=20, rp=20, hl="open", hr="open")
-t.hit(0, 6, np=26, pitch=8).hit(k - 6, k - 2, np=0, sq=0.95).hit(k - 1, k + 6, z=-3.6, sq=1.3, lp=-20, rp=-20, le=0, re=0, lo=0, ro=0, e="in")
+t.hit(0, 6, np=26, pitch=8).hit(k - 6, k - 2, np=0, sq=0.95).hit(k - 1, k + 6, z=-6.3, sq=1.3, lp=-20, rp=-20, le=0, re=0, lo=0, ro=0, e="in")
 s.cam(0, (GRATE[0] + 0.2, GRATE[1] - 3.9, 1.3), (GRATE[0], GRATE[1], 1.7), 28).cam(s.n, (GRATE[0] + 0.1, GRATE[1] - 3.2, 1.1), (GRATE[0], GRATE[1], 1.0), 28)
 
 PIT = dict(kind="room", wall="#17161c", w=3.0, d=2.0, trim="darkwood", furniture=[])

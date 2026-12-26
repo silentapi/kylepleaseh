@@ -104,3 +104,29 @@ ROOM_DOT = dict(kind="room", wall="#9fc9a8", w=5.0, d=3.0, trim="white", furnitu
                 dict(k="shelf", x=-0.9, y=2.98, z=1.95, w=1.3, seed=4), dict(k="rug", x=0, y=0.7, w=3.0, d=1.6, c="#e9d9bd", c2="#c98a6a")])
 KITCHEN = dict(kind="room", wall="#f2dcae", w=4.8, d=2.7, trim="white", furniture=[dict(k="counter", x=0, y=2.35), dict(k="window", x=1.35, y=2.66, z=1.2, w=0.95, h=0.95, curtain="#f7b0a0"),
                dict(k="jars", x=-1.2, y=2.68, z=1.75)])
+
+
+def huss(s, a, frames, steam=True, amp=1.0):
+    """The strain-and-bob beat from HUSS: steam from the ears because nothing else comes out (yet)."""
+    a.pulse(frames, 7, drop=0.12 * amp, pitch=9 * amp, np=8 * amp)
+    for f in frames:
+        s.shake(f, 6, 0.5 * amp)
+    if steam:
+        for f in frames:
+            for sx in (-1, 1):
+                x, y, z = a.at("x", f) + sx * 0.27, a.at("y", f), 1.5 - a.at("drop", f) + a.at("z", f)
+                for k in range(2):
+                    d = 0.34 + 0.2 * k
+                    s.prop("puff", loc=(x, y, z), scale=0.001, seed=k, n=7, color="#f4f8fb", emit=0.15,
+                           keys=[(f + k, dict(scale=0.001), "hold"), (f + k + 3, dict(scale=0.10 - 0.03 * k, loc=(x + sx * d * 0.6, y, z + 0.08)), "out"),
+                                 (f + k + 9, dict(scale=0.001, loc=(x + sx * d * 1.5, y, z + 0.3)), "in")])
+
+
+def cheer(a, f0, f1, seed=0):
+    import random as _r
+    rng = _r.Random(seed)
+    f = f0 + rng.randint(0, 4)
+    up = {**ik("l", 0.6, -0.1, 1.75, 60), **ik("r", -0.6, -0.1, 1.75, 60)}
+    while f < f1:
+        a.key(f + 5, z=0.12, **up, e="out").key(f + 9, z=0, e="in")
+        f += rng.randint(10, 13)
