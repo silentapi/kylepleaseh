@@ -21,7 +21,7 @@ from studio.compositing.overlay import LabelStyle, draw_labels, tone_for  # noqa
 W, H, FPS = E.W, E.H, F.FPS
 E.FPS = FPS
 E.OUT = F.OUT / "edit"
-PILL = LabelStyle(style="pill", min_px=52, max_px=150)
+PILL = LabelStyle(style="pill", min_px=74, max_px=150)
 NO_BADGE = {"s25_remember"}
 CARDS = {"s08_cal": None, "s14_train": "DAY 1", "s17_tight": "DAY 5", "s19_night": "FRIDAY NIGHT", "s21_crowd": "SATURDAY", "s36_train": "SATURDAY"}
 FLASH = {"s04_zero", "s25_remember"}
@@ -70,7 +70,7 @@ def badges(img, s, i, f, t):
             continue
         pop = next((k / 8 for k in (sh, since) if k is not None and 0 <= k < 8), None)
         lens = s.camt["lens"][i]
-        size = min(max(0.21 * H * lens / 36 / d, 52), 150)
+        size = min(max(0.21 * H * lens / 36 / d, 74), 150)
         labels.append({"id": aid, "text": E.K.BADGE["format"].format(v), "x": x * W, "y": max(y * H, H * 0.10), "size": size, "depth": d, "pop": pop, "tone": tone_for(v, E.TONES)})
     draw_labels(img, labels, PILL, None)
 
