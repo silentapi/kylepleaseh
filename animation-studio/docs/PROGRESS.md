@@ -128,3 +128,4 @@ Evidence: `reports/m2/`.
 - 2026-12-26: D-035 delivered. huss_final.mp4 (sha256 1e9b32d7644793d9f043bb6d53349bc6ee2294252af3e3c839508a3bb1dbc0ba), huss_final_nomusic.mp4, huss_final_clean.mp4:
   77.6 s, 1080x1920, 24 fps, -14.1 LUFS, no freeze/black/silence. Built from the approved 720p frames. Next: real "Numbers" file;
   full-res re-render on a rented GPU when wanted (EEVEE or Cycles; needs hourly price approval).
+- 2026-12-26: D-036 new production productions/shadow-town; script rev 1 sent for approval.

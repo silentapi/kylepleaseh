@@ -434,3 +434,9 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - New options: `film_r7.py --engine=eevee [--eevee_fast=1] [--ev=]`; `edit_r7.py --clean` (no captions); `music_r7.py none --r61` (voice + effects only, -14 LUFS).
 - Variants: `huss_final.mp4` (stand-in music), `huss_final_nomusic.mp4` (to add "Numbers" in the app), `huss_final_clean.mp4` (no captions).
   The real "Numbers" file is still not supplied; the stand-in loop is the music in `huss_final.mp4`.
+
+## D-036 — Second production "shadow-town" opened (2026-12-26)
+- Owner picked the idea: "let's do the your shadow does whatever it wants and they have to outsmart them to get them to follow".
+- Reuses the HUSS cast as a series, by owner direction (the spec's default is an independent world per film; owner direction wins).
+- first-story is delivered (D-035); only the optional "Numbers" music swap remains, which is an edit, not production work.
+- Gate 1: script revision 1 at `productions/shadow-town/script.md` awaits owner approval. No voice spend, no renders yet.
