@@ -14,3 +14,7 @@ productions/*/compiled/estimate/
 productions/*/revisions/*/renders/
 productions/*/revisions/*/composited/
 productions/*/revisions/*/compiled/
+# hybrid preview media (large; regenerable or paid AI output kept on disk, hashes in jobs/requests json)
+productions/*/previews/hybrid_r6/*/
+productions/*/previews/hybrid_r6/*.png
+productions/*/previews/edit_r6/
