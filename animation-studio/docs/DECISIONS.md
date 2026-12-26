@@ -405,3 +405,12 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - **Stand-in for review only:** a 17.79 s sped-up loop rebuilt from two reference videos (v6, v7) by averaging 6-8 aligned copies of the
   separated music (each copy correlates 0.94-0.97 with the result). Kept in the git-ignored `previews/music_r7/src/`; it must not go into the final film.
 - Two mixes sent: music 10.8 LU under the voice (like the references) and 7.8 LU under (louder). Speech recognition still reads all lines.
+
+## D-033 — Dot teases; music level locked; preview r7.1 (2026-12-26)
+- Owner: "normal one is good" (music about 11 LU under the voice) and "it needs to be she's teasing not she's supportive".
+- Read rev 6.1 uses only recordings already paid for (`tools/voice_r61.py`): "My big sister Dot" + "teases me." spliced into the old
+  "was really supportive" slot (nothing after it moves), and the closing "Your butt is broken." dropped, so the film ends on the mayor's
+  "Huss, huss, huss, huss!". Grandma's line and "Dot teases me. But nobody banishes her little brother." are unchanged.
+- The D-030 proposal to record three new lines is **not approved** and was not run; it stays optional.
+- Preview: `previews/huss_r7_1_preview.mp4`, 77.6 s, existing 720p frames re-edited (no rendering), -14.1 LUFS, peak -1.3 dB. sha256 c6378f8d6676274eaeb33333e3af6987a6d5fa510a2cb2b776faf16d1b1ff852
+  Music is still the temporary stand-in; the final needs the owner's "Numbers" file.

@@ -111,15 +111,24 @@ def main():
             ff.stdin.write(frame(f, sub).tobytes())
         ff.stdin.close()
         sys.exit(ff.wait())
-    workers = [subprocess.Popen([sys.executable, __file__, f"--sub={sub}", f"--part={p}/4"]) for p in range(4)]
-    mx = E.audio(E.OUT / "mix")
+    r61 = "--r61" in sys.argv  # D-033: new read + "Numbers" mix (tools/music_r7.py), film ends on the mayor's huss
+    reuse = "--reuse-parts" in sys.argv  # only sound/captions changed
+    assert not reuse or all((E.OUT / f"part_{sub}_{p}.mp4").exists() for p in range(4)), "no picture parts to reuse"
+    workers = [] if reuse else [subprocess.Popen([sys.executable, __file__, f"--sub={sub}", f"--part={p}/4"]) for p in range(4)]
+    if r61:
+        end = (F.SHOTS["s37_dot"].f0 - 0.5) / FPS  # last frame before the dropped Dot button shot
+        rep = json.loads((F.P / "previews" / "music_r7" / "report_r61.json").read_text())[kv["music"]]
+        mx = {"master": str(F.P / "previews" / "music_r7" / f"mix_{kv['music']}_r61.wav"), "loudness": rep}
+        E.TL = json.loads((F.P / "previews" / "voice_r6_1_full_read.timeline.json").read_text())
+    else:
+        end, mx = E.END_S, E.audio(E.OUT / "mix")
     cap = E.captions(E.OUT / "cap")
     assert not any(w.wait() for w in workers), "a picture worker failed"
     lst = E.OUT / f"parts_{sub}.txt"
     lst.write_text("".join(f"file 'part_{sub}_{p}.mp4'\n" for p in range(4)))
     final = F.P / "previews" / kv.get("out", "huss_r7_preview.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", mx["master"], "-vf", f"ass={cap['ass']}:fontsdir={E.K.ROOT / 'assets' / 'fonts'}",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", kv.get("crf", "18"), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(final)], check=True)
+                    "-c:v", "libx264", "-preset", "medium", "-crf", kv.get("crf", "18"), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{end:.3f}", "-shortest", str(final)], check=True)
     print(final, mx["loudness"])
 
 

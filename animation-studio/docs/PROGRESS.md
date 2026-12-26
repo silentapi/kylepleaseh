@@ -122,3 +122,4 @@ Evidence: `reports/m2/`.
 - 2026-12-26: D-030 owner feedback on the r7 preview: add music, fix Dot's teasing lines. Four music options and full-length mixes sent; **waiting on** the music pick, rev 6.1 line approval and voice batch approval. No rendering until then.
 - 2026-12-26: D-031 round-1 music rejected; reference song identified; three round-2 mixes plus a no-music mix sent. **Waiting on** the music choice and the rev 6.1 lines and voice batch.
 - 2026-12-26: D-032 owner has permission for "Numbers"; two stand-in mixes sent. **Waiting on** the real audio file, loudness choice, rev 6.1 lines and voice batch approval.
+- 2026-12-26: D-033 preview r7.1 sent. **Waiting on** preview approval for the full-HD final render and on the "Numbers" audio file.
