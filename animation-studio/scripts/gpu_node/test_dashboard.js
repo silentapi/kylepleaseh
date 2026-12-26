@@ -50,6 +50,21 @@ const start = () => spawn(py, [path.join(__dirname, 'dashboard.py'), `--port=${p
     check('no huge empty boxes: queued rows are compact', (await page.$eval('#ep-ep5_listener', r => r.getBoundingClientRect().height)) < 90);
     await page.screenshot({ path: path.join(out, 'desktop.png'), fullPage: true });
 
+    // 1b. every finished video is reachable: row download + switcher (make ep4 ready too)
+    const mt = path.join(studio, 'animation-studio/productions/monster-town/previews');
+    fs.copyFileSync(path.join(mt, 'ep2_taker.mp4'), path.join(mt, 'ep4_swapper.mp4'));
+    await sleep(6000);
+    check('row download on the finished episode', !(await page.$eval('#ep-ep2_taker a.dl', a => a.hidden)) && (await page.getAttribute('#ep-ep2_taker a.dl', 'download')) === 'monster-town-ep2-taker.mp4');
+    check('no download on unfinished rows', await page.$eval('#ep-ep5_listener a.dl', a => a.hidden));
+    const chips = await page.$$eval('#post .pick button', b => b.map(x => x.textContent));
+    check('switcher lists every finished video', chips.length === 2, chips.join(', '));
+    await page.click('#post .pick button[data-id=ep2_taker]'); await sleep(300);
+    check('switcher shows the chosen episode', (await page.textContent('#post h2')) === 'The Taker');
+    await sleep(5500);
+    check('choice survives a refresh', (await page.textContent('#post h2')) === 'The Taker');
+    fs.unlinkSync(path.join(mt, 'ep4_swapper.mp4'));
+    await sleep(5500);
+
     // 2. copy caption
     await page.click('#post [data-copy]');
     check('copy puts the caption on the clipboard', (await page.evaluate(() => navigator.clipboard.readText())).includes('#robloxstories'));

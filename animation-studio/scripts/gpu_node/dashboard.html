@@ -73,6 +73,10 @@ main{max-width:1320px;margin:0 auto;padding:22px 24px 48px;display:flex;flex-dir
 .caption{background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.55;user-select:all}
 .row-btns{display:flex;gap:8px;flex-wrap:wrap}
 .empty-note{color:var(--soft);font-size:14px;max-width:38ch}
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+.pick button{padding:6px 11px;font-size:12px;border-radius:999px}
+.pick button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 30%,var(--raise));border-color:var(--c)}
+.acts a.btn{padding:7px 11px}
 .shotmap{display:flex;flex-wrap:wrap;gap:3px}
 .shotmap span{width:14px;height:14px;border-radius:3px;background:var(--line)}
 .shotmap span.ok{background:color-mix(in srgb,var(--ok) 70%,var(--panel))} .shotmap span.wip{background:var(--warn)}
@@ -239,8 +243,11 @@ function renderRun(s){
  });
 }
 
+let picked=null;
 function renderPost(s){
- const el=$('#post'); const e=s.episodes.find(x=>x.id===s.latest_ready);
+ const el=$('#post'); const readyEps=s.episodes.filter(x=>x.state==='ready').sort((a,b)=>b.video_mtime-a.video_mtime);
+ if(!readyEps.some(x=>x.id===picked)) picked=null;
+ const e=readyEps.find(x=>x.id===picked)||readyEps[0];
  if(!e){
   const n=s.episodes.find(x=>x.id===s.next_ready);
   if(el.dataset.mode!=='empty'){el.dataset.mode='empty'; el.innerHTML=`<div class="side"><div class="label">Ready to post</div><p class="empty-note"></p></div>`;}
@@ -250,11 +257,17 @@ function renderPost(s){
  if(el.dataset.mode!==e.id){
   el.dataset.mode=e.id; el.style.setProperty('--c',color(e.id));
   el.innerHTML=`<div class="phone"></div><div class="side">
-   <div class="label">Ready to post</div><div class="epno">Episode ${e.number}</div><h2 class="show">${esc(e.title)}</h2>
+   <div class="label">Ready to post</div><div class="pick" role="group" aria-label="Finished videos"></div><div class="epno">Episode ${e.number}</div><h2 class="show">${esc(e.title)}</h2>
    <div class="caption"></div>
    <div class="row-btns"><button class="primary" type="button" data-copy>${ICON.copy}Copy caption</button><a class="btn" download>${ICON.down}Download video</a></div>
    <div class="small muted built"></div></div>`;
   $('[data-copy]',el).onclick=function(){copy($('.caption',el).textContent,this);};
+ }
+ const pk=$('.pick',el), sig=readyEps.map(x=>x.id).join()+'|'+e.id;
+ if(pk.dataset.sig!==sig){
+  pk.dataset.sig=sig; pk.hidden=readyEps.length<2;
+  pk.innerHTML=readyEps.map(x=>`<button type="button" data-id="${x.id}" aria-pressed="${x.id===e.id}" style="--c:${color(x.id)}">EP${x.number} ${esc(x.title.replace('The ',''))}</button>`).join('');
+  pk.querySelectorAll('button').forEach(b=>b.onclick=()=>{picked=b.dataset.id; renderPost(S);});
  }
  media($('.phone',el),'video',e.video+'?m='+e.video_mtime,String(e.video_mtime));
  $('.caption',el).textContent=e.caption||'No caption written yet (POST_CAPTIONS.md).';
@@ -307,7 +320,7 @@ function renderEps(s){
    r=document.createElement('div'); r.className='ep'; r.id='ep-'+e.id; r.style.setProperty('--c',color(e.id));
    r.innerHTML=`<div class="ep-head"><span class="n">EP${e.number}</span><h3 class="show">${esc(e.title)}</h3><span class="badge"></span>
     <div class="prog"><div class="track"><i></i></div><div class="t"></div></div><div class="when"></div>
-    <div class="acts"><button type="button" class="toggle" aria-expanded="false">Details ${ICON.chev}</button></div></div>
+    <div class="acts"><a class="btn dl" hidden>${ICON.down}Download</a><button type="button" class="toggle" aria-expanded="false">Details ${ICON.chev}</button></div></div>
     <div class="ep-body"><div class="phone"></div><div class="col"><div class="problem" hidden></div><div class="voice"></div>
      <div class="caption"></div><div class="row-btns"><button type="button" data-copy>${ICON.copy}Copy caption</button></div>
      <details><summary>Script</summary><pre class="script">Loading…</pre></details></div></div>`;
@@ -321,6 +334,7 @@ function renderEps(s){
   $('.prog i',r).style.width=p+'%'; $('.prog .t',r).textContent=`${e.done} / ${e.total} frames · ${p}%`;
   $('.when',r).innerHTML=e.state==='ready'?`Built <b>${clock(e.video_mtime)}</b>`:e.state==='failed'?'<b>See details</b>':e.video_at?`Video ~<b>${clock(e.video_at)}</b>`:e.state==='queued'?'Waiting':'–';
   $('details',r).hidden=!e.script;
+  const dl=$('a.dl',r); dl.hidden=!e.video; if(e.video){dl.href=e.video; dl.setAttribute('download',`monster-town-ep${e.number}-${e.id.split('_')[1]}.mp4`);}
   fill(r,e);
  });
 }
