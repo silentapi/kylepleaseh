@@ -34,7 +34,11 @@ Update this file whenever the owner gives a note, uploads a reference, or new nu
   because I think some of the scripts have issues"]. Every script gets an independent review pass against this playbook before storyboard.
 
 ## 3. Pace and length
-- Short gag format: 30-50 s, sung chorus between narration beats [R2, R3, R5]. Story format: 60-105 s holds when there is a mystery and a
+- **Every video is at least 60 seconds, ideally a few seconds more. No exceptions** [O, 2026-12-26: "Every video needs to be at least a
+  minute long. Every single one. Like, it has to hit 60 seconds minimum no matter what. Ideally a few seconds more, but we have a 1 minute
+  minimum every single video"]. Applies from EP6 on (EP2 54.9 s, EP4 46 s, EP5 45 s were made before this rule). Target 62-70 s: write
+  scripts for it (more escalation and gag beats, not slower reads or padding). The QA check fails any final under 60.0 s.
+- SUPERSEDED by the 60 s minimum above: short gag format: 30-50 s, sung chorus between narration beats [R2, R3, R5]. Story format: 60-105 s holds when there is a mystery and a
   twist [R6, R7]. A 178 s lore video [R8] is a different genre (retelling a famous comic story); not our lane.
 - HUSS (77.65 s): watchers who got past the opening mostly stayed to the end (curve flat after about 0:10) [A]. So length is fine when the
   hook lands; the opening is what to fix.
