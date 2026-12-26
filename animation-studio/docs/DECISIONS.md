@@ -421,3 +421,16 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - Badge fix in `studio/compositing/overlay.py` (pill style only): digits are centred on their ink, not on the font's line box; the comma no
   longer changes the badge height. Covered by `test_pill_digits_are_vertically_centred`.
 - Final render: 46 shots (s37_dot dropped by D-033), 1,864 frames, 1080x1920, 6 spp, `previews/film_r7/final1080/`, two resumable queues.
+
+## D-035 — Fast delivery from the approved 720p frames; EEVEE measured (2026-12-26)
+- Owner: "do the faster renter right now. you can kill the render that you just started ... 15 hours is too long. we'll rent a GPU if we need them to actually render".
+- Stopped the Cycles 1080p render (about 70 of 1,864 frames done, kept in `previews/film_r7/final1080/`, not deleted).
+- EEVEE measured on this machine (no GPU; Mesa llvmpipe software OpenGL), s03_huge at 720x1280, steady-state per frame:
+  - 16 samples, ray tracing + AO: 28.7 s (looks very close to Cycles; side by side in `previews/evidence_r7/eevee_vs_cycles.png`)
+  - 4 samples, no ray tracing, 1 shadow ray (`--eevee_fast=1`): 8.5 s
+  - Cycles 6 spp at 720p for comparison: about 8-10 s. So EEVEE is not faster without a GPU; on a GPU it should be seconds per frame.
+- Delivery: final built from the already-rendered, owner-approved 720p frames (`w720`), upscaled to 1080x1920 (Lanczos), badges fixed (D-034), CRF 18.
+  Zero render time. Full-res re-render deferred to a rented GPU (needs approval of the hourly price).
+- New options: `film_r7.py --engine=eevee [--eevee_fast=1] [--ev=]`; `edit_r7.py --clean` (no captions); `music_r7.py none --r61` (voice + effects only, -14 LUFS).
+- Variants: `huss_final.mp4` (stand-in music), `huss_final_nomusic.mp4` (to add "Numbers" in the app), `huss_final_clean.mp4` (no captions).
+  The real "Numbers" file is still not supplied; the stand-in loop is the music in `huss_final.mp4`.

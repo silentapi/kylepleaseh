@@ -77,6 +77,8 @@ def cues():
 
 
 def build(name, gap, voice_wav, end_s, tag):
+    if name == "none":  # voice + effects only, same master (D-035): for adding the song inside the app
+        return build_none(voice_wav, end_s, tag)
     bpm, A, B = TRACKS[name]
     sp = SPEED.get(name, 1.0)
     bpm *= sp
@@ -115,6 +117,21 @@ def build(name, gap, voice_wav, end_s, tag):
     return name, {"voice_lufs": v_lufs, "music_lufs": m, "gap_lu": round(v_lufs - m, 1), "mix_lufs": i, "true_peak_db": tp, "cues": [(round(a, 2), round(b, 2), k) for a, b, k in cues()]}
 
 
+def build_none(voice_wav, end_s, tag):
+    voice, sfx = read_wav(voice_wav), read_wav(STEMS / "stem_sfx.wav")
+    n = int(end_s * SR)
+    voice, sfx = (np.pad(v, (0, max(0, n - len(v))))[:n] for v in (voice, sfx))
+    pre = OUT / f".none_pre{tag}.wav"
+    save(pre, np.repeat((voice + sfx)[:, None], 2, 1))
+    g = -14.0 - lufs(pre)[0]
+    out = OUT / f"mix_none{tag}.wav"
+    for _ in range(3):
+        ff("-i", pre, "-af", f"volume={g:.2f}dB,aresample=192000,alimiter=limit=0.84:attack=3:release=60:level=false,aresample=48000", "-c:a", "pcm_s24le", out)
+        i, tp = lufs(out)
+        g += -14.0 - i
+    return "none", {"voice_lufs": lufs(voice_wav)[0], "music_lufs": None, "mix_lufs": i, "true_peak_db": tp}
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     gap = float(next((a.split("=")[1] for a in sys.argv if a.startswith("--gap=")), 9))
@@ -123,6 +140,8 @@ if __name__ == "__main__":
     args = (gap, E.P / "previews" / "voice_r6_1_full_read.wav", E.L("sh37_button", 0.13), "_r61") if "--r61" in sys.argv else (gap, STEMS / "stem_narration.wav", E.END_S, "")
     with ThreadPoolExecutor(4) as ex:
         rep = dict(ex.map(lambda k: build(k, *args), names))
-    (OUT / f"report{args[-1]}.json").write_text(json.dumps(rep, indent=1))
+    rp = OUT / f"report{args[-1]}.json"
+    rep = {**(json.loads(rp.read_text()) if rp.exists() else {}), **rep}  # keep other tracks' entries
+    rp.write_text(json.dumps(rep, indent=1))
     for k, v in rep.items():
         print(k, v)

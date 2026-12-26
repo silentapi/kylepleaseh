@@ -127,7 +127,8 @@ def main():
     lst = E.OUT / f"parts_{sub}.txt"
     lst.write_text("".join(f"file 'part_{sub}_{p}.mp4'\n" for p in range(4)))
     final = F.P / "previews" / kv.get("out", "huss_r7_preview.mp4")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", mx["master"], "-vf", f"ass={cap['ass']}:fontsdir={E.K.ROOT / 'assets' / 'fonts'}",
+    vf = [] if "--clean" in sys.argv else ["-vf", f"ass={cap['ass']}:fontsdir={E.K.ROOT / 'assets' / 'fonts'}"]  # --clean: no captions (reposts)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", mx["master"], *vf,
                     "-c:v", "libx264", "-preset", "medium", "-crf", kv.get("crf", "18"), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{end:.3f}", "-shortest", str(final)], check=True)
     print(final, mx["loudness"])
 

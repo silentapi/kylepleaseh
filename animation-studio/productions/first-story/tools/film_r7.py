@@ -274,7 +274,15 @@ def grade(a, warm=1.0, bloom=0.32):
     return a + 0.22 * (a * a * (3 - 2 * a) - a) + 0.015
 
 
+ENGINE = {"name": "cycles"}  # set by --engine=eevee (D-035)
+EEVEE = dict(use_raytracing=True, use_shadows=True, shadow_ray_count=2, shadow_step_count=8,
+             use_gtao=True, gtao_distance=0.6, use_volumetric_shadows=False)
+
+
 def profile(w, spp, exposure=0.0):
+    if ENGINE["name"] == "eevee":
+        return {"name": f"film{w}e{spp}", "engine": "EEVEE", "samples": spp, "width": w, "height": w * 16 // 9, "eevee": dict(EEVEE, **ENGINE.get("over", {})),
+                **LOOK, "exposure": LOOK["exposure"] + exposure + ENGINE.get("ev", 0.0)}
     return {"name": f"film{w}s{spp}", "engine": "CYCLES", "samples": spp, "width": w, "height": w * 16 // 9, "seed": 0, "denoise": True, **LOOK, "exposure": LOOK["exposure"] + exposure}
 
 
@@ -290,6 +298,10 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     cmd, ids = args[0], args[1:] or list(SHOTS)
     w, spp = int(kv.get("w", 540)), int(kv.get("spp", 24))
+    ENGINE["name"] = kv.get("engine", "cycles")
+    ENGINE["ev"] = float(kv.get("ev", 0.0))
+    if kv.get("eevee_fast"):  # lowest-cost EEVEE: no ray tracing, single shadow ray
+        ENGINE["over"] = dict(use_raytracing=False, shadow_ray_count=1, shadow_step_count=4, use_gtao=False)
     for sid in ids:
         s = SHOTS[sid]
         if cmd == "still":
