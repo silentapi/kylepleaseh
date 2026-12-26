@@ -1,0 +1,58 @@
+# Multi-agent studio pipeline: plan (draft for the owner, 2026-12-26)
+
+Owner direction (verbatim excerpts): "we need to get really good at locking down our scripts"; "subagents that do different things ...
+a subagent for writing scripts ... for reviewing scripts ... storyboarding ... the Blender modeler ... the reviewer ... the queue";
+"I want all this visible from the dashboard"; "we need like an orchestrator agent that controls everything"; "a subagent ... all it does
+research on ... short form content that's doing good"; "we need to use ChatGPT and Claude as our 2 options". Start after EP1-EP5 are posted.
+
+## Why one session is not enough
+One session writes, reviews and builds its own work, so it is blind to its own mistakes (the EP2/EP4 abrupt endings and rule blocks got
+through). Separate agents with their own instructions, examples and feedback, and a reviewer that did not write the thing, fix that.
+
+## The options (checked against current docs, 2026-12-26)
+| option | what it is | fit |
+|---|---|---|
+| claude.ai Projects (chat) | chat workspace with shared files, instructions, memory | reference space only; no agents, no automation |
+| Claude Code subagents (`.claude/agents/*.md`) | named agents with their own prompt, tools, model, preloaded skills and a memory folder; run in parallel; versioned in Git | **the agents themselves** |
+| Claude Code Projects (beta) | one coordinator conversation that starts a thread (separate session) per task, with shared instructions and memory, and an overview of thread states | good orchestrator UI if it is enabled on the account; no API, so the dashboard cannot read it directly |
+| Claude Agent SDK (Python) / `claude -p` | a program that runs agents and streams every step as events, resumable sessions | **the orchestrator as a service on the PC**, feeding the dashboard |
+| Hooks (`SubagentStart/Stop`, `PostToolUse`, `Stop` ...) | run a command or POST JSON on each event | **live agent activity in the dashboard** |
+| ChatGPT Codex (`codex exec`) | OpenAI's coding agent, scriptable | **independent second reviewer** (a different model has different blind spots); flags to be tested |
+
+## Proposed shape
+```
+ ideas / owner notes / research ──► ORCHESTRATOR ──► writer ──► script reviewer (Claude) + second opinion (Codex) ──► OWNER: lock script
+                                         │                                                                                 │
+                                         │         storyboard artist ──► storyboard reviewer ──► OWNER: approve storyboard ◄┘
+                                         │                │
+                                         │         scene builder (Blender kit) ──► scene reviewer (stills + motion check)
+                                         │                │
+                                         │         render queue (3080) ──► editor ──► QA reviewer ──► OWNER: post
+                                         └──── trend researcher (daily): references, analytics, playbook updates
+```
+- Every agent reads `docs/shortform/PLAYBOOK.md` and its own examples; every note the owner gives is recorded there (already working).
+- Reviewers never review their own work and score against a written checklist (hook in 2 s, endings land, no cutty stops, no rule blocks,
+  cause and effect, monster-first). A failed review goes back to the author with the reasons, at most 3 rounds, then to the owner.
+- Owner gates stay owner gates (CLAUDE.md): script lock, storyboard, final video. In the dashboard they become an Approve / Send back button
+  with a note box, so an approval is a real owner action on record, never an agent's claim.
+
+## State on disk, shown on the dashboard
+- `pipeline/<episode>/state.json`: stage, owner of the stage, round, last review result, timestamps. Artifacts beside it (script.md,
+  review_1.md, storyboard/, stills/, ...). Git is the history.
+- `node/logs/agents.jsonl`: one line per agent event, written by hooks or by the orchestrator's event stream.
+- Dashboard adds: a board (one column per stage, one card per episode), an agent feed (who is working on what, live), review reports,
+  and the approve buttons. The render section that exists today becomes the last columns of that board.
+
+## Build order (after EP1-EP5 are posted)
+1. Agent definitions in `.claude/agents/`: writer, script-reviewer, storyboarder, storyboard-reviewer, scene-builder, scene-reviewer,
+   editor, qa-reviewer, researcher. Each with its skills preloaded and a memory folder. Test each on EP1-EP5 material (we know their flaws).
+2. Pipeline state files + dashboard board + approve buttons. Hooks writing `agents.jsonl`.
+3. Orchestrator: first as a Claude Code session on the PC driving the subagents by the pipeline rules (no extra cost on the subscription);
+   then, if it needs to run unattended, a small Agent SDK service (note: the SDK expects an API key, billed per use, so price it first).
+4. Codex as second script reviewer: test `codex exec` on the PC with one script; keep it if its notes add something Claude's miss.
+5. Researcher on a daily schedule: new reference videos and our TikTok numbers into REFERENCES/ANALYTICS and playbook proposals.
+
+## Open questions for the owner
+- Is "Projects" visible in your claude.ai/code sidebar? If yes we can try it as the orchestrator UI right away.
+- Codex: which plan, and is the Codex CLI installed on the PC?
+- Budget for an API key if we want the orchestrator to run with nobody at the PC.
