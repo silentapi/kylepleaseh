@@ -201,3 +201,4 @@ SFX = [("riser", 0.0, -8), ("card_slam", wt("s02", 0) - 0.05, -5), ("growl_low",
        ("gasp_crowd", wt("s18", "up") - 0.1, -12), ("spin_up", wt("s18", "hundred"), -8), ("bell_midnight", wt("s19", "twelve") - 0.1, -3), ("suck_whoosh", wt("s19", "taken") - 0.15, -3),
        ("snap_back", wt("s19", "Rule"), -10), ("gurgle", Lt("s20") + 0.2, -10), ("stinger", wt("s20", "Ninety-eight") + 0.2, -6)]
 MUSIC_OFF = [(wt("s16", "Now") + 0.1, wt("s17", 0) + 0.6), (wt("s20", "Ninety-eight") + 0.1, END)]
+HOOK = ("WARNING", "THE MOST SCARED PERSON GETS TAKEN TONIGHT", Lt("s02"))

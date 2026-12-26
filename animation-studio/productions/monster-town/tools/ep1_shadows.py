@@ -280,6 +280,9 @@ MUSIC_OFF = [(wt("s22", "off") - 0.05, END)]
 CLEAN_END = True
 
 
+HOOK = ("WARNING", "YOUR SHADOW CAN LEAVE YOU", Lt("s02"))
+
+
 def overlay(img, s, i, t):
     """Sting: white eyes and a grin open in the dark."""
     if s.id != "s22b":

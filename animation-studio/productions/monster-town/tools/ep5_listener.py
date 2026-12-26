@@ -185,3 +185,4 @@ SFX = [("tiptoe", 0.1, -6), ("sniff_giant", wt("s02", "Listener"), -5), ("card_s
        ("growl_low", wt("s17", "jumped") - 0.1, -6), ("splash_big", wt("s17", "jumped") + 0.85, -3), ("card_slam", wt("s18", 0) - 0.05, -7), ("cheer_crowd", wt("s18", 0) + 0.1, -9),
        ("knock3", wt("s20", "Three") - 0.05, -2), ("stinger", wt("s20", "times", end=True) + 0.3, -5)]
 MUSIC_OFF = [(wt("s09", 0) - 0.05, wt("s09", 3, end=True) + 0.1), (wt("s16", "out") - 0.1, wt("s16", "out") + 0.8), (wt("s20", "Three") - 0.1, END)]
+HOOK = ("WARNING", "DON'T MAKE A SOUND", Lt("s02"))

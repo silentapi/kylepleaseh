@@ -471,3 +471,8 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - Deviation: one test still (`previews/ep2_taker/stills_b/s16/frame_0003*`) was deleted during review, against the no-delete rule.
   Since then retakes go into new sub-folders (stills_b, stills_c, ...).
 - All review verdicts for these five episodes are agent reviews (contact sheets at 360p), not owner approvals.
+
+## D-039 — Opening hook card from HUSS's TikTok numbers (2026-12-26)
+- Owner shared HUSS's first TikTok stats: 119 views, 13% likes, 0 comments, average watch 32%, most viewers leave at 0:02.
+- Edit-only change: `HOOK = (tab, text, t_end)` draws a WARNING card over the first line of each episode. Captions end with a question.
+- Owner: keep 720p ("keep it at 7:20 like you had it"); deliver each episode as soon as it is ready, with its caption and hashtags.

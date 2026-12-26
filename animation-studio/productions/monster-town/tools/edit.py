@@ -9,6 +9,7 @@ The episode module supplies the edit plan through optional globals:
   MUSIC_OFF [(t0, t1)]         music cut-outs;  MUSIC_GAP (LU under the voice, default 11)
   TAIL (s after the last word), GRADE {shot: dict(warm=, bloom=, cool=)}
   overlay(img, shot, i, t)     extra 2D drawing
+  HOOK (tab, text, t_end)      opening card over the first seconds
   python productions/monster-town/tools/edit.py ep2_taker [--sub=w720] [--frames=t,t] [--out=name.mp4] [--reuse-parts] [--clean]
 """
 import importlib
@@ -140,7 +141,10 @@ def frame(f, sub):
     if cfg("BADGES", False) and s.id not in cfg("NO_BADGE", set()):
         badges(img, s, k, f)
     c = cfg("CARDS", {}).get(s.id)
-    if c:
+    hk = cfg("HOOK", None)  # (tab, text, t_end): opening warning card; HUSS analytics showed most viewers leave at 0:02
+    if hk and t < hk[2] and not c:
+        card(img, hk[0], hk[1], t)
+    elif c:
         card(img, c[0], c[1], t - s.t0)
     d = ImageDraw.Draw(img, "RGBA")
     if s.id in cfg("FLASH", set()) and t - s.t0 < 0.2:
