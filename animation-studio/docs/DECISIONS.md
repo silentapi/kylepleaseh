@@ -503,3 +503,11 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   this session for the edit (next step).
 - Permission prompts: allow rules in the project's `.claude/settings.local.json` and then in the user settings did not stop prompts for this
   cloud session; switching this session to Auto mode did.
+
+## D-042 — All rendering moved to the owner's RTX 3080 (2026-12-26)
+- Owner: "start using the 3080 for everything ... make sure this is a stable setup ... keep track of whatever goes wrong".
+- Cloud renders stopped (queue, auto-edit and EP1 waiter). EP2 frames rendered in the cloud stay here; the PC renders all five from scratch
+  (about 5,800 frames at about 1 s each), because moving PNG frames between the two copies has no good channel.
+- Voice tracks: `read.wav` stays git-ignored; lossless `read.flac` (about 9 MB for all five) is committed so the PC can build the mix.
+- `edit.py`: `ffpath()` escapes Windows drive colons in ffmpeg filter arguments. Node scripts: `scripts/gpu_node/setup.ps1`, `render_all.ps1`.
+- Runbook with every problem hit so far and its fix: `docs/GPU_NODE.md`.

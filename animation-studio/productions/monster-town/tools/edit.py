@@ -156,6 +156,11 @@ def frame(f, sub):
 
 
 # ------------------------------------------------------------------------------------------------- audio
+def ffpath(p):
+    """A path inside an ffmpeg filter argument: forward slashes, and the drive colon escaped (Windows render node, D-042)."""
+    return str(p).replace("\\", "/").replace(":", "\\:")
+
+
 def ff(*a, **k):
     return subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, a)], check=True, capture_output=True, **k)
 
@@ -268,7 +273,7 @@ def main():
     lst = out_dir / f"parts_{sub}.txt"
     lst.write_text("".join(f"file 'part_{sub}_{p}.mp4'\n" for p in range(4)))
     final = K.P / "previews" / kv.get("out", f"{K.EP['id']}.mp4")
-    vf = [] if "--clean" in sys.argv else ["-vf", f"ass={cap['ass']}:fontsdir={K.ROOT / 'assets' / 'fonts'}"]
+    vf = [] if "--clean" in sys.argv else ["-vf", f"ass={ffpath(cap['ass'])}:fontsdir={ffpath(K.ROOT / 'assets' / 'fonts')}"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", mx["master"], *vf, "-c:v", "libx264", "-preset", "medium",
                     "-crf", kv.get("crf", "18"), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{end:.3f}", "-shortest", str(final)], check=True)
     json.dump(mx, open(out_dir / "mix_report.json", "w"), indent=1)

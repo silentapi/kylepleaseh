@@ -1,0 +1,57 @@
+# GPU render node runbook (owner's PC "Quartz", RTX 3080)
+
+How we render Monster Town episodes on the owner's own GPU instead of the cloud CPU. Decisions: D-040, D-041, D-042.
+Owner rule: **everything stays inside `D:\Development\studio`** (deps, venv, temp, logs, renders).
+
+## Speed (measured 2026-12-26, EP2 s04, 720x1280, 6 samples)
+| where | seconds per frame |
+|---|---|
+| RTX 3080, OptiX | about 1.0 (first frame about 4 s: warm-up) |
+| Ryzen 5 3600 (same PC, CPU) | about 6 |
+| cloud container (CPU) | about 20 per process, about 10 effective with two |
+
+## Layout on the PC
+```
+D:\Development\studio\                 git checkout of this repo (branch gpu-node, from a reviewed commit)
+  animation-studio\...                 the project
+  node\deps\blender-4.5.17-windows-x64 portable Blender
+  node\deps\ffmpeg-*\bin               portable ffmpeg (libass for captions)
+  node\venv                            Python env (pip install -e animation-studio)
+  node\tmp, node\pipcache              temp and pip cache (kept inside the folder)
+  node\logs\render_all.log             one line per step with times; <ep>.render.log, <ep>.edit.log
+```
+`node\` is in `.git\info\exclude`.
+
+## Connect (from a cloud Claude Code session)
+1. On the PC, the Claude desktop app is running and Settings > Claude Code > Remote Control is on.
+2. In the cloud session: `list_computer_folders`, then `request_computer_folder` for `studio` on Quartz; the owner approves.
+3. Set the cloud chat to **Auto** mode (mode dropdown by the message box). Without it, every command asks the owner.
+4. Restarting the desktop app drops the connection: request the folder again.
+
+## Set up (once; re-running is safe)
+`powershell -NoProfile -ExecutionPolicy Bypass -File D:\Development\studio\animation-studio\scripts\gpu_node\setup.ps1`
+
+## Render
+Voice tracks: `audio\<ep>\read.wav` is git-ignored; `read.flac` (lossless) is committed and `render_all.ps1` decodes it.
+Start detached (the PC's Claude Code allows no background commands, and foreground calls time out at 10 min):
+```
+Start-Process powershell -WindowStyle Hidden -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',
+  'D:\Development\studio\animation-studio\scripts\gpu_node\render_all.ps1','ep2_taker','ep4_swapper','ep5_listener','ep3_looker','ep1_shadows'
+```
+It runs `rqueue.py` (two render processes share the GPU; finished shots on disk are skipped) and then `edit.py` for each episode.
+Finished videos: `animation-studio\productions\monster-town\previews\<ep>.mp4` on the PC. Watch `node\logs\render_all.log`.
+
+## Problems we hit and the fixes
+| problem | symptom | fix |
+|---|---|---|
+| Remote Control folder not offered | `list_computer_folders` empty or "not_available" | owner accepted the session's attached files (trust card), then the folder appeared |
+| Permission prompt on every command | owner clicking Allow constantly | allow rules in `.claude\settings.local.json` and in user settings did not help for cloud sessions; **Auto mode in the cloud chat did** |
+| Cloud session cannot edit the PC's Claude settings | write refused | only the owner can, on the PC |
+| WSL not installed | `wsl --status` | not needed: the pipeline was made Windows-safe instead (D-041) |
+| `fcntl` / `resource` missing on Windows | import error | `studio/lock.py` uses msvcrt; worker reports CPU stats as 0 |
+| `os.kill(pid, 0)` on Windows | would **terminate** the process | lock uses OpenProcess/GetExitCodeProcess on Windows |
+| GPU idle, CPU at 100%, same speed as CPU | GPU load about 5% | `render_job.py` calls `read_factory_settings()`, which resets preferences; `gpu_setup.py` re-applies OptiX before every frame (`frame_change_pre`) |
+| Editing `render_job.py` | would invalidate every finished frame (it is in the scene hash) | GPU code lives in `gpu_setup.py`, loaded by the worker only when `STUDIO_CYCLES_DEVICE` is set |
+| Re-test rendered 0 frames | frames already on disk are skipped | use a new `--sub` folder for tests |
+| `D:` in ffmpeg filter paths | caption burn-in fails | `edit.py` `ffpath()` escapes the drive colon |
+| Wrote a file outside the studio folder | owner rule broken | moved it in; all scripts derive paths from the studio folder |
