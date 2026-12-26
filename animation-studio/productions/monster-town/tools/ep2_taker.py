@@ -18,13 +18,19 @@ PIP, GMA, MAY, DOT = 99, 2, 1, 12
 GRATE = (0.55, 1.15, 0.025)
 
 # ======================================================================================== the rules
+# s01 (D-040): frame 0 shows the premise. Pip's fear number climbs while red eyes watch him from the drain behind.
+DR1 = (0.7, 1.75, 0.025)
 s = night(S("s01", ST, sky="spooky", fg=True), lamp=(-2.4, 1.9, 0))
-crowd(s, [(-1.9, 1.2, 25), (2.1, 1.3, -25)], eyes="look_left", mouth="flat", badge=True, counts=[7, 15])
-s.actor("grandma", x=-0.75, y=1.6, yaw=12, eyes="happy", mouth="smile", count=GMA)
-s.actor("bigsby", x=0.95, y=1.7, yaw=-12, eyes="open", mouth="smirk", over=TOP, count=MAY)
-p = s.actor("pip", x=0.05, y=0.75, eyes="wide", brows="sad", mouth="nervous", count=PIP, lp=8, rp=8)
-shiver(p, 0, s.n, 0.7)
-s.cam(0, (0.3, -7.5, 3.2), (0, 2.0, 1.6), 30).cam(s.n, (0.1, -4.6, 2.0), (0, 1.4, 1.55), 30)
+s.prop("drain", loc=DR1, glow=34)
+t = s.actor("taker", x=DR1[0], y=DR1[1] + 0.1, z=-1.45, yaw=-20, count=0, badge=False, eyes="open", np=14, **ik("l", 0.42, -0.35, 1.2, 30), **ik("r", -0.42, -0.35, 1.2, 30), hl="open", hr="open")
+t.key(s.n, z=-0.95, np=6, e="io")
+s.light("takerrim", "AREA", (DR1[0] + 1.3, DR1[1] + 1.2, 1.6), 260, "#ff4a4a", size=1.2, target=(DR1[0], DR1[1], 1.2))
+s.actor("grandma", x=-1.55, y=2.2, yaw=20, eyes="happy", mouth="smile", count=GMA)
+p = s.actor("pip", x=-0.3, y=0.8, yaw=-8, eyes="wide", brows="sad", mouth="nervous", count=PIP, lp=8, rp=8)
+shiver(p, 0, s.n, 0.9)
+k = s.w("s01", "scared")
+p.hit(k - 6, k + 2, yaw=35, ny=40, eyes="look_right", mouth="gasp", e="out")
+s.cam(0, (-0.5, -3.2, 1.05), (0.25, 1.4, 1.05), 28).cam(s.n, (-0.45, -2.5, 1.0), (0.2, 1.4, 1.05), 28)
 
 s = night(S("s02", ST, sky="spooky"), moon=False, key=0.5)
 s.prop("drain", loc=GRATE, glow=28)
@@ -186,7 +192,7 @@ s.cam(0, (0.1, -2.6, 2.0), (0, 0.9, 1.6), 30).cam(s.n, (0.05, -2.1, 1.9), (0, 0.
 
 # ======================================================================================== edit plan
 BADGES = True
-COUNTS = {"s13": {"pip": [(wt("s13", "shaking"), 100, 6)]}, "s16": {"pip": [(wt("s16", "closed"), 100, 0)]},
+COUNTS = {"s01": {"pip": [(0.0, 23, 0), (wt("s01", "scared") - 0.25, 99, 16)]}, "s13": {"pip": [(wt("s13", "shaking"), 100, 6)]}, "s16": {"pip": [(wt("s16", "closed"), 100, 0)]},
           "s18": {"taker": [(wt("s18", "hundred"), 100, 5), (wt("s18", "thousand"), 1000, 5), (wt("s18", "million"), 1000000, 7)]},
           "s19b": {"taker": [(0, 1000000, 0)]},
           "s20": {"taker": [(wt("s20", "Ninety-eight"), 98, 0)]}}
