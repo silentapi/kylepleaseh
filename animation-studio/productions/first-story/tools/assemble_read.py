@@ -22,7 +22,8 @@ def main(out, picks, lines="audio/script_r4_1_lines.json"):
         x, words = speed(x, words, 1.15, keep_pitch=False)
         x, words = speed(x, words, 1.3, keep_pitch=True)
         x, words = tighten(x, words, max_gap_s=0.45, lead_s=0.0, tail_s=0.03)
-        timeline.append({"shot": shot, "speaker": sp, "take": key, "start_s": round(t / 48000, 3), "dur_s": round(len(x) / 48000, 3)})
+        timeline.append({"shot": shot, "speaker": sp, "take": key, "start_s": round(t / 48000, 3), "dur_s": round(len(x) / 48000, 3),
+                         "words": [[w, round((t + a) / 48000, 3), round((t + b) / 48000, 3)] for w, a, b in words]})
         segs += [x, np.zeros(int(GAP_S * 48000), dtype=x.dtype)]
         t += len(x) + int(GAP_S * 48000)
     y = np.concatenate(segs[:-1])

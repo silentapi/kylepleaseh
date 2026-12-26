@@ -1,0 +1,652 @@
+{
+ "order": [
+  "s01_town",
+  "s02_fart",
+  "s03_huge",
+  "s04_fish",
+  "s05_hall",
+  "s06_mayor",
+  "s07_rule",
+  "s07_banish",
+  "s08_cal",
+  "s09_clench",
+  "s10_dot",
+  "s11_broken",
+  "s12_grandma",
+  "s13_notime",
+  "s14_train",
+  "s15_beans",
+  "s17_tight",
+  "s19_night",
+  "s19_paint",
+  "s19_why",
+  "s21_crowd",
+  "s21_baker",
+  "s22_ten",
+  "s23_push",
+  "s24_count",
+  "s26_yell",
+  "s27_no",
+  "s28_dot",
+  "s29_grab",
+  "s30_wet",
+  "s31_gasp",
+  "s32_turn",
+  "s33_relax",
+  "s34_blast",
+  "s35_number",
+  "s36_rules",
+  "s36_train",
+  "s37_dot"
+ ],
+ "requests": [
+  {
+   "index": 0,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "98dcf4db-8c8b-4f98-b5d6-360423e56051",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: A busy sunny suburban street receding into the distance, colourful houses on both sides, neighbours standing along the sidewalk, blue sky with puffy clouds."
+   }
+  },
+  {
+   "index": 1,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "bfc1e0a9-43c7-4cc6-9699-50d9334b2f57",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: A woman on a sunny street with a relieved, satisfied face; a small green cartoon fart puff floats behind her."
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "ba4fe6ea-b519-486f-8908-f79affccd02e",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Three proud, smug neighbours standing shoulder to shoulder on a sunny suburban street, chests puffed out."
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "ae64ebc1-b7f7-4823-a40a-c9a365795779",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Inside a cozy living room. The boy stares flatly at a round glass goldfish bowl with a smug orange goldfish, on a pink stand."
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "4d31cb25-3721-426e-9909-63c0eda3beac",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: A grand, gaudy town hall with white columns, a shiny gold dome, red carpet and gold flags, on a sunny town square."
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "75c0bda7-0370-4af1-808c-05ac26a0802d",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Low hero angle on the smug mayor in a green suit and gold bowtie, wearing a very tall black top hat with '1,000,000' painted in gold on the front. Gold confetti and sparkles in the air."
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "9a2ad6b7-5d75-495a-8f8a-746f47078421",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: The stern mayor in his tall black top hat points at a big official wooden notice sign."
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "17d90c29-eeca-4f41-bd72-1a7b73231ac1",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Seen from behind, a lonely kid carrying a small brown suitcase trudges out of town past a 'TOWN LIMIT' sign, the road leading off into empty hills, grey rain cloud overhead."
+   }
+  },
+  {
+   "index": 8,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "f70ae5dc-f27b-490a-9ca6-54ec55f0b54c",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: The boy's bedroom with posters and a bed. He looks nervously at a wall calendar with Saturday circled in red."
+   }
+  },
+  {
+   "index": 9,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "b36c65c3-bd5b-4835-8c96-2356094600d7",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: In his bedroom the boy clenches and strains, fists balled, face scrunched, cheeks red, big sweat drops flying."
+   }
+  },
+  {
+   "index": 10,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "0632d1c4-3225-43a1-b72e-a9e60fd5aabb",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: In the living room, his big sister lounges in front of a red couch, scrolling her phone with a bored deadpan face, not looking up."
+   }
+  },
+  {
+   "index": 11,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "2e4ff88c-7ee3-4806-92a0-b53634934296",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: The sister points straight at the camera, teasing smirk, mouth open mid-sentence, in the living room."
+   }
+  },
+  {
+   "index": 12,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "8fd4b05f-d440-4c42-90a8-d9dade6b7f64",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Grandma in her cozy flowery living room holds a cup of tea, giving a calm, wise, knowing smile, warm lamp light."
+   }
+  },
+  {
+   "index": 13,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "6271309e-a5b7-4b0e-83ab-7bbef1c8d1cc",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: In his bedroom the boy holds up a ringing red alarm clock, panicking, eyes wide."
+   }
+  },
+  {
+   "index": 14,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "497cda7e-9e10-49b6-af79-802006333a89",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Sunrise training montage on the front lawn: the boy wears a red sweatband and does fierce jumping jacks, orange sunrise sky, determined face."
+   }
+  },
+  {
+   "index": 15,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "565d8cf2-43eb-4c33-94fa-03e966d6217e",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: At the kitchen table the boy, in a red sweatband, shovels baked beans into his mouth straight from a big can, a bowl of beans in front of him."
+   }
+  },
+  {
+   "index": 16,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "d0434b47-fcb8-4430-a708-7665f20f16e6",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: On the front lawn the boy, in a red sweatband, crouches and strains as hard as he can, face bright red, veins popping, sweat flying, nothing happening."
+   }
+  },
+  {
+   "index": 17,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "02fa05f2-5bd5-4fb5-ad74-267fb02a7bef",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Night on a quiet street. The boy in a red sweatband jogs past the brightly lit window of a big house; inside the warm room the mayor stands with his back half turned."
+   }
+  },
+  {
+   "index": 18,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "fb57d683-e4b4-42d4-af05-d296b9eef82e",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Seen through a window at night: inside a warm lamp-lit room, the mayor in his green suit holds a small paintbrush and secretly paints the gold '1,000,000' onto the front of his tall black top hat, sneaky face, a can of gold paint nearby."
+   }
+  },
+  {
+   "index": 19,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "83be5656-87e1-44b3-8032-53dc672398b5",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Night close-up of the boy's face, one eyebrow raised, deeply suspicious squint, warm window light on one side of his face, dark blue night behind."
+   }
+  },
+  {
+   "index": 20,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "364da0c0-22ec-4007-9ff9-5de3c088315e",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: High wide shot of the packed town square: the whole town crowds in front of a pink stage with a yellow 'BANISHING DAY' banner, bunting, balloons and food stalls, the mayor in his tall hat on stage."
+   }
+  },
+  {
+   "index": 21,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "785c420a-c517-4f39-982c-b72f1fca22c0",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: At the festival, a cheerful baker in a white chef hat sells popcorn from a red-and-white striped popcorn cart, holding up a striped bag of popcorn, bunting and balloons behind him."
+   }
+  },
+  {
+   "index": 22,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "29f192f4-d6ee-4b25-8b7f-68a6f224a4af",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Low worm's-eye angle up at the mayor on the pink stage, pointing down at the camera with a mean grin, tall black top hat, yellow banner and blue sky behind him."
+   }
+  },
+  {
+   "index": 23,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "3ac49bad-42a4-46a3-96ca-ae11f9b2c439",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Extreme close-up of the boy straining with all his might, face bright red, his red glasses completely fogged up white, sweat drops, festival crowd blurred behind."
+   }
+  },
+  {
+   "index": 24,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "382948a7-8b04-48e6-b2db-40b8b4fe26d1",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: The mayor on stage shouts a countdown, holding three fingers up high, gloating, tall black top hat, festival behind."
+   }
+  },
+  {
+   "index": 25,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "e9a615c6-b829-4698-9e67-c14c1e5b5271",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: The boy yells at the top of his lungs and points up toward the stage, mouth wide open, festival crowd behind."
+   }
+  },
+  {
+   "index": 26,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1c337df7-acc3-4578-b2f6-9aad2d375d7b",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: The panicked mayor clutches his tall black top hat down onto his head with both hands, shouting 'No!', sweating."
+   }
+  },
+  {
+   "index": 27,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "52dfd94c-91a8-426c-bd56-0c022e73d2f3",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: The sister cracks her knuckles with a fierce, determined glare, heroic low angle, festival crowd behind her."
+   }
+  },
+  {
+   "index": 28,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "de5d31d4-5c1b-46e0-ae1d-d840fd479b3b",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: On the stage the sister leaps up beside the shocked mayor, her hand reaching for his tall black top hat."
+   }
+  },
+  {
+   "index": 29,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "e16df6ac-e003-4253-97c4-638fc9d4324b",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Close on the tall black top hat in the sister's hands: the gold '1,000,000' paint is still wet, dripping and smearing onto her fingers."
+   }
+  },
+  {
+   "index": 30,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "9200d295-9ecb-4f52-b84a-aad52bfdf4d2",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: The festival crowd gasps in shock, mouths wide open, hands on cheeks, staring toward the stage."
+   }
+  },
+  {
+   "index": 31,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "ca6c49ca-31ee-4a1d-a3a1-9b4f4766ecf2",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Over the bald mayor's shoulder: the angry crowd, led by the sister, all point at him, furious faces."
+   }
+  },
+  {
+   "index": 32,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "a7c38836-9ff3-4d90-bb16-2a3eeb49e947",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: The boy alone at the edge of the crowd, eyes closed, a calm peaceful smile, shoulders dropped, a warm golden sunbeam on him, everyone in the blurred background looking away."
+   }
+  },
+  {
+   "index": 33,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "80a07921-18be-481d-86cd-48c93bd6fc0d",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: The town square at the festival: the boy stands calmly in the middle, eyes closed; behind him Grandma and the bald mayor turn to look, crowd behind."
+   }
+  },
+  {
+   "index": 34,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "3423c9c1-239d-4529-b867-75ff95abbe78",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: Low angle: the boy looks straight up in amazement, glasses askew, hair smoking, green haze drifting, confetti falling, blue sky."
+   }
+  },
+  {
+   "index": 35,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "45de0b6a-3634-4aa0-a248-971ed0d308b4",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: The boy now wears the tall black top hat and stands on the stage like the boss, pointing down at the nervous bald mayor below him."
+   }
+  },
+  {
+   "index": 36,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "cda14ece-8bbe-436e-a604-2485f4d84fb0",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: On the front lawn the bald mayor, now wearing a red sweatband, crouches and strains with a bright red face, sweat flying; a coach's whistle lies on the grass."
+   }
+  },
+  {
+   "index": 37,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "use_case": "edit",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "3ba9cd08-4bc0-4824-b184-fd22e8089b46",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Re-render this exact frame as a polished high-end 3D animated short with blocky Roblox-like R6 toy-avatar characters. Keep the same composition, camera angle, characters, poses, clothing colours, hair and hats; do not add glasses to anyone who has none. Keep the characters blocky with rounded-cylinder heads and simple printed toy faces. Upgrade the rendering: glossy plastic with bevels, soft global illumination, ambient occlusion, gentle bloom, bright saturated colours, rich detailed set dressing, depth of field, vivid blue sky when outdoors. No floating numbers, badges, captions or new text; keep existing sign text exactly. Scene: On the front lawn the sister glances up from her phone with a flat, deadpan, unimpressed face, mid-sentence."
+   }
+  }
+ ]
+}

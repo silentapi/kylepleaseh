@@ -335,3 +335,19 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   expressive faces, and visual punchlines. Their script structure matches ours (premise, "you see", named neighbours,
   grandma twist, callback). Two candidate paths: (A) hybrid Blender→AI re-render (+ a few AI motion clips), costs credits;
   (B) rebuild our Blender shot grammar toward v6/v7 (close-ups, per-beat sets/props, expressive faces), free but more work.
+
+## D-028 — Hybrid production of the rev 6 preview (2026-12-26)
+- Owner, after the D-027 tests: "do whatever you need to do to make this video". Read as: approval to spend the
+  remaining Higgsfield credits on the hybrid plan (D-020 budget) and to build the full preview. It is NOT a storyboard
+  or preview approval: the preview goes to the owner as the combined storyboard+preview review; no final until approved.
+- Pipeline: `tools/hybrid_r6.py` = 40 shot blockouts in Blender (staging, cast, camera, per-beat sets as rough boxes,
+  badge anchors projected from the rig) -> Seedream 5.5 image edit of each blockout ("re-render, keep composition") ->
+  `tools/edit_r6.py` = cut list keyed to word timings of the r6 read (assemble_read now writes per-word times), Ken
+  Burns / punch-in / shake on stills, 5 AI motion clips (Grok Imagine Video 1.5 Lite 720p 3 s: huss hook, mayor painting,
+  hat grab, blast; plus the 480p reveal test), our badges (count tick, count roll, reveal pop), countdown, day cards,
+  huss puffs, confetti, flashes, word captions (ASS), bouncy music bed (cut for the relax beat), synth SFX.
+- Spend: 56 credits this step (38 stills + 6 corrective retakes + 4 clips x 3). Balance 36.23. Retakes fixed AI drift
+  (added glasses on mayor/Dot, an invented extra character, a doubled head, wrong shirt/"BAN" text). Rejects kept in
+  `previews/hybrid_r6/ai_rejects/`.
+- Known limitations: AI stills drift a little between shots (Pip's shirt shade, Dot's hair/headphones), occasional
+  gibberish background signage, AI clips are 3 s and carry no badges, reveal clip is 480p; captions/badges are ours.
