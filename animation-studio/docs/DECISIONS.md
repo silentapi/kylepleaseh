@@ -368,3 +368,20 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - Story logic change in picture only: Pip's early "huss" attempts show steam and sweat, never green clouds, because his
   number must stay zero until the payoff. Words and audio are unchanged.
 - Open: preview needs owner approval (combined storyboard + preview gate). No final render before that.
+
+## D-030 — Music, and Dot's teasing must read as sibling teasing (2026-12-26)
+- Owner, on the r7 preview: movement and jokes "a lot better"; "your butt is broken" "doesn't really make sense at the end or when
+  she says it"; "the biggest issue is the lack of any music… give me a few tracks… and then send me the audio with the music
+  mixed in and I'll tell you how I like it before we do any rendering". The preview is therefore **not approved** as is.
+- **Cause of the missing music.** The bed existed but its stem measured -49.7 LUFS against -17.6 for the voice (32 LU under): inaudible.
+- **Reference music** (Demucs stems of 6 reference videos, first 60 s): four of six use a soft plucked/bell eighth-note melody, minor key,
+  a repeating loop (6.4-8.9 s, about 108-149 BPM), nearly no drums or bass; one is a driving full arrangement; one is sparse.
+  Music sits 10-18 LU under the voice and runs at a steady level.
+- **Options.** Four original 40 s instrumentals, Higgsfield `elevenlabs_music_v2` (authorised by D-020), in `audio/music_r7/`:
+  1 story bells (110 BPM), 2 sneaky pizzicato (120), 3 music box + beat (130), 4 showdown (132).
+  `tools/music_r7.py` loops them on bar lines under the existing voice + SFX stems, about 11 LU under the voice, silent on
+  "Still zero", "No!" and while Pip relaxes. Masters -14 LUFS, true peak -1.5 dB. Checked by measurement and speech recognition, not by ear.
+- **Proposed lines (rev 6.1, not approved, not recorded):** Pip "My big sister Dot teases me about it." / Dot "Your butt is broken." /
+  Grandma line unchanged / Dot, in her own voice, "I may tease him, but nobody banishes my brother!" / last line, Dot to the mayor,
+  "Have you tried relaxing?" (calls back Grandma's advice). Needs owner approval of the words and of a paid voice batch (max 300 credits).
+- Picture impact once approved: s28_dot (lip sync) and s37_dot (new last line), plus any retimed shots.
