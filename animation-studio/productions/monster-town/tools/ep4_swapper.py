@@ -233,4 +233,4 @@ SFX = [("bell_ding", wt("s01", "bell"), -6), ("ghost_whoosh", wt("s01", "Swapper
        ("gurgle", Lt("s17") + 0.3, -9), ("card_slam", wt("s17", 0) - 0.05, -7), ("bell_clunk", wt("s18", "knitting", end=True), -4),
        ("ringtone_ding", wt("s21", "ringtone", end=True) + 0.05, -6), ("ringtone_ding", wt("s21", "ringtone", end=True) + 0.55, -6), ("stinger", wt("s21", "ringtone", end=True) + 0.3, -5)]
 MUSIC_OFF = [(wt("s16", 0) - 0.05, wt("s16", 0) + 0.6), (wt("s21", "ringtone", end=True), END)]
-COLD_OPEN = (Lt("s12"), wt("s12", "thing", end=True) + 0.4)  # flash-forward hook (D-039)
+# COLD_OPEN = (Lt("s12"), wt("s12", "thing", end=True) + 0.4)  # flash-forward hook: off, owner rejected it (D-039)

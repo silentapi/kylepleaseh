@@ -280,7 +280,7 @@ MUSIC_OFF = [(wt("s22", "off") - 0.05, END)]
 CLEAN_END = True
 
 
-COLD_OPEN = (Lt("s15"), Lt("s16"))  # flash-forward hook (D-039)
+# COLD_OPEN = (Lt("s15"), Lt("s16"))  # flash-forward hook: off, owner rejected it (D-039)
 
 
 def overlay(img, s, i, t):

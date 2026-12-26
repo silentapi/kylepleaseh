@@ -198,4 +198,4 @@ SFX = [("wind_eerie", 0.0, -14), ("rumble_sky", wt("s02", "Looker") - 0.2, -4), 
        ("whoosh_dark", wt("s18", "And") - 0.05, -6), ("cheer_crowd", wt("s19", "staring") - 0.3, -12), ("pigeon_flutter", wt("s21", "landed") - 0.3, -5),
        ("rumble_sky", wt("s21", "mirror", end=True) + 0.2, -3), ("stinger", wt("s21", "mirror", end=True) + 0.45, -5)]
 MUSIC_OFF = [(wt("s11", 0) - 0.05, wt("s12", "back", end=True)), (wt("s21", "mirror", end=True) + 0.1, END)]
-COLD_OPEN = (Lt("s11"), wt("s12", "back", end=True) + 0.4)  # flash-forward hook (D-039)
+# COLD_OPEN = (Lt("s11"), wt("s12", "back", end=True) + 0.4)  # flash-forward hook: off, owner rejected it (D-039)
