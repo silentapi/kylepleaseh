@@ -491,3 +491,15 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - `STUDIO_CYCLES_DEVICE=OPTIX` loads `studio/blender/gpu_setup.py` before `render_job.py` (worker hook). Kept out of render_job.py and
   CODE_DEPS so the scene hash, and so every finished frame, stays valid. (A first edit to render_job.py was reverted within minutes;
   no shot restarted because of it.) Setup: `scripts/setup_gpu_node.sh`; timing test: `scripts/gpu_test.sh`. Not yet run on a GPU.
+
+## D-041 — GPU render node measured: RTX 3080 about 1 s per frame (2026-12-26)
+- Owner's Windows PC "Quartz" (RTX 3080, Ryzen 5 3600) attached to this session through Remote Control, folder `D:\Development\studio`
+  (owner: keep everything inside that folder). Runs natively on Windows (no WSL): portable Blender 4.5.17 and a venv under `node\`.
+- Bug found and fixed: `render_job.py` calls `read_factory_settings()`, which also resets preferences, so the GPU choice was lost and
+  Cycles silently rendered on the CPU (GPU load stayed at about 5%). `gpu_setup.py` now re-applies the device in a `frame_change_pre` handler.
+- Measured, EP2 s04, 720x1280, 6 samples, same frames: 3080 (OptiX) about 1.0 s per frame (first frame 4 s incl. warm-up); Ryzen CPU
+  about 6 s; this cloud container about 20 s per process (about 10 s effective with two). GPU and CPU frames look the same.
+- Implication: an episode (about 1,150 frames) in about 20-25 min on the PC instead of about 4 h here. Frames still need a way back to
+  this session for the edit (next step).
+- Permission prompts: allow rules in the project's `.claude/settings.local.json` and then in the user settings did not stop prompts for this
+  cloud session; switching this session to Auto mode did.

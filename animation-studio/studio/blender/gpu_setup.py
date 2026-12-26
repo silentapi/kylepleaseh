@@ -24,10 +24,15 @@ def _enable():
 @bpy.app.handlers.persistent
 def _to_gpu(scene, *_):
     if scene.render.engine == "CYCLES":
+        # render_job.py calls read_factory_settings(), which also resets preferences: re-apply the device choice.
+        cp = bpy.context.preferences.addons["cycles"].preferences
+        if cp.compute_device_type != DEV or not any(d.use and d.type == DEV for d in cp.devices):
+            _enable()
         scene.cycles.device = "GPU"
 
 
 if DEV:
     _enable()
+    bpy.app.handlers.frame_change_pre.append(_to_gpu)  # render_job calls frame_set() before each render: early enough
     bpy.app.handlers.render_init.append(_to_gpu)
     bpy.app.handlers.render_pre.append(_to_gpu)
