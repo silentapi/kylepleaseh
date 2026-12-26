@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monster Town · render node</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<style>
+@font-face{font-family:Show;src:url(/font/LuckiestGuy-Regular.ttf) format("truetype");font-display:swap}
+:root{
+ --ground:#100d17;--panel:#1a1624;--raise:#231e31;--line:#2f2942;--text:#efeaf7;--soft:#b3abc6;--muted:#8a82a0;
+ --night:#7c5cff;--night-soft:#2a2150;--ok:#4fd18b;--ok-soft:#163a28;--warn:#f2b84b;--warn-soft:#3d2f12;--bad:#ff6f6f;--bad-soft:#431b1f;
+ --ease-out:cubic-bezier(.23,1,.32,1);--r:12px;
+ --ep2:#ff5a5a;--ep4:#a98bff;--ep5:#4fc3f7;--ep3:#ffcf4d;--ep1:#6ee7a8;
+}
+*{box-sizing:border-box}
+html{background:var(--ground)}
+body{margin:0;color:var(--text);font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+::selection{background:var(--night);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+:focus-visible{outline:2px solid var(--night);outline-offset:2px;border-radius:6px}
+h1,h2,h3{margin:0;font-weight:400}
+.show{font-family:Show,"Segoe UI",sans-serif;letter-spacing:.01em}
+.muted{color:var(--muted)} .soft{color:var(--soft)} .small{font-size:12px}
+button,.btn{appearance:none;border:1px solid var(--line);background:var(--raise);color:var(--text);font:600 13px/1 inherit;font-family:inherit;
+ padding:9px 14px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;
+ transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease}
+button:hover,.btn:hover{background:#2d2740;border-color:#40385a}
+button:active,.btn:active{transform:scale(.97)}
+button.primary{background:var(--night);border-color:var(--night);color:#fff}
+button.primary:hover{background:#8a6dff}
+svg.i{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* shell */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-top{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:21px;line-height:1}
+.brand span{color:var(--night)}
+.conn{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.conn.lost .dot{background:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 25%,transparent)} .conn.lost{color:var(--bad)}
+.meters{margin-left:auto;display:flex;gap:16px}
+.meter{min-width:132px} .meter .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.meter .v{font-weight:600} .meter .track{height:4px;border-radius:2px;background:var(--line);margin-top:4px;overflow:hidden}
+.meter .track i{display:block;height:100%;background:var(--night);transition:width 600ms var(--ease-out)}
+main{max-width:1320px;margin:0 auto;padding:22px 24px 48px;display:flex;flex-direction:column;gap:26px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.label{font-size:12px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+
+/* the run: one reel, one segment per episode */
+.run{padding:18px 20px}
+.run-line{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.run-line .big{font-size:30px;font-weight:700;line-height:1}
+.run-line .sum{color:var(--soft)}
+.run-line .end{margin-left:auto;text-align:right}
+.run-line .end b{font-size:18px}
+.reel{display:flex;gap:4px;height:34px}
+.seg{position:relative;border-radius:7px;background:var(--raise);overflow:hidden;min-width:44px;cursor:pointer;border:0;padding:0}
+.seg .fill{position:absolute;inset:0 auto 0 0;background:var(--c);opacity:.85;transition:width 800ms var(--ease-out)}
+.seg .name{position:relative;z-index:1;display:block;line-height:34px;padding:0 10px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;text-shadow:0 1px 2px #0009}
+.seg.rendering{box-shadow:0 0 0 2px var(--c)}
+.reel-legend{display:flex;gap:4px;margin-top:6px}
+.reel-legend span{font-size:11px;color:var(--muted);min-width:44px;padding-left:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* post + now */
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+.post,.now{padding:18px 20px;display:flex;gap:18px}
+.phone{flex:none;width:200px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#07060a;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:12px;padding:0}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0;flex:1}
+.side h2{font-size:26px;line-height:1.05}
+.epno{font-size:12px;font-weight:700;color:var(--c);letter-spacing:.06em;text-transform:uppercase}
+.caption{background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.55;user-select:all}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap}
+.empty-note{color:var(--soft);font-size:14px;max-width:38ch}
+.shotmap{display:flex;flex-wrap:wrap;gap:3px}
+.shotmap span{width:14px;height:14px;border-radius:3px;background:var(--line)}
+.shotmap span.ok{background:color-mix(in srgb,var(--ok) 70%,var(--panel))} .shotmap span.wip{background:var(--warn)}
+
+/* episode rows */
+.eps{overflow:hidden}
+.ep{border-top:1px solid var(--line)} .ep:first-child{border-top:0}
+.ep-head{display:grid;grid-template-columns:28px minmax(150px,1.2fr) 130px minmax(140px,2fr) 150px auto;align-items:center;gap:16px;padding:14px 20px}
+.ep-head .n{font-weight:700;color:var(--c);font-size:13px}
+.ep-head h3{font-size:19px;line-height:1}
+.badge{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:var(--raise);color:var(--muted);white-space:nowrap}
+.badge.rendering{background:var(--night-soft);color:#d9ceff} .badge.frames_done,.badge.editing{background:var(--warn-soft);color:#ffe0a1}
+.badge.ready{background:var(--ok-soft);color:#a6f3c8} .badge.failed{background:var(--bad-soft);color:#ffc4c4}
+.prog .track{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog .track i{display:block;height:100%;background:var(--c);transition:width 800ms var(--ease-out)}
+.prog .t{font-size:12px;color:var(--muted);margin-top:4px}
+.when{font-size:13px;color:var(--soft)} .when b{color:var(--text)}
+.ep-head .acts{display:flex;gap:6px;justify-content:flex-end}
+.ep-head .acts button{padding:7px 11px}
+.ep-body{display:none;padding:0 20px 18px 64px;gap:20px}
+.ep.open .ep-body{display:flex}
+.ep.open .chev{transform:rotate(180deg)} .chev{transition:transform 200ms var(--ease-out)}
+.ep-body .phone{width:150px}
+.ep-body .col{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+.problem{background:var(--bad-soft);color:#ffd2d2;border:1px solid #6b2a30;border-radius:9px;padding:9px 12px;font-size:13px}
+audio{width:100%;max-width:420px;height:36px}
+pre.script{white-space:pre-wrap;background:#0b0910;border:1px solid var(--line);border-radius:9px;padding:12px 14px;max-height:320px;overflow:auto;font:12.5px/1.55 ui-monospace,Consolas,monospace;margin:0;color:var(--soft)}
+details summary{cursor:pointer;color:var(--soft);font-size:13px;font-weight:600;width:max-content}
+details summary:hover{color:var(--text)}
+
+/* tiktok */
+.tt{padding:16px 20px}
+.tt-acct{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:12px;color:var(--soft);font-size:13px} .tt-acct b{color:var(--text);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap} th{white-space:nowrap} tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right} td a{color:var(--text);text-decoration-color:var(--muted);text-underline-offset:3px}
+.tt-wrap{overflow-x:auto}
+/* log */
+.log{padding:16px 20px}
+.log pre{margin:0;max-height:220px;overflow:auto;font:12px/1.6 ui-monospace,Consolas,monospace;color:var(--soft);white-space:pre-wrap}
+.ln-ready{color:var(--ok)} .ln-fail{color:var(--bad)}
+
+@media (max-width:1000px){
+ .duo{grid-template-columns:1fr}
+ .ep-head{grid-template-columns:24px 1fr auto;row-gap:8px}
+ .ep-head .prog{grid-column:2/-1;grid-row:2} .ep-head .when{grid-column:2/-1;grid-row:3}
+ .ep-head .badge{grid-column:3;grid-row:1;justify-self:end} .ep-head .acts{grid-column:2/-1;grid-row:4;justify-content:flex-start}
+ .ep-body{padding-left:20px}
+}
+@media (max-width:640px){
+ .bar-top,main{padding-left:14px;padding-right:14px}
+ .meters{margin-left:0;width:100%} .meter{flex:1;min-width:0}
+ .post,.now{flex-direction:column-reverse} .ep-body{flex-direction:column} .phone{width:100%;max-width:220px;align-self:center} .ep-body .phone{width:100%;max-width:220px}
+ .run-line .end{margin-left:0;text-align:left;width:100%}
+ .reel-legend{display:none} .reel{height:28px} .seg{min-width:30px} .seg .name{line-height:28px;padding:0 6px;font-size:11px;text-overflow:clip}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar-top">
+ <h1 class="brand show">Monster Town <span>render node</span></h1>
+ <div class="conn" id="conn" role="status"><span class="dot"></span><span id="conntext">Connecting…</span></div>
+ <div class="meters">
+  <div class="meter"><div class="k" id="gpuk">GPU</div><div class="v" id="gpuv">–</div><div class="track"><i id="gpub" style="width:0"></i></div></div>
+  <div class="meter"><div class="k">CPU</div><div class="v" id="cpuv">–</div><div class="track"><i id="cpub" style="width:0"></i></div></div>
+ </div>
+</div></header>
+<main>
+ <section class="panel run" aria-label="Whole run">
+  <div class="run-line">
+   <span class="big" id="pct">–</span>
+   <span class="sum" id="sum">Counting frames…</span>
+   <div class="end"><div class="small muted">All five videos done</div><b id="alldone">–</b></div>
+  </div>
+  <div class="reel" id="reel"></div>
+  <div class="reel-legend" id="legend"></div>
+ </section>
+
+ <div class="duo">
+  <section class="panel post" id="post" aria-label="Ready to post"></section>
+  <section class="panel now" id="now" aria-label="Rendering now"></section>
+ </div>
+
+ <section aria-label="Episodes">
+  <div class="label">Episodes, in render order</div>
+  <div class="panel eps" id="eps"></div>
+ </section>
+
+ <section class="panel tt" aria-label="TikTok">
+  <div class="label">On TikTok</div>
+  <div class="tt-acct" id="ttacct"></div>
+  <div class="tt-wrap"><table><thead><tr><th>Post</th><th>Posted</th><th class="num">Views</th><th class="num">Likes</th><th class="num">Like rate</th><th class="num">Comments</th><th class="num">Shares</th><th class="num">Saves</th></tr></thead><tbody id="ttrows"></tbody></table></div>
+  <div class="small muted" id="ttnote" style="margin-top:8px"></div>
+ </section>
+
+ <section class="panel log" aria-label="Live log">
+  <div class="label">Live log</div>
+  <pre id="log">Waiting for the render log…</pre>
+ </section>
+</main>
+
+<script>
+const STATE={queued:'Queued',rendering:'Rendering',frames_done:'Frames done',editing:'Building video',ready:'Video ready',failed:'Needs attention'};
+const ICON={
+ copy:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+ check:'<svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
+ down:'<svg class="i" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>',
+ chev:'<svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
+ play:'<svg class="i" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>'};
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clock=ts=>ts?new Date(ts*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'–';
+const dur=s=>{if(s==null)return '';s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.max(1,Math.round(s%3600/60));return h?`${h} h ${m} min`:`${m} min`;};
+const ago=s=>s<60?`${s} s ago`:s<3600?`${Math.round(s/60)} min ago`:`${Math.round(s/3600)} h ago`;
+const color=id=>`var(--ep${id.slice(2,3)})`;
+let S=null, nowTs=0;
+
+async function copy(text,btn){
+ try{await navigator.clipboard.writeText(text);}catch{const r=document.createRange();const el=btn.closest('.side,.col').querySelector('.caption');r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy');}
+ const old=btn.innerHTML; btn.innerHTML=ICON.check+'Copied'; btn.disabled=true; setTimeout(()=>{btn.innerHTML=old;btn.disabled=false;},1400);
+}
+
+/* keep <video>/<audio> elements alive across refreshes: replace only when the file changes and nothing is playing */
+function media(slot,tag,src,key,attrs=''){
+ let m=slot.querySelector(tag);
+ if(m && m.dataset.key===key) return m;
+ if(m && !m.paused) return m;
+ slot.innerHTML=`<${tag} controls preload="metadata" playsinline ${attrs}></${tag}>`; m=slot.querySelector(tag); m.src=src; m.dataset.key=key; return m;
+}
+function img(slot,src,key,alt){
+ let i=slot.querySelector('img');
+ if(!i){slot.innerHTML=`<img alt="${esc(alt)}">`; i=slot.querySelector('img');}
+ if(i.dataset.key!==key){const n=new Image(); n.onload=()=>{i.src=n.src;}; n.src=src+'?k='+encodeURIComponent(key); i.dataset.key=key;}
+ return i;
+}
+
+function renderRun(s){
+ const pct=s.total?Math.floor(100*s.done/s.total):0;
+ $('#pct').textContent=s.totals_ready||s.total?pct+'%':'–';
+ const ren=s.episodes.find(e=>e.id===s.rendering);
+ const idx=ren?s.episodes.indexOf(ren)+1:null;
+ $('#sum').textContent=(s.total?`${s.done.toLocaleString()} of ${s.total.toLocaleString()} frames`:'Counting frames…')+
+   (ren?` · rendering episode ${idx} of 5, ${ren.title}`:'')+(s.rate>0?` · ${(s.rate*60).toFixed(0)} frames a minute`:'');
+ const allReady=s.episodes.every(e=>e.state==='ready');
+ $('#alldone').textContent=allReady?'Done':s.all_done_at?`around ${clock(s.all_done_at)} · ${dur(s.all_done_at-s.now_ts)}`:(s.rate>0?'–':'measuring…');
+ const reel=$('#reel'), leg=$('#legend');
+ if(!reel.children.length){
+  s.episodes.forEach(e=>{
+   const b=document.createElement('button'); b.className='seg'; b.style.setProperty('--c',color(e.id)); b.dataset.id=e.id; b.type='button';
+   b.innerHTML='<span class="fill"></span><span class="name"></span>'; b.onclick=()=>openEp(e.id,true); reel.appendChild(b);
+   const l=document.createElement('span'); leg.appendChild(l);
+  });
+ }
+ s.episodes.forEach((e,i)=>{
+  const b=reel.children[i], p=e.total?e.done/e.total:0;
+  b.style.flex=`${Math.max(e.total,1)} 1 0`; leg.children[i].style.flex=`${Math.max(e.total,1)} 1 0`;
+  b.className='seg '+e.state; $('.fill',b).style.width=(100*p).toFixed(1)+'%';
+  const nm=e.title.replace('The ',''); const nEl=$('.name',b); nEl.textContent=nm; nEl.title=e.title;
+  if(nEl.scrollWidth>nEl.clientWidth+1) nEl.textContent=nm.slice(0,1);
+  b.setAttribute('aria-label',`${e.title}: ${STATE[e.state]}, ${Math.floor(100*p)}%`);
+  leg.children[i].textContent=e.state==='ready'?'video ready':e.state==='rendering'?`${Math.floor(100*p)}%`:e.frames_at?`frames ~${clock(e.frames_at)}`:STATE[e.state].toLowerCase();
+ });
+}
+
+function renderPost(s){
+ const el=$('#post'); const e=s.episodes.find(x=>x.id===s.latest_ready);
+ if(!e){
+  const n=s.episodes.find(x=>x.id===s.next_ready);
+  if(el.dataset.mode!=='empty'){el.dataset.mode='empty'; el.innerHTML=`<div class="side"><div class="label">Ready to post</div><p class="empty-note"></p></div>`;}
+  $('.empty-note',el).textContent=n?`Nothing to post yet. ${n.title} is next, ready around ${clock(n.video_at)} (in ${dur(n.video_at-s.now_ts)}).`:'Nothing to post yet. Videos land here as soon as they are built.';
+  return;
+ }
+ if(el.dataset.mode!==e.id){
+  el.dataset.mode=e.id; el.style.setProperty('--c',color(e.id));
+  el.innerHTML=`<div class="phone"></div><div class="side">
+   <div class="label">Ready to post</div><div class="epno">Episode ${e.number}</div><h2 class="show">${esc(e.title)}</h2>
+   <div class="caption"></div>
+   <div class="row-btns"><button class="primary" type="button" data-copy>${ICON.copy}Copy caption</button><a class="btn" download>${ICON.down}Download video</a></div>
+   <div class="small muted built"></div></div>`;
+  $('[data-copy]',el).onclick=function(){copy($('.caption',el).textContent,this);};
+ }
+ media($('.phone',el),'video',e.video+'?m='+e.video_mtime,String(e.video_mtime));
+ $('.caption',el).textContent=e.caption||'No caption written yet (POST_CAPTIONS.md).';
+ const a=$('a[download]',el); a.href=e.video; a.setAttribute('download',`monster-town-ep${e.number}-${e.id.split('_')[1]}.mp4`);
+ $('.built',el).textContent=`Built ${clock(e.video_mtime)}`;
+}
+
+function renderNow(s){
+ const el=$('#now'); const e=s.episodes.find(x=>x.id===s.rendering)||s.episodes.find(x=>x.state==='editing'||x.state==='frames_done');
+ if(!e){
+  if(el.dataset.mode!=='idle'){el.dataset.mode='idle'; el.innerHTML=`<div class="side"><div class="label">Rendering now</div><p class="empty-note"></p></div>`;}
+  $('.empty-note',el).textContent=s.episodes.every(x=>x.state==='ready')?'All five episodes are rendered and built.':'Nothing is rendering. Start the run with render_all.ps1 (see docs/GPU_NODE.md).';
+  return;
+ }
+ if(el.dataset.mode!==e.id){
+  el.dataset.mode=e.id; el.style.setProperty('--c',color(e.id));
+  el.innerHTML=`<div class="phone"></div><div class="side"><div class="label">Rendering now</div><div class="epno">Episode ${e.number}</div>
+   <h2 class="show">${esc(e.title)}</h2><div class="soft info"></div><div class="small muted fresh"></div><div class="shotmap" aria-label="Shots"></div></div>`;
+ }
+ if(e.newest) img($('.phone',el),e.newest,e.newest+e.newest_age,'Newest rendered frame'); else $('.phone',el).textContent='First frame coming…';
+ const left=e.frames_at?` · frames done around ${clock(e.frames_at)}`:'';
+ $('.info',el).textContent=e.state==='rendering'?`${e.done} of ${e.total} frames${left}`:e.state==='editing'?'Frames done. Building the video now.':'Frames done. Video build starts next.';
+ $('.fresh',el).textContent=e.newest_age!=null?`Newest frame ${ago(e.newest_age)}`:'';
+ $('.shotmap',el).innerHTML=e.shots.map(x=>`<span class="${x.done>=x.total?'ok':x.done?'wip':''}" title="${x.id}: ${x.done} of ${x.total} frames"></span>`).join('');
+}
+
+const open=new Set();
+function openEp(id,scroll){
+ const r=document.getElementById('ep-'+id); if(!r)return;
+ if(open.has(id)&&!scroll){open.delete(id);}else open.add(id);
+ r.classList.toggle('open',open.has(id)); $('.toggle',r).setAttribute('aria-expanded',open.has(id));
+ if(open.has(id)) fill(r,S.episodes.find(e=>e.id===id));
+ if(scroll) r.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function fill(r,e){
+ if(!r.classList.contains('open'))return;
+ const ph=$('.phone',r);
+ if(e.video) media(ph,'video',e.video+'?m='+e.video_mtime,String(e.video_mtime));
+ else if(e.newest) img(ph,e.newest,e.newest+e.newest_age,'Newest rendered frame');
+ else if(!ph.dataset.empty){ph.textContent='No frames yet'; ph.dataset.empty=1;}
+ const v=$('.voice',r); if(e.voice && !$('audio',v)){v.innerHTML='<div class="small muted">Voice track</div>'; const a=document.createElement('audio'); a.controls=true; a.preload='none'; a.src=e.voice; v.appendChild(a);}
+ $('.caption',r).textContent=e.caption||'No caption yet.';
+ const p=$('.problem',r); p.hidden=!e.problem; p.textContent=e.problem?`${e.problem}. Details: node\\logs\\${e.id}.edit.log`:'';
+}
+function renderEps(s){
+ const box=$('#eps');
+ s.episodes.forEach(e=>{
+  let r=document.getElementById('ep-'+e.id);
+  if(!r){
+   r=document.createElement('div'); r.className='ep'; r.id='ep-'+e.id; r.style.setProperty('--c',color(e.id));
+   r.innerHTML=`<div class="ep-head"><span class="n">EP${e.number}</span><h3 class="show">${esc(e.title)}</h3><span class="badge"></span>
+    <div class="prog"><div class="track"><i></i></div><div class="t"></div></div><div class="when"></div>
+    <div class="acts"><button type="button" class="toggle" aria-expanded="false">Details ${ICON.chev}</button></div></div>
+    <div class="ep-body"><div class="phone"></div><div class="col"><div class="problem" hidden></div><div class="voice"></div>
+     <div class="caption"></div><div class="row-btns"><button type="button" data-copy>${ICON.copy}Copy caption</button></div>
+     <details><summary>Script</summary><pre class="script">Loading…</pre></details></div></div>`;
+   $('.toggle',r).onclick=()=>openEp(e.id);
+   $('[data-copy]',r).onclick=function(){copy($('.caption',r).textContent,this);};
+   $('details',r).ontoggle=function(){const cur=S.episodes.find(x=>x.id===e.id); if(this.open&&!this.dataset.loaded&&cur.script){fetch(cur.script).then(x=>x.text()).then(t=>{$('pre',this).textContent=t;this.dataset.loaded=1;}).catch(()=>{$('pre',this).textContent='Could not load the script.';});}};
+   box.appendChild(r);
+  }
+  const p=e.total?Math.floor(100*e.done/e.total):0;
+  const b=$('.badge',r); b.className='badge '+e.state; b.textContent=STATE[e.state];
+  $('.prog i',r).style.width=p+'%'; $('.prog .t',r).textContent=`${e.done} / ${e.total} frames · ${p}%`;
+  $('.when',r).innerHTML=e.state==='ready'?`Built <b>${clock(e.video_mtime)}</b>`:e.state==='failed'?'<b>See details</b>':e.video_at?`Video ~<b>${clock(e.video_at)}</b>`:e.state==='queued'?'Waiting':'–';
+  $('details',r).hidden=!e.script;
+  fill(r,e);
+ });
+}
+
+function renderTikTok(s){
+ const t=s.tiktok||{}, a=t.account;
+ $('#ttacct').innerHTML=a?`<span><b>${(a.followers??0).toLocaleString()}</b> followers</span><span><b>${(a.likes??0).toLocaleString()}</b> likes in all</span><span><b>${a.videos??0}</b> videos</span>`:'';
+ const rows=(t.posts||[]).map(p=>p.error?`<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></td><td colspan="7" class="muted">Could not read this post (${esc(p.error)}). Retrying in 15 min.</td></tr>`:
+  `<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></td><td>${p.posted?new Date(p.posted*1000).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'–'}</td>
+   <td class="num"><b>${p.views.toLocaleString()}</b></td><td class="num">${p.likes.toLocaleString()}</td><td class="num">${p.views?(100*p.likes/p.views).toFixed(1)+'%':'–'}</td>
+   <td class="num">${p.comments}</td><td class="num">${p.shares}</td><td class="num">${p.saves}</td></tr>`).join('');
+ $('#ttrows').innerHTML=rows||'<tr><td colspan="8" class="muted">No posts listed yet. Add each new post to docs/shortform/posted.json.</td></tr>';
+ $('#ttnote').textContent=t.checked?`Public numbers from TikTok, checked ${clock(t.checked)}; refreshed every 15 min. Watch time and retention are only in TikTok Studio.`:'Reading TikTok…';
+}
+
+function renderLog(s){
+ const pre=$('#log'); const atEnd=pre.scrollTop+pre.clientHeight>=pre.scrollHeight-8;
+ pre.innerHTML=s.log.length?s.log.map(x=>{const t=esc(x);return /READY|ALL DONE/.test(x)?`<span class="ln-ready">${t}</span>`:/FAILED|SKIPPED/.test(x)?`<span class="ln-fail">${t}</span>`:t;}).join('\n'):'No run has started yet.';
+ if(atEnd) pre.scrollTop=pre.scrollHeight;
+}
+
+let fails=0;
+async function tick(){
+ try{
+  const r=await fetch('/api/status',{cache:'no-store'}); if(!r.ok) throw new Error(r.status);
+  S=await r.json(); fails=0;
+  const g=S.gpu||{};
+  $('#gpuk').textContent=g.name||'GPU'; $('#gpuv').textContent=g.util!=null?`${g.util}% · ${(g.mem_used/1024).toFixed(1)} GB · ${g.temp}°C`:'not detected'; $('#gpub').style.width=(g.util||0)+'%';
+  $('#cpuv').textContent=S.cpu!=null?S.cpu+'%':'–'; $('#cpub').style.width=(S.cpu||0)+'%';
+  renderRun(S); renderPost(S); renderNow(S); renderEps(S); renderTikTok(S); renderLog(S);
+  $('#conn').className='conn'; $('#conntext').textContent='Live · updated '+S.time;
+ }catch(err){
+  fails++; $('#conn').className='conn lost'; $('#conntext').textContent=`Can't reach the render node, retrying (${fails})`;
+ }
+}
+tick(); setInterval(tick,5000);
+</script>
+</body>
+</html>

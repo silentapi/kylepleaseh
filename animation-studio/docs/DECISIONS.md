@@ -511,3 +511,20 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - Voice tracks: `read.wav` stays git-ignored; lossless `read.flac` (about 9 MB for all five) is committed so the PC can build the mix.
 - `edit.py`: `ffpath()` escapes Windows drive colons in ffmpeg filter arguments. Node scripts: `scripts/gpu_node/setup.ps1`, `render_all.ps1`.
 - Runbook with every problem hit so far and its fix: `docs/GPU_NODE.md`.
+
+## D-043 — Keep the 3080 busy: three render processes, video builds in parallel (2026-12-26)
+- Owner: "we're using basically none of the gpu". With two processes the GPU sat near 5% between frames (scene build is CPU-side
+  in each Blender process) and the edits ran between episodes. Now `rqueue.py --procs=3` and `edit_all.ps1` builds each video in a
+  separate process while the next episode renders. Measured right after: about 69 frames a minute, CPU 100%, GPU in bursts up to 100%.
+  The limit is now the Ryzen's CPU-side frame preparation, not the GPU.
+- `edit.py` caption filter on Windows needs the path quoted, not just the colon escaped (tested three forms on the PC).
+
+## D-044 — Render-node dashboard and design skills (2026-12-26)
+- `scripts/gpu_node/dashboard.py` + `dashboard.html`: localhost page on the PC. Order follows the owner's questions: what to post now
+  (video, caption with Copy, Download), the whole run as one bar with finish times, what is rendering, episode rows (voice, script,
+  details), TikTok public numbers (every 15 min, posts listed in `docs/shortform/posted.json`), live log.
+- Design pass with two skills the owner asked for, vendored under `.claude/skills/`: impeccable (Apache-2.0, instructions and
+  reference only; its scripts were not vendored, untrusted code) and emil-design-eng (MIT). Operate mode: standard controls, the
+  show's caption font for titles, one signature element (the run bar), press feedback and progress fills as the only motion.
+- QA: `scripts/gpu_node/test_dashboard.js` (Playwright, 38 checks: content, copy, media surviving refreshes, keyboard, phone layout,
+  failure states, path-traversal blocks, lost connection) passes 38/38 against a test studio folder.

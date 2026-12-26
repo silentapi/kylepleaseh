@@ -1,8 +1,9 @@
-"""Render queue (D-038): episodes in order, each split over two render processes balanced by frame count.
+"""Render queue (D-038, D-043): episodes in order, each split over N render processes balanced by frame count.
 
 Shots whose 720p frames are already complete on disk are skipped (not re-rendered after purely additive scene-code
-changes); pass --force=ep:shot,... to re-render specific shots.
-  python productions/monster-town/tools/rqueue.py ep2_taker ep4_swapper ... [--force=ep2_taker:s04]
+changes); pass --force=ep:shot,... to re-render specific shots. --procs=N sets the number of parallel render
+processes (default 2; 3 keeps an RTX 3080 busy while each process does its CPU-side frame preparation).
+  python productions/monster-town/tools/rqueue.py ep2_taker ep4_swapper ... [--procs=3] [--force=ep2_taker:s04]
 """
 import importlib
 import subprocess
@@ -14,7 +15,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 
-def plan(ep, force):
+def opt(name, default):
+    for x in sys.argv[1:]:
+        if x.startswith(f"--{name}="):
+            return x.split("=", 1)[1]
+    return default
+
+
+def plan(ep, force, nproc):
     import kit as K
     importlib.import_module(ep)
     todo = []
@@ -24,28 +32,25 @@ def plan(ep, force):
         if have >= s.n and f"{ep}:{s.id}" not in force:
             continue
         todo.append((s.n - have if f"{ep}:{s.id}" not in force else s.n, s.id))
-    a, b, na, nb = [], [], 0, 0
-    for n, sid in sorted(todo, reverse=True):
-        if na <= nb:
-            a.append(sid)
-            na += n
-        else:
-            b.append(sid)
-            nb += n
-    return a, b, na, nb
+    buckets = [[] for _ in range(nproc)]
+    load = [0] * nproc
+    for n, sid in sorted(todo, reverse=True):  # largest first, into the least-loaded bucket
+        k = load.index(min(load))
+        buckets[k].append(sid)
+        load[k] += n
+    return buckets
 
 
 def main():
     args = [x for x in sys.argv[1:] if not x.startswith("--")]
-    force = set()
-    for x in sys.argv[1:]:
-        if x.startswith("--force="):
-            force |= set(x[8:].split(","))
+    force = set(filter(None, opt("force", "").split(",")))
+    nproc = int(opt("procs", "2"))
     for ep in args:
-        out = subprocess.run([sys.executable, __file__, "--plan", ep, *[f"--force={','.join(force)}" for _ in [0] if force]], capture_output=True, text=True, cwd=HERE)
-        a, b = [[x for x in ln.split() if x != "-"] for ln in out.stdout.strip().splitlines()[-2:]]
-        print(time.strftime("%H:%M:%S"), ep, "A:", a, "B:", b, flush=True)
-        procs = [subprocess.Popen([sys.executable, "kit.py", ep, "render", *ids, "--w=720", "--spp=6"], cwd=HERE) for ids in (a, b) if ids]
+        out = subprocess.run([sys.executable, __file__, "--plan", ep, f"--procs={nproc}", *([f"--force={','.join(force)}"] if force else [])],
+                             capture_output=True, text=True, cwd=HERE)
+        buckets = [[x for x in ln.split() if x != "-"] for ln in out.stdout.strip().splitlines()[-nproc:]]
+        print(time.strftime("%H:%M:%S"), ep, " | ".join(" ".join(b) for b in buckets), flush=True)
+        procs = [subprocess.Popen([sys.executable, "kit.py", ep, "render", *ids, "--w=720", "--spp=6"], cwd=HERE) for ids in buckets if ids]
         for p in procs:
             p.wait()
         print(time.strftime("%H:%M:%S"), ep, "done", [p.returncode for p in procs], flush=True)
@@ -54,12 +59,7 @@ def main():
 if __name__ == "__main__":
     if "--plan" in sys.argv:
         ep = sys.argv[sys.argv.index("--plan") + 1]
-        force = set()
-        for x in sys.argv[1:]:
-            if x.startswith("--force="):
-                force |= set(x[8:].split(","))
-        a, b, na, nb = plan(ep, force)
-        print(" ".join(a) or "-")
-        print(" ".join(b) or "-")
+        for b in plan(ep, set(filter(None, opt("force", "").split(","))), int(opt("procs", "2"))):
+            print(" ".join(b) or "-")
     else:
         main()

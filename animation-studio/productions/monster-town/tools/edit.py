@@ -157,8 +157,9 @@ def frame(f, sub):
 
 # ------------------------------------------------------------------------------------------------- audio
 def ffpath(p):
-    """A path inside an ffmpeg filter argument: forward slashes, and the drive colon escaped (Windows render node, D-042)."""
-    return str(p).replace("\\", "/").replace(":", "\\:")
+    """A path inside an ffmpeg filter argument: forward slashes, colon escaped, and quoted (Windows render node, D-042/D-043).
+    Escaping alone fails on Windows ("No option name near ..."); the quoted form was tested on the PC and is also fine on Linux."""
+    return "'" + str(p).replace("\\", "/").replace(":", "\\:") + "'"
 
 
 def ff(*a, **k):
