@@ -59,3 +59,7 @@ About 5,800 frames in all: about 70 min of rendering plus the five edits.
 | Re-test rendered 0 frames | frames already on disk are skipped | use a new `--sub` folder for tests |
 | `D:` in ffmpeg filter paths | caption burn-in fails | `edit.py` `ffpath()` escapes the drive colon |
 | Wrote a file outside the studio folder | owner rule broken | moved it in; all scripts derive paths from the studio folder |
+| `git checkout <sha> -- <paths>` failed: "pathspec did not match" | the PC's shell had stayed in a subfolder from an earlier command | run git from `D:\Development\studio` (`cd` first) |
+| Voice files arrived after the run started | `render_all.ps1` decodes FLAC only when an episode starts, so that episode's edit was going to be skipped | decode `read.flac` to `read.wav` with `node\deps\ffmpeg*\bin\ffmpeg.exe` before starting the run |
+| The edit runs between renders | each episode's edit (CPU, a few minutes) delays the next episode's render | acceptable for now; a later improvement is to run edits in a second process |
+
