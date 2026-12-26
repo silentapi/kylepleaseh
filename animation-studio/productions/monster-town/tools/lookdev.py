@@ -55,3 +55,18 @@ s.actor("listener", x=-1.2, y=3.0, yaw=30, badge=False)
 s.actor("pip", x=1.5, y=9.1, yaw=180, count=1000001, eyes="wide", mouth="gasp", z=0.25)
 s.prop("moon", loc=(-10, 60, 25), scale=3.0)
 s.cam(0, (0.0, -6.0, 3.0), (0.0, 6.0, 1.5), 26)
+
+s = Shot("L6", 0, D, SUN, sky="gold")
+s.sky_over = dict(sun_rot=(62, 0, 105), sun=5.5, sun_soft=1.2)
+s.actor("pip", x=0.9, y=0.8, eyes="open", mouth="smile", badge=False, over=dict(no_shadow=True))
+from common import ik as _ik
+s.actor("pip_sh", "pip", x=0.9, y=0.8, badge=False, over=dict(shadow_only=True), **_ik("l", 0.75, -0.1, 1.8, 60), **_ik("r", -0.75, -0.1, 1.8, 60), hl="open", hr="open", z=0.15)
+s.actor("gus", x=-1.6, y=1.4, eyes="open", mouth="smile", badge=False)
+s.cam(0, (0.0, -4.6, 2.8), (-0.4, 1.0, 0.5), 26)
+
+s = Shot("L7", 0, D, SUN, sky="gold")
+s.sky_over = dict(sun_rot=(50, 0, -35), sun=6.0, sun_soft=0.8)
+s.prop("slab", loc=(0.3, 2.05, 0), size=(5.0, 0.25, 2.7), color="#f4e6c8", rough=0.8)
+s.actor("pip", x=0.0, y=1.15, eyes="open", mouth="smile", badge=False, over=dict(no_shadow=True))
+s.actor("pip_sh", "pip", x=0.75, y=1.15, badge=False, over=dict(shadow_only=True), **_ik("l", 0.75, -0.1, 1.8, 60), **_ik("r", -0.75, -0.1, 1.8, 60), hl="open", hr="open", z=0.15)
+s.cam(0, (-0.6, -3.6, 1.4), (0.3, 1.5, 1.3), 28)
