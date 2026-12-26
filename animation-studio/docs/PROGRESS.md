@@ -124,3 +124,4 @@ Evidence: `reports/m2/`.
 - 2026-12-26: D-032 owner has permission for "Numbers"; two stand-in mixes sent. **Waiting on** the real audio file, loudness choice, rev 6.1 lines and voice batch approval.
 - 2026-12-26: D-033 preview r7.1 sent. **Waiting on** preview approval for the full-HD final render and on the "Numbers" audio file.
 - 2026-12-26: D-034 preview approved; badges fixed; final full-HD render running. Still needed from the owner: the "Numbers" audio file.
+- 2026-12-26: reviewed the "In This Town" guide the owner shared (docs/research/ariitor_in_this_town_review.md). Final render running.
