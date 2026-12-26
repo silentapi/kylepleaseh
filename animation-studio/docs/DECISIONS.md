@@ -440,3 +440,16 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - Reuses the HUSS cast as a series, by owner direction (the spec's default is an independent world per film; owner direction wins).
 - first-story is delivered (D-035); only the optional "Numbers" music swap remains, which is an edit, not production work.
 - Gate 1: script revision 1 at `productions/shadow-town/script.md` awaits owner approval. No voice spend, no renders yet.
+
+## D-037 — "Monster Town" series: five episodes made autonomously (2026-12-26)
+- Owner (verbatim in `productions/monster-town/BRIEF.md`): every video needs a monster with a gimmick and a rule set the town uses to beat it;
+  "I want to see five fully finished videos ... I'm not going to interact at all. you can spend whatever credits you need".
+- Gates: the owner delegated script, storyboard and preview review for these five. They are agent-reviewed (contact sheets, an independent
+  reviewer subagent for scripts), recorded as such, and NOT presented as owner approvals. Paid batches cite the owner's spending statement.
+- Production `productions/monster-town/` (one active production, five episodes); `productions/shadow-town` rev 1 is superseded by episode 1 and kept.
+- Scripts: rev 1 (`revisions/r1/`) -> independent review (scores 5-7/10; rule contradictions in ep2/ep4, mirror unplanted in ep3, Dot supportive
+  in ep1, Grandma solving ep5) -> rev 2 applies the fixes.
+- Voices: ElevenLabs eleven_v4 x1.10, HUSS pacing. Pip (Adam, narrator), Dot (Laura), Mayor (Bill), Grandma (Matilda, new). 106 lines,
+  4,658 characters, approval `voice_batch` r2.1 (r2's first ledger slot was consumed by a run the provider refused locally before sending).
+  Ep5's "Huss, huss, huss, huss!" is cut from the already-paid HUSS take sh03new_t1. ASR check: all lines match the scripts.
+  Reads: ep1 55.9 s, ep2 53.3 s, ep3 45.8 s, ep4 45.2 s, ep5 44.1 s.
