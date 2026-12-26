@@ -78,9 +78,9 @@ def ease(kind, t):
     if kind == "in":
         return t * t * t
     if kind == "out":
-        return 1 - (1 - t) ** 3
+        return 1 - (1 - t ** 1.2) ** 3
     if kind == "back":  # overshoot and settle
-        c = 1.9
+        t, c = t ** 1.55, 1.7  # short wind-up, so a snap accelerates instead of teleporting
         return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2
     if kind == "elastic":
         return 1 - math.exp(-6 * t) * math.cos(12.5 * t)

@@ -159,7 +159,7 @@ def leaves_on(name, blobs, mat, n, size, seed):
         i = rng.randrange(len(blobs))
         x, y, z, r = blobs[i]
         d = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized()
-        c = Vector((x, y, z)) + d * r * rng.uniform(1.0, 1.06)
+        c = Vector((x, y, z)) + d * r * rng.uniform(1.03, 1.10)
         if any(k != i and (c - Vector(b[:3])).length < b[3] * 0.93 for k, b in enumerate(blobs)):
             continue
         t = d.cross(Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1)))).normalized()
@@ -238,13 +238,13 @@ def lawn(m, x0, x1, y0, y1, gx=(-5, 5), gy=(2.0, 6.0), seed=3, skip=None):
         x += 1.0
 
 
-def leafy(name, mat, seed=0, n=10, L=0.34):
+def leafy(name, mat, seed=0, n=10, L=0.34, lean_=(0.25, 0.95)):
     """Broad-leaf foreground plant."""
     rng = random.Random(seed)
     parts = []
     for i in range(n):
         a = 2 * math.pi * i / n + rng.uniform(-0.25, 0.25)
-        ln, lean = L * rng.uniform(0.75, 1.15), rng.uniform(0.25, 0.95)
+        ln, lean = L * rng.uniform(0.75, 1.15), rng.uniform(*lean_)
         V, F = [], []
         k = 7
         for j in range(k + 1):

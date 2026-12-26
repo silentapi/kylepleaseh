@@ -375,9 +375,9 @@ def fg_plants(cam, m, seed):
     R = Euler(cam["rot"][0]).to_matrix()
     lens = cam["lens"][0]
     hh = 18.0 / lens  # half-height tangent (vertical fit, 36 mm)
-    for i, (sx, d, dy) in enumerate(((-1, 0.62, -1.02), (1, 0.72, -1.01))):
+    for i, (sx, d, dy) in enumerate(((-1, 0.62, -1.12), (1, 0.72, -1.14))):
         p = e + R @ Vector((sx * hh * 0.5625 * d * 0.82, dy * hh * d, -d))
-        o = E.leafy(f"fg{i}", m["plant"], seed + i, n=9, L=0.135)
+        o = E.leafy(f"fg{i}", m["plant"], seed + i, n=7, L=0.21, lean_=(0.08, 0.55))
         o.location = p
 
 

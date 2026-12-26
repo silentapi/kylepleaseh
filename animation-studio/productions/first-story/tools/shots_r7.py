@@ -139,7 +139,7 @@ s.cam(0, (-0.9, -2.5, 1.35), (-0.75, 1, 1.42), 30).cam(s.n, (0.9, -2.5, 1.35), (
 s = S("s03_pip", street(), fg=True)
 h = [s.w("sh03_except", 6 + i) for i in range(4)]
 p = s.actor("pip", x=0, y=0.9, eyes="sad", brows="sad", mouth="frown", lp=8, lo=8, rp=8, ro=8)
-p.hit(3, 8, eyes="look_up", np=-8, **ik("r", -0.35, -0.3, 1.78, 60), hr="point")
+p.hit(2, 9, eyes="look_up", np=-8, **ik("r", -0.35, -0.3, 1.78, 60), hr="point")
 p.hit(h[0] - 7, h[0] - 1, eyes="squint", brows="furious", mouth="grit", cheeks="strain", hr="fist", drop=0.10, pitch=12, np=4, strain=0.2, stance=0.06, **ik("l", 0.80, -0.12, 1.72, 70), **ik("r", -0.80, -0.12, 1.72, 70))
 p.pulse(h, 7, lz=-0.35, rz=-0.35)
 huss(s, p, h)
@@ -263,9 +263,9 @@ s.cam(0, (0.0, -1.55, 1.45), (0.0, 0.6, 1.38), 30, fstop=1.2).cam(s.n, (0.0, -1.
 
 s = S("s14_train", dict(kind="country", road=False, cloud_color="#ffc79a", clouds=[(-16, 80, 22, 3.2), (12, 90, 28, 3.6), (4, 95, 40, 3.2), (-30, 100, 40, 4)], rock="#b98a86", sun_disc=(-25, 118, 44)), sky="sunrise", fg=True)
 p = s.actor("pip", x=0, y=0.9, eyes="angry", brows="angry", mouth="grit", over=BAND)
-for f in range(0, s.n + 12, 10):  # jumping jacks
-    p.key(f + 5, z=0.0, stance=0.20, e="io", **ik("l", 0.62, -0.05, 1.86, 60), **ik("r", -0.62, -0.05, 1.86, 60)).key(f + 10, stance=0.0, e="io", lx=0.72, lz=0.95, rx=-0.72, rz=0.95)
-p.pulse(range(2, s.n, 5), 5, z=0.13, sq=0.03)
+for f in range(0, s.n + 12, 12):  # jumping jacks
+    p.key(f + 6, z=0.0, stance=0.20, e="io", **ik("l", 0.62, -0.05, 1.86, 60), **ik("r", -0.62, -0.05, 1.86, 60)).key(f + 12, stance=0.0, e="io", lx=0.72, lz=0.95, rx=-0.72, rz=0.95)
+p.pulse(range(2, s.n, 6), 6, z=0.13, sq=0.03)
 s.light("fill", "AREA", (1.5, -2.6, 2.0), 110, "#ffcf9a", size=2.2, target=(0, 0.9, 1.2))
 s.cam(0, (0.1, -2.45, 0.85), (0, 0.9, 1.45), 29).cam(s.n, (0.1, -2.1, 0.85), (0, 0.9, 1.48), 29)
 
@@ -378,7 +378,7 @@ s.cam(0, (-0.25, -2.0, 1.05), (0.05, 0.9, 1.45), 29).cam(s.n, (-0.2, -1.45, 1.1)
 
 s = S("s27_no", plaza())
 b = s.actor("bigsby", x=0, y=3.9, z=STAGE_Z, eyes="wide", brows="sad", mouth="gasp", badge=False, hl="open", hr="open", lp=20, rp=20)
-b.key(4, **ik("l", 0.34, -0.10, 1.80, 80), **ik("r", -0.34, -0.10, 1.80, 80), drop=0.06, shake=1.6, e="back")
+b.key(6, **ik("l", 0.34, -0.10, 1.80, 80), **ik("r", -0.34, -0.10, 1.80, 80), drop=0.06, shake=1.6, e="back")
 lips(s, b, "sh27_no")
 s.sweat(b, [2, 7, 12])
 s.cam(0, (0.05, 1.75, 1.85), (0, 3.9, 2.15), 30).cam(s.n, (0.05, 1.95, 1.85), (0, 3.9, 2.18), 30)
@@ -414,18 +414,18 @@ s = S("s30_zero", plaza())
 k = s.w("sh30_zero", "Zero")
 b = s.actor("bigsby", look=BARE, x=0.22, y=3.9, z=STAGE_Z, eyes="wide", brows="sad", mouth="nervous", hl="open", hr="open", **ik("l", 0.40, -0.20, 1.52, 75), **ik("r", -0.40, -0.20, 1.52, 75))
 b.key(8, ny=-20).key(16, ny=20).key(k - 3, ny=0).hit(k, k + 4, eyes="look_up", mouth="gasp", np=-10, sq=1.05, lx=0.62, rx=-0.62, lz=1.35, rz=1.35, e="back").key(k + 12, sq=0.95, drop=0.06, shake=1.2)
-d = s.actor("dot", x=-0.95, y=3.7, z=STAGE_Z, yaw=15, eyes="happy", mouth="smirk", brows="raised", hr="cup", **ik("r", -0.55, -0.25, 1.35, 60), lp=8)
-d.pulse([10, 18], 8, rz=0.12)
-s.prop("hat", id="hat", image=text_image("1,000,000", (0.95, 0.60, 0.05)))["follow"] = ("dot", "hand_r", (0.0, -0.02, 0.02), 0.0)
+d = s.actor("dot", x=-0.95, y=3.7, z=STAGE_Z, yaw=15, eyes="happy", mouth="smirk", brows="raised", hr="cup", hl="cup", **ik("r", -0.24, -0.46, 0.68, 45), **ik("l", 0.24, -0.46, 0.68, 45))
+d.pulse([10, 18], 8, rz=0.06, lz=0.06)
+s.prop("hat", id="hat", image=text_image("1,000,000", (0.95, 0.60, 0.05)))["follow"] = ("dot", "hand_r", (0.24, -0.06, 0.0), 0.0)
 s.sweat(b, [6, 14, k + 6, k + 13])
 s.meta["show"] = {"bigsby": k}
-s.cam(0, (0.0, 1.05, 1.55), (-0.1, 3.8, 1.95), 29).cam(k - 1, (0.0, 1.25, 1.6), (-0.05, 3.8, 1.98), 29).cam(k + 5, (0.12, 1.75, 1.8), (0.2, 3.85, 2.2), 30, e="back").cam(s.n, (0.14, 1.85, 1.8), (0.22, 3.85, 2.2), 30)
+s.cam(0, (-0.25, 0.75, 1.55), (-0.32, 3.8, 1.95), 29).cam(k - 1, (-0.22, 0.95, 1.6), (-0.28, 3.8, 1.98), 29).cam(k + 5, (0.12, 1.75, 1.8), (0.2, 3.85, 2.2), 30, e="back").cam(s.n, (0.14, 1.85, 1.8), (0.22, 3.85, 2.2), 30)
 
 s = S("s31_why", plaza())
 k = s.w("sh31_why", "rule")
 b = s.actor("bigsby", look=BARE, x=-0.42, y=3.8, z=STAGE_Z, yaw=5, eyes="look_right", brows="sad", mouth="nervous", hl="open", hr="open", **ik("l", 0.30, -0.12, 1.80, 80), **ik("r", -0.30, -0.12, 1.80, 80), shake=0.8)
 b.hit(k - 6, k, ny=22, x=-0.52).hit(k + 6, k + 10, eyes="tiny", mouth="wobble", ny=0)
-s.prop("sign", loc=(0.60, 3.6, STAGE_Z), size=(1.0, 0.62), post_h=0.55, image=text_image("ZERO AT 12?\nBANISHED", RED))
+s.prop("sign", loc=(0.60, 3.6, STAGE_Z), size=(1.0, 0.62), post_h=0.85, image=text_image("ZERO AT 12?\nBANISHED", RED))
 s.sweat(b, [4, 11, 18, 25])
 crowd(s, [(-1.2, 1.5, 165), (1.25, 1.4, 195)], looks=["gus", "bunt"], seed=8)
 s.cam(0, (0.1, 0.3, 1.75), (0.1, 3.8, 1.85), 29).cam(s.n, (0.1, 0.85, 1.75), (0.12, 3.8, 1.85), 29)
@@ -445,7 +445,7 @@ d.key(4, rx=-0.36, ry=-0.74, rz=1.3, rpo=10, pitch=10, e="back").pulse([9, 16], 
 lips(s, d, "sh32_turn")
 for i, (lk, x, y, yw) in enumerate((("gus", 1.5, 2.2, -30), ("rio", -0.5, 2.6, 0), ("bunt", 0.75, 3.0, -15), ("npc1", 2.2, 3.2, -30), ("npc4", -1.4, 3.3, 5), ("npc5", 1.6, 4.0, -20))):
     a = s.actor(lk, x=x, y=y, yaw=yw, eyes="angry", brows="angry", mouth="C", hr="point" if i % 2 else "fist", badge=False)
-    a.key(3 + i, **ik("r", -0.35, -0.5, 1.55 if i % 2 == 0 else 1.32, 45), e="back").pulse([8 + i, 15 + i], 6, rz=0.14, z=0.05).talk([(f, f + 3, "D" if f % 2 else "B") for f in range(5 + i, s.n, 3)])
+    a.key(6 + i, **ik("r", -0.35, -0.5, 1.55 if i % 2 == 0 else 1.32, 45), e="back").pulse([8 + i, 15 + i], 6, rz=0.14, z=0.05).talk([(f, f + 3, "D" if f % 2 else "B") for f in range(5 + i, s.n, 3)])
 s.cam(0, (0.35, -2.6, 1.5), (0.05, 1.5, 1.45), 29, focus="dot").cam(s.n, (0.3, -2.1, 1.5), (0.1, 1.5, 1.45), 29, focus="dot")
 
 # ================================================================================================ PAYOFF
@@ -502,7 +502,7 @@ s = S("s35_number", plaza(stage=None, banner_image=None, clouds=[(-13, 70, 30, 3
 k = s.w("sh35_number", -1)
 p = s.actor("pip", x=0, y=1.0, z=1.5, eyes="shut", mouth="smile", brows="none", cheeks="blush", flp=-25, frp=-25, **ik("l", 0.85, 0.0, 1.35, 60), **ik("r", -0.85, 0.0, 1.35, 60), hl="open", hr="open")
 p.key(14, z=0.0, e="in").key(0, flp=-25, frp=-25).key(13, flp=0, frp=0).key(17, drop=0.16, sq=0.92).key(22, drop=0, sq=1.0, e="back", lz=1.0, rz=1.0)
-p.hit(k - 4, k - 1, eyes="look_up", brows="raised").hit(k, k + 4, eyes="happy", mouth="happy", **ik("l", 0.75, -0.1, 1.78, 65), **ik("r", -0.75, -0.1, 1.78, 65), z=0.18, sq=1.05, e="out").key(k + 8, z=0, sq=1, e="in")
+p.hit(k - 7, k - 5, eyes="look_up", brows="raised").hit(k - 3, k + 4, eyes="happy", mouth="happy", **ik("l", 0.75, -0.1, 1.78, 65), **ik("r", -0.75, -0.1, 1.78, 65), z=0.18, sq=1.05, e="out").key(k + 8, z=0, sq=1, e="in")
 s.puffs(p, [k], size=0.26, side=1, z=0.6)
 for i in range(9):
     a = math.pi * i / 8
