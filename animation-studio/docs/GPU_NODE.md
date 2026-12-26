@@ -41,6 +41,10 @@ Start-Process powershell -WindowStyle Hidden -ArgumentList '-NoProfile','-Execut
 It runs `rqueue.py` (two render processes share the GPU; finished shots on disk are skipped) and then `edit.py` for each episode.
 Finished videos: `animation-studio\productions\monster-town\previews\<ep>.mp4` on the PC. Watch `node\logs\render_all.log`.
 
+## First production run (2026-12-26 17:29, all five episodes)
+Two render processes on the 3080: about 280 frames in the first 3.3 min, so about 0.7 s per frame (GPU load about 80%).
+About 5,800 frames in all: about 70 min of rendering plus the five edits.
+
 ## Problems we hit and the fixes
 | problem | symptom | fix |
 |---|---|---|

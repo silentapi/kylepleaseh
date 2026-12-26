@@ -32,6 +32,7 @@ foreach ($ep in $episodes) {
     Write-Step "$ep render start"
     & $py rqueue.py $ep *>> (Join-Path $logs "$ep.render.log")
     Write-Step ("$ep render end ({0:N1} min, exit {1})" -f ((Get-Date) - $t0).TotalMinutes, $LASTEXITCODE)
+    if (-not (Test-Path $wav)) { Write-Step "$ep edit SKIPPED: no voice track yet (audio\$ep\read.flac or read.wav)"; continue }
     $t1 = Get-Date
     & $py edit.py $ep *>> (Join-Path $logs "$ep.edit.log")
     $ok = $LASTEXITCODE -eq 0
