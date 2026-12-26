@@ -480,3 +480,14 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   thing"; ep5 the giant ear at the window; ep1 Pip's fingers fading). Edit only, no re-render; the cut without it is kept as `*_nocold.mp4`.
 - Captions end with a question, since HUSS got likes but no comments.
 - Owner: keep 720p ("keep it at 7:20 like you had it"); deliver each episode as soon as it is ready, with its caption and hashtags.
+
+## D-040 — Frame-0 premise shots; local GPU render node (2026-12-26)
+- Owner rejected the flash-forward cold open ("we also don't really want to show the scariest moment"). Playbook rule instead: frame 0
+  shows the premise, big and moving (from 8 owner-supplied references, `docs/shortform/`). EP2 s01 restaged: the Taker rises from a drain
+  behind Pip while his fear number climbs 23 -> 99. Old s01 frames kept in `previews/ep2_taker/s01_v1_frames/`.
+- Owner offered their Windows PC (RTX 3080) as a render node. This cloud session cannot attach to it (the desktop app's Remote Control is
+  an on/off toggle with no folder list), so the PC runs its own Claude Code session. The pipeline is Linux-only (e.g. `resource`), so the
+  node is WSL2 Ubuntu, which uses the Windows NVIDIA driver for CUDA/OptiX.
+- `STUDIO_CYCLES_DEVICE=OPTIX` loads `studio/blender/gpu_setup.py` before `render_job.py` (worker hook). Kept out of render_job.py and
+  CODE_DEPS so the scene hash, and so every finished frame, stays valid. (A first edit to render_job.py was reverted within minutes;
+  no shot restarted because of it.) Setup: `scripts/setup_gpu_node.sh`; timing test: `scripts/gpu_test.sh`. Not yet run on a GPU.

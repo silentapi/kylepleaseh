@@ -201,8 +201,9 @@ def _run_chunk(job: RenderJob, frames: list[int], log_dir: Path, attempt: int, o
     data = json.dumps(job_json, sort_keys=True).encode()
     jp = log_dir / f"job_{sha256_bytes(data)[:12]}.json"
     jp.write_bytes(data)
+    gpu = ["--python", str(BLENDER_DIR / "gpu_setup.py")] if os.environ.get("STUDIO_CYCLES_DEVICE") else []  # D-040, not in the scene hash
     cmd = [str(tool_path("blender")), "-b", "--factory-startup", "--disable-autoexec", "--python-exit-code", "3",
-           "--python", str(BLENDER_DIR / "render_job.py"), "--", str(jp)]
+           *gpu, "--python", str(BLENDER_DIR / "render_job.py"), "--", str(jp)]
     env = {k: v for k, v in os.environ.items() if not k.upper().endswith(("_KEY", "_TOKEN", "_SECRET"))}
     stem = f"chunk_{frames[0]:05d}_{frames[-1]:05d}_a{attempt}_{int(time.time())}"
     t0 = time.time()
