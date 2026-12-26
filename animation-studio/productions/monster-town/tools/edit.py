@@ -86,7 +86,7 @@ def value(sid, aid, base, f):
 def badges(img, s, i, f):
     labels = []
     for a in s.actors:
-        if not a.badge or a.look.get("shadow_only"):
+        if not a.badge or a.look.get("shadow_only") or s.worlds[a.id]["root"][i][0][2] < -1.0:  # hidden or sunk below the ground
             continue
         v, since = value(s.id, a.id, a.count, f)
         x, y, d = s.project(i, s.badge_point(i, a.id))

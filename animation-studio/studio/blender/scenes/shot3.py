@@ -430,6 +430,22 @@ def p_slab(p, root, m):  # generic coloured block (walls, crates, the "NO SCARY 
     _emit("slab", [(plastic(p.get("color", "#cccccc"), rough=p.get("rough", 0.5)), rbox(*s, r=p.get("r", 0.03), n=3))], root)
 
 
+def p_glints(p, root, m):  # a pair of glowing eyes in the dark
+    g = emissive(p.get("color", "#ff2f2f"), p.get("glow", 18.0))
+    gap = p.get("gap", 0.11)
+    for sx in (-1, 1):
+        new_obj(f"glint{sx}", *move(S2._ball(p.get("r", 0.045), 8, 14, 1.0, 0.4, 0.5 if p.get("slit", True) else 1.0), (sx * gap, 0, 0)), g, parent=root)
+
+
+def p_leftovers(p, root, m):  # what is left of the baker: apron flat on the ground, chef hat on its side
+    w = pmat("#fbfaf4", rough=0.75, bump=0.25, bscale=25)
+    parts = [(w, rbox(0.55, 0.62, 0.02, r=0.01, n=2)), (plastic("#e4423c", rough=0.6), move(rbox(0.5, 0.05, 0.022, r=0.008, n=2), (0, -0.2, 0.0)))]
+    v, f = revolve([(0.001, 0.0), (0.13, 0.0), (0.14, 0.18), (0.001, 0.19)], 24)
+    parts.append((w, move(([(x, -z, y + 0.14) for x, y, z in v], f), (0.45, 0.25, 0.0))))
+    parts.append((w, move(S2._ball(0.17, 10, 18, 1, 0.8, 0.9), (0.45, 0.07, 0.15))))
+    _emit("leftovers", parts, root)
+
+
 NEW_PROPS = {k[2:]: v for k, v in globals().items() if k.startswith("p_")}
 
 
