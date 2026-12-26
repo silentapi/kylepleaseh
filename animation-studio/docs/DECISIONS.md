@@ -414,3 +414,10 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - The D-030 proposal to record three new lines is **not approved** and was not run; it stays optional.
 - Preview: `previews/huss_r7_1_preview.mp4`, 77.6 s, existing 720p frames re-edited (no rendering), -14.1 LUFS, peak -1.3 dB. sha256 c6378f8d6676274eaeb33333e3af6987a6d5fa510a2cb2b776faf16d1b1ff852
   Music is still the temporary stand-in; the final needs the owner's "Numbers" file.
+
+## D-034 — Preview r7.1 approved; badge digits centred; final render (2026-12-26)
+- Owner: "yep, that preview looks good except the number of other one's head is like floating to the top. it's not vertically centered in
+  their bars so fix that and then do the full render and give me the full product". Recorded as `preview-a34bb7ab38aa5eab` (bound to the preview file and all shot specs).
+- Badge fix in `studio/compositing/overlay.py` (pill style only): digits are centred on their ink, not on the font's line box; the comma no
+  longer changes the badge height. Covered by `test_pill_digits_are_vertically_centred`.
+- Final render: 46 shots (s37_dot dropped by D-033), 1,864 frames, 1080x1920, 6 spp, `previews/film_r7/final1080/`, two resumable queues.

@@ -36,3 +36,27 @@ def test_overlapping_labels_are_separated_and_deterministic():
     assert im1.tobytes() == im2.tobytes()                      # input order does not matter
     assert any(q["issue"] == "raised to avoid label overlap" and q["label"] == "a.count" for q in qa)  # farther one moves
     assert not any(q["issue"] == "overlaps another label" for q in qa)
+
+
+def test_pill_digits_are_vertically_centred():
+    import numpy as np
+    from PIL import Image
+    from studio.compositing.overlay import TONES, LabelStyle, draw_labels
+    for text in ("0", "3,310", "1,000,001"):
+        for size in (74, 110, 150):
+            img = Image.new("RGB", (1080, 400), (120, 160, 200))
+            draw_labels(img, [{"id": "a", "text": text, "x": 540, "y": 300, "size": size, "depth": 1.0, "pop": None, "tone": "red"}], LabelStyle(style="pill"))
+            a = np.asarray(img).astype(int)
+            red = np.abs(a - TONES["red"][0]).sum(2) < 12
+            rows = np.where(red.any(1))[0]
+            top, bot = rows[0], rows[-1]
+            cols = np.where(red.any(0))[0]
+            # first glyph is always a digit: look at its ink only, so the comma tail does not count
+            x0 = 540 - (cols[-1] - cols[0]) // 2
+            ink = (a.min(2) > 235)[top + 1:bot]
+            glyph = ink[:, x0 + (bot - top) // 3:]
+            col = np.where(glyph.any(0))[0]
+            end = col[0] + next((i for i in range(len(col) - 1) if col[i + 1] - col[i] > 1), len(col) - 1) + 1
+            r = np.where(glyph[:, col[0]:end].any(1))[0]
+            above, below = r[0] + 1, (bot - top) - (r[-1] + 1)
+            assert abs(above - below) <= 2, (text, size, above, below)

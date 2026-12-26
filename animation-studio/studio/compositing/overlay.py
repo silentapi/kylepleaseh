@@ -79,9 +79,19 @@ def _overlap(a, b, pad):
     return not (a[2] + pad <= b[0] or b[2] + pad <= a[0] or a[3] + pad <= b[1] or b[3] + pad <= a[1])
 
 
+def _digit_ink(d, font):
+    """(ink height, offset of the ink centre from the "mm" anchor) of the digits.
+
+    PIL's "mm" centres the font's ascender/descender box; Luckiest Guy has a tall descender, so its digits sat too high.
+    Measured on digits only: the comma's tail must not push the number up or change the badge height.
+    """
+    b = d.textbbox((0, 0), "0123456789", font=font, anchor="mm")
+    return b[3] - b[1], (b[1] + b[3]) / 2
+
+
 def _pill_geom(d, x, y, text, font, s):
     tb = d.textbbox((0, 0), text, font=font, anchor="mm")
-    tw, th = tb[2] - tb[0], tb[3] - tb[1]
+    tw, th = tb[2] - tb[0], _digit_ink(d, font)[0]
     ph, pw = int(s * 0.34), int(s * 0.5)
     h = th + 2 * ph
     w = max(tw + 2 * pw, h)
@@ -146,7 +156,7 @@ def draw_labels(img: Image.Image, labels: list[dict], st: LabelStyle, caption_zo
             sh = max(2, int(s * 0.07))  # drop shadow
             d.rounded_rectangle((box[0], box[1] + sh, box[2], box[3] + sh), r, fill=(0, 0, 0))
             d.rounded_rectangle(box, r, fill=bg, outline=(255, 255, 255), width=max(2, int(s * 0.07)))
-            cy = (box[1] + box[3]) / 2
+            cy = (box[1] + box[3]) / 2 - _digit_ink(d, font)[1]
             d.text((x, cy), lb["text"], font=font, anchor="mm", fill=fg)
         else:
             d.text((x, y), lb["text"], font=font, anchor="ms", fill=fill, stroke_width=ow, stroke_fill=st.outline)
