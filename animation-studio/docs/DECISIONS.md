@@ -351,3 +351,19 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   `previews/hybrid_r6/ai_rejects/`.
 - Known limitations: AI stills drift a little between shots (Pip's shirt shade, Dot's hair/headphones), occasional
   gibberish background signage, AI clips are 3 s and carry no badges, reveal clip is 480p; captions/badges are ours.
+
+## D-029 — The film is modelled, animated and rendered in Blender; the AI stills are only the look target (2026-12-26)
+- Owner, on the hybrid preview: "I like those pictures but we need it animated in blender. I like how those images look if
+  it was blendered that's what we try to emulate". The D-028 hybrid is therefore not the film; its stills are the target.
+- New generation, isolated from the first engine so earlier productions render unchanged:
+  `studio/blender/lib/toy2.py` (skinned block characters with sleeves, hands, shoes, printed faces),
+  `studio/characters/face_atlas2.py`, `studio/blender/envs/town2.py` (sided/shingled houses, leafed trees, grass, plaza,
+  town hall, five furnished rooms, night window), `studio/blender/scenes/shot2.py` (Cycles, sky/sun, props, confetti,
+  rain, sweat, fart puffs), `studio/animation/pose2.py` (pose keys with overshoot, two-bone IK, gaits, pulses, blinks).
+- Film driver: `productions/first-story/tools/film_r7.py` + `shots_r7.py` (47 shots, 24 fps, 1,914 frames, cut to the r6
+  voice) and `edit_r7.py` (grade, tracked number badges, cards, captions; reuses the r6 mix).
+- Render: Cycles CPU, AgX Punchy +0.62 EV, OIDN. Measured at 540x960: 9.5 s/frame at 16 spp, 5.0 s at 8 spp, no visible
+  difference on the compared frame, so 8 spp. No credits spent on this step.
+- Story logic change in picture only: Pip's early "huss" attempts show steam and sweat, never green clouds, because his
+  number must stay zero until the payoff. Words and audio are unchanged.
+- Open: preview needs owner approval (combined storyboard + preview gate). No final render before that.
