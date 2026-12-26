@@ -12,7 +12,10 @@ from __future__ import annotations
 
 import json
 import os
-import resource
+try:
+    import resource
+except ImportError:  # Windows GPU render node (D-040): no rusage; CPU stats are reported as 0
+    resource = None
 import subprocess
 import time
 from pathlib import Path
@@ -59,7 +62,14 @@ class RenderJob(Strict):
     chunk_size: int = Field(default=50, ge=1)
 
 
-_DEPS_RE = __import__("re").compile(r"^CODE_DEPS\s*=\s*\[([^\]]*)\]", __import__("re").M)
+def _rusage():
+    if resource is None:
+        from types import SimpleNamespace
+        return SimpleNamespace(ru_maxrss=0, ru_utime=0.0, ru_stime=0.0)
+    return resource.getrusage(resource.RUSAGE_CHILDREN)
+
+
+_DEPS_RE =__import__("re").compile(r"^CODE_DEPS\s*=\s*\[([^\]]*)\]", __import__("re").M)
 
 
 def _declared_deps(rel: str) -> list[str]:
@@ -207,7 +217,7 @@ def _run_chunk(job: RenderJob, frames: list[int], log_dir: Path, attempt: int, o
     env = {k: v for k, v in os.environ.items() if not k.upper().endswith(("_KEY", "_TOKEN", "_SECRET"))}
     stem = f"chunk_{frames[0]:05d}_{frames[-1]:05d}_a{attempt}_{int(time.time())}"
     t0 = time.time()
-    before = resource.getrusage(resource.RUSAGE_CHILDREN)
+    before = _rusage()
     done: list[dict] = []
     timed_out = False
     with open(log_dir / f"{stem}.stdout.log", "w") as so, open(log_dir / f"{stem}.stderr.log", "w") as se:
@@ -230,7 +240,7 @@ def _run_chunk(job: RenderJob, frames: list[int], log_dir: Path, attempt: int, o
                 proc.kill()
                 proc.wait()
     rc = None if timed_out else rc
-    after = resource.getrusage(resource.RUSAGE_CHILDREN)
+    after = _rusage()
     log_text = (log_dir / f"{stem}.stdout.log").read_text() + (log_dir / f"{stem}.stderr.log").read_text()
     error_class = None
     if rc != 0 and not timed_out:
