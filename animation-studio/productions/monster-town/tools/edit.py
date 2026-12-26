@@ -142,15 +142,15 @@ def frame(f, sub):
     c = cfg("CARDS", {}).get(s.id)
     if c:
         card(img, c[0], c[1], t - s.t0)
-    hook = cfg("overlay", None)
-    if hook:
-        hook(img, s, k, t)
     d = ImageDraw.Draw(img, "RGBA")
     if s.id in cfg("FLASH", set()) and t - s.t0 < 0.2:
         d.rectangle((0, 0, W, H), fill=(255, 255, 255, int(220 * (1 - (t - s.t0) / 0.2))))
     for b0, b1 in cfg("BLACK", []):
         if b0 <= t < b1:
             d.rectangle((0, 0, W, H), fill=(0, 0, 0, 255))
+    hook = cfg("overlay", None)  # drawn over BLACK so a sting can appear in the dark
+    if hook:
+        hook(img, s, k, t)
     return img
 
 
