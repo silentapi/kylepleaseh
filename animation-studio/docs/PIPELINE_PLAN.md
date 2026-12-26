@@ -53,6 +53,6 @@ through). Separate agents with their own instructions, examples and feedback, an
 5. Researcher on a daily schedule: new reference videos and our TikTok numbers into REFERENCES/ANALYTICS and playbook proposals.
 
 ## Open questions for the owner
-- Is "Projects" visible in your claude.ai/code sidebar? If yes we can try it as the orchestrator UI right away.
+- Projects (Beta) IS visible in the owner's Claude Code sidebar (screenshot 2026-12-26): plan to use it as the orchestrator UI, a project started from the kylepleaseh repository, with threads per agent job.
 - Codex: which plan, and is the Codex CLI installed on the PC?
 - Budget for an API key if we want the orchestrator to run with nobody at the PC.
