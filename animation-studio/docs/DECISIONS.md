@@ -397,3 +397,11 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
 - Prompts describe the style only (woozy bedroom pop, organ, whistle); no reference audio was uploaded and no melody was copied.
 - **Rights:** the recording is copyrighted. It is not baked into our file. Option: export without music and add the sound inside TikTok when posting.
 - Higgsfield spend for all music so far: 36.23 -> 12.55 credits. ElevenLabs: none.
+
+## D-032 — Use "Numbers" by TEMPOREX, with permission (2026-12-26)
+- Owner: "we have permission from them to use numbrrs https://youtu.be/C87YnB58sKE". The link is the official TEMPOREX upload (128 s).
+  This records the owner's statement; no written licence has been seen. It replaces the D-031 rights note and the options in D-030/D-031.
+- YouTube refused the audio download (HTTP 403); no workaround was attempted. **The owner needs to supply the audio file.**
+- **Stand-in for review only:** a 17.79 s sped-up loop rebuilt from two reference videos (v6, v7) by averaging 6-8 aligned copies of the
+  separated music (each copy correlates 0.94-0.97 with the result). Kept in the git-ignored `previews/music_r7/src/`; it must not go into the final film.
+- Two mixes sent: music 10.8 LU under the voice (like the references) and 7.8 LU under (louder). Speech recognition still reads all lines.

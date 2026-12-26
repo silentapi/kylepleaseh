@@ -27,7 +27,10 @@ OUT = E.P / "previews" / "music_r7"
 TRACKS = {"1_storybell": (110, (0, 8), (8, 16)), "2_sneaky": (120, (0, 16), (0, 16)),
           "3_musicbox_beat": (130, (4, 8), (8, 20)), "4_showdown": (132, (0, 20), (0, 20)),
           # round 2 (D-031): dreamy, woozy bedroom pop, sped up like the reference sounds
-          "9_whistle_organ": (108, (0, 8), (0, 8)), "8_carousel": (100, (0, 8), (0, 8)), "10_dusty_whistle": (94, (0, 8), (0, 8))}
+          "9_whistle_organ": (108, (0, 8), (0, 8)), "8_carousel": (100, (0, 8), (0, 8)), "10_dusty_whistle": (94, (0, 8), (0, 8)),
+          # "Numbers" by TEMPOREX, used with the artist's permission per the owner (D-032). Stand-in until the real file arrives.
+          "numbers_standin": (32 * 60 / 17.788889, (0, 8), (0, 8))}
+FILES = {"numbers_standin": OUT / "src" / "numbers_standin.wav"}
 SPEED = {"9_whistle_organ": 1.12, "8_carousel": 1.12, "10_dusty_whistle": 1.15}  # tape-style: tempo and pitch together
 EXTRA = {"1_storybell": ",lowshelf=g=-7:f=120,acompressor=threshold=-24dB:ratio=5:attack=4:release=300"}  # tame its big sub hits
 
@@ -77,7 +80,7 @@ def build(name, gap):
     bpm, A, B = TRACKS[name]
     sp = SPEED.get(name, 1.0)
     bpm *= sp
-    raw = ff("-v", "error", "-i", SRC / f"{name}.mp3", "-af", f"aresample=48000,asetrate={round(48000 * sp)},aresample=48000," + "highpass=f=45,lowshelf=g=-3:f=110" + EXTRA.get(name, ""), "-f", "f32le", "-ar", SR, "-ac", 2, "-").stdout
+    raw = ff("-v", "error", "-i", FILES.get(name, SRC / f"{name}.mp3"), "-af", f"aresample=48000,asetrate={round(48000 * sp)},aresample=48000," + "highpass=f=45,lowshelf=g=-3:f=110" + EXTRA.get(name, ""), "-f", "f32le", "-ar", SR, "-ac", 2, "-").stdout
     x = np.frombuffer(raw, "<f4").reshape(-1, 2)
     voice, sfx = read_wav(STEMS / "stem_narration.wav"), read_wav(STEMS / "stem_sfx.wav")
     n = int(E.END_S * SR)
@@ -115,7 +118,7 @@ def build(name, gap):
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     gap = float(next((a.split("=")[1] for a in sys.argv if a.startswith("--gap=")), 9))
-    names = [a for a in sys.argv[1:] if not a.startswith("--")] or list(TRACKS)
+    names = [a for a in sys.argv[1:] if not a.startswith("--")] or [k for k in TRACKS if FILES.get(k, SRC / f"{k}.mp3").exists()]
     with ThreadPoolExecutor(4) as ex:
         rep = dict(ex.map(lambda k: build(k, gap), names))
     (OUT / "report.json").write_text(json.dumps(rep, indent=1))
