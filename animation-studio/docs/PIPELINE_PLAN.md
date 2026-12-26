@@ -56,3 +56,10 @@ through). Separate agents with their own instructions, examples and feedback, an
 - Projects (Beta) IS visible in the owner's Claude Code sidebar (screenshot 2026-12-26): plan to use it as the orchestrator UI, a project started from the kylepleaseh repository, with threads per agent job.
 - Codex: which plan, and is the Codex CLI installed on the PC?
 - Budget for an API key if we want the orchestrator to run with nobody at the PC.
+
+## Owner decisions (2026-12-26, after EP1-EP5 render)
+- No API usage: "I'd rather use subscriptions, and we can make it work with that." Everything runs on the owner's logged-in Claude
+  subscription: Claude Code Projects threads (cloud threads keep going with the PC off), cloud and desktop scheduled tasks, and on the PC
+  the logged-in `claude -p` CLI (never `--bare`, which switches to an API key). The Agent SDK service in build step 3 is dropped.
+- Codex: the owner has ChatGPT; the Codex CLI is not on the PC yet (`codex` not found; Claude Code 2.1.354 is). Install it when we build
+  the second-reviewer step, signed in with the owner's ChatGPT account, not an API key.
