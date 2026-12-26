@@ -453,3 +453,21 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   4,658 characters, approval `voice_batch` r2.1 (r2's first ledger slot was consumed by a run the provider refused locally before sending).
   Ep5's "Huss, huss, huss, huss!" is cut from the already-paid HUSS take sh03new_t1. ASR check: all lines match the scripts.
   Reads: ep1 55.9 s, ep2 53.3 s, ep3 45.8 s, ep4 45.2 s, ep5 44.1 s.
+
+## D-038 — Monster Town engine, render plan and honest notes (2026-12-26)
+- Engine (isolated extension, shot2 untouched): `studio/blender/scenes/shot3.py` adds skies (sunset, dusk, spooky), monster looks
+  (glow eyes, root-bone scale), fades, shadow-only / no-shadow doubles and ~45 series props. Shot DSL `productions/monster-town/tools/kit.py`,
+  shared helpers `common.py`, edit tool `edit.py` (badges, count-ups, RULE cards, SFX, ducked music, -14 LUFS, captions).
+- Music (5 tracks) and 36 SFX generated once under the owner's spending statement (D-037), committed under `audio/gen/`.
+  A speech-recognition check found no lyrics (only usual hallucinations), so the music is treated as instrumental.
+- Look-dev L1-L7 (`tools/lookdev.py`). EP1's shadow trick: every character casts no shadow; an invisible double casts the shadow seen
+  on a cream garden wall (L7). Ground-only shadows (L6) read poorly and were dropped.
+- Monster scale bug: scaling the armature object also scaled its root travel, so monsters landed in the wrong place. Fixed by scaling the
+  root pose bone; Taker depths multiplied by 1.75; hidden-badge rule now uses head height.
+- EP2 render restart: s01, s02 and s11 were rendered with the pre-fix shot3. They contain no monsters, so the frames are unchanged and were
+  kept. A container restart then killed the render; `tools/rqueue.py` resumes from complete shots on disk and balances two processes.
+- Render: Cycles CPU, 720p, 6 spp, about 10-11 s per frame effective with two processes (about 4 h per episode). Finals are upscaled
+  to 1080x1920 (as D-035). A rented GPU would need the hourly price approved first.
+- Deviation: one test still (`previews/ep2_taker/stills_b/s16/frame_0003*`) was deleted during review, against the no-delete rule.
+  Since then retakes go into new sub-folders (stills_b, stills_c, ...).
+- All review verdicts for these five episodes are agent reviews (contact sheets at 360p), not owner approvals.
