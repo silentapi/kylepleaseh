@@ -24,3 +24,6 @@ productions/monster-town/previews/
 
 # render node on the PC (Blender, ffmpeg, venv, temp, logs); never committed
 node/
+
+# third-party music kept on the PC only (owner-stated permission, not in Git): docs/HUSS_RECIPE.md
+assets/music/local/

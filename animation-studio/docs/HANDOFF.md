@@ -37,6 +37,7 @@ disk in this repo; this page says where. This repo started as a snapshot of that
 | standing instructions for every session | `CLAUDE.md` |
 | everything the owner said, verbatim, in order | `docs/OWNER_NOTES.md` |
 | first-session setup and tests (GPU, Codex, push, dashboard) | `docs/FIRST_SESSION.md` |
+| **how HUSS was made: voice + huss recipe, music, story method** | `docs/HUSS_RECIPE.md` |
 | every decision with reasons (D-001 … D-045) | `docs/DECISIONS.md` |
 | milestone evidence | `docs/PROGRESS.md` |
 | what makes a short work: owner notes [O], references [R], our numbers [A] | `docs/shortform/PLAYBOOK.md`, `REFERENCES.md`, `ANALYTICS.md`; skill `shortform-playbook` |
