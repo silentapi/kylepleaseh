@@ -6,7 +6,7 @@ Write-Step "START edits $($episodes -join ' ') (pid $PID)"
 Set-Location $tools
 foreach ($ep in $episodes) {
     while (-not (Select-String -Path $log -Pattern "$ep render end" -SimpleMatch -Quiet)) { Start-Sleep -Seconds 20 }
-    $wav = Join-Path $root "animation-studio\productions\monster-town\audio\$ep\read.wav"
+    $wav = Join-Path $repo "productions\monster-town\audio\$ep\read.wav"
     if (-not (Test-Path $wav)) { Write-Step "$ep edit SKIPPED: no voice track (audio\$ep\read.flac or read.wav)"; continue }
     $t1 = Get-Date
     Write-Step "$ep edit start"

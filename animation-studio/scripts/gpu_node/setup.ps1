@@ -1,8 +1,8 @@
 # One-time setup of a Windows GPU render node (D-042). Idempotent: re-running skips what is already there.
 # Everything goes under <studio>\node (deps, venv, tmp, logs). Needs: Python 3.11+, git, an NVIDIA GPU with a current driver.
 $ErrorActionPreference = "Stop"
-$root = Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent
-$node = Join-Path $root "node"; $deps = Join-Path $node "deps"
+$repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent        # repository root
+$node = $env:STUDIO_NODE; if (-not $node) { $node = Join-Path $repo "node" }; $deps = Join-Path $node "deps"
 New-Item -ItemType Directory -Force $deps, (Join-Path $node "tmp"), (Join-Path $node "pipcache"), (Join-Path $node "logs") | Out-Null
 $env:TEMP = Join-Path $node "tmp"; $env:TMP = $env:TEMP; $env:PIP_CACHE_DIR = Join-Path $node "pipcache"
 $tar = "$env:SystemRoot\System32\tar.exe"   # Windows tar unpacks .zip; Git-for-Windows tar does not
@@ -29,6 +29,6 @@ $ff = Get-ChildItem $deps -Directory -Filter "ffmpeg*" | Select-Object -First 1
 
 $py = Join-Path $node "venv\Scripts\python.exe"
 if (-not (Test-Path $py)) { "== Python environment"; python -m venv (Join-Path $node "venv") }
-& $py -m pip install -q --disable-pip-version-check -e (Join-Path $root "animation-studio")
+& $py -m pip install -q --disable-pip-version-check -e $repo
 & $py -c "import studio.rendering.worker, studio.lock; print('studio imports ok')"
 "== setup done. Test: scripts\gpu_node\render_all.ps1 (see docs\GPU_NODE.md)"

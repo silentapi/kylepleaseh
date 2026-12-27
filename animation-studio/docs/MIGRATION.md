@@ -1,5 +1,7 @@
 # Moving the studio into a Claude Code project (step by step, done together with the owner)
 
+> Status 2026-12-26: done differently than planned below. The owner created `silentapi/cord-labs`, cloned it to `D:\Development\cord-labs` and created the project; the files were copied in as a fresh snapshot (D-045). What remains is docs/FIRST_SESSION.md.
+
 Each step says who does it, what it does, and how to check it worked.
 
 ## 0. Codex (owner, now)

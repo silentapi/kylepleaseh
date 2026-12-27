@@ -47,8 +47,9 @@ through). Separate agents with their own instructions, examples and feedback, an
 1. Agent definitions in `.claude/agents/`: writer, script-reviewer, storyboarder, storyboard-reviewer, scene-builder, scene-reviewer,
    editor, qa-reviewer, researcher. Each with its skills preloaded and a memory folder. Test each on EP1-EP5 material (we know their flaws).
 2. Pipeline state files + dashboard board + approve buttons. Hooks writing `agents.jsonl`.
-3. Orchestrator: first as a Claude Code session on the PC driving the subagents by the pipeline rules (no extra cost on the subscription);
-   then, if it needs to run unattended, a small Agent SDK service (note: the SDK expects an API key, billed per use, so price it first).
+3. Orchestrator: the Claude Code project "Cord Labs" (coordinator conversation that starts one thread per job, on the PC folder
+   `D:\Development\cord-labs` through Remote Control), driving the subagents by the pipeline rules. Subscription only: the owner
+   ruled out API billing, so no Agent SDK service and never `claude --bare` (D-045).
 4. Codex as second script reviewer: test `codex exec` on the PC with one script; keep it if its notes add something Claude's miss.
 5. Researcher on a daily schedule: new reference videos and our TikTok numbers into REFERENCES/ANALYTICS and playbook proposals.
 

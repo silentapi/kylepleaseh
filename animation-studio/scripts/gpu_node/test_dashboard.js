@@ -51,7 +51,7 @@ const start = () => spawn(py, [path.join(__dirname, 'dashboard.py'), `--port=${p
     await page.screenshot({ path: path.join(out, 'desktop.png'), fullPage: true });
 
     // 1b. every finished video is reachable: row download + switcher (make ep4 ready too)
-    const mt = path.join(studio, 'animation-studio/productions/monster-town/previews');
+    const mt = path.join(studio, 'productions/monster-town/previews');
     fs.copyFileSync(path.join(mt, 'ep2_taker.mp4'), path.join(mt, 'ep4_swapper.mp4'));
     await sleep(6000);
     check('row download on the finished episode', !(await page.$eval('#ep-ep2_taker a.dl', a => a.hidden)) && (await page.getAttribute('#ep-ep2_taker a.dl', 'download')) === 'monster-town-ep2-taker.mp4');
@@ -105,7 +105,7 @@ const start = () => spawn(py, [path.join(__dirname, 'dashboard.py'), `--port=${p
     check('TikTok panel lists the posted video', /HUSS/.test(tt), tt.replace(/\s+/g, ' ').slice(0, 90));
 
     // 7. live changes without reload: new frames, then a failed edit
-    const m = path.join(studio, 'animation-studio/productions/monster-town/previews/ep4_swapper/w720/s02');
+    const m = path.join(studio, 'productions/monster-town/previews/ep4_swapper/w720/s02');
     for (let i = 5; i <= 10; i++) fs.copyFileSync(path.join(m, 'frame_00001.png'), path.join(m, `frame_${String(i).padStart(5, '0')}.png`));
     fs.appendFileSync(path.join(studio, 'node/logs/render_all.log'), '18:10:00 ep4_swapper edit start\n18:11:00 ep4_swapper edit FAILED, see ep4_swapper.edit.log (1.0 min) -> previews\\ep4_swapper.mp4\n');
     await sleep(6500);
@@ -130,7 +130,7 @@ const start = () => spawn(py, [path.join(__dirname, 'dashboard.py'), `--port=${p
       const r = await page.request.get(base + p);
       check(`blocks ${p}`, r.status() === 404, String(r.status()));
     }
-    const range = await page.request.get(base + '/f/animation-studio/productions/monster-town/previews/ep2_taker.mp4', { headers: { Range: 'bytes=0-99' } });
+    const range = await page.request.get(base + '/f/productions/monster-town/previews/ep2_taker.mp4', { headers: { Range: 'bytes=0-99' } });
     check('video seeking (HTTP range)', range.status() === 206 && (await range.body()).length === 100);
 
     // 10. server down, then back

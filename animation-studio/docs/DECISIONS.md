@@ -528,3 +528,20 @@ Found by inspecting the first M2 lineup render (`reports/m2/`):
   show's caption font for titles, one signature element (the run bar), press feedback and progress fills as the only motion.
 - QA: `scripts/gpu_node/test_dashboard.js` (Playwright, 38 checks: content, copy, media surviving refreshes, keyboard, phone layout,
   failure states, path-traversal blocks, lost connection) passes 38/38 against a test studio folder.
+
+## D-045 — Move to the Cord Labs project; brand profile picture (2026-12-26)
+- The owner created repo `silentapi/cord-labs`, PC folder `D:\Development\cord-labs` and a Claude Code project "Cord Labs", and wants
+  to work only in that project from now on. This repo is a snapshot of the old `animation-studio/` folder (history stays in
+  `silentapi/kylepleaseh`); the repo root is now the project root.
+- Scripts no longer assume the old `animation-studio\` subfolder: `scripts/gpu_node/*.ps1` and `dashboard.py` take the repo root from
+  their own location and find the render node as `STUDIO_NODE`, else `<repo>\node`, else the old layout's `<repo>\..\node`. `node/` is
+  git-ignored. Dashboard tests updated to the new layout (42/43 in the container against an old test folder whose ep4 frame count
+  had drifted from an earlier run; the failing check expects 14/30 frames, the folder had 20; not a code change).
+- Subscription only (owner): the orchestrator is the project's coordinator conversation, not an Agent SDK service.
+- Owner's verbatim notes from the whole first session collected in `docs/OWNER_NOTES.md`; first-session checklist with GPU, Codex,
+  push and dashboard tests in `docs/FIRST_SESSION.md`; `scripts/gpu_node/gpu_test.ps1` renders one EP2 still as the GPU smoke test.
+- Profile picture: new isolated scene module `studio/blender/scenes/brand1.py` (props `plug`, `bolt`; depends on shot3, so episode
+  hashes are untouched), `kit.py` reads an optional `shot.scene` module name (episodes unchanged), shot `tools/brand_pfp.py`,
+  finishing `tools/brand_crop.py`. Look found by test renders: AgX turns bright saturated blue emission white, so the arc core is
+  emissive light blue at modest strength with a dim, thin blue shell, and the blue glow is added in finishing (bloom on the hottest
+  pixels). A dark ceiling slab and a low back light keep the room dark. Final render still to do (HANDOFF).

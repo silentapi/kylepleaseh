@@ -10,6 +10,7 @@ then open http://localhost:8765
 """
 import json
 import mimetypes
+import os
 import re
 import subprocess
 import sys
@@ -29,12 +30,14 @@ def opt(name, default):
 
 
 HERE = Path(__file__).resolve().parent
-STUDIO = Path(opt("studio", HERE.parents[2])).resolve()   # D:\Development\studio
-MT = STUDIO / "animation-studio" / "productions" / "monster-town"
+STUDIO = Path(opt("studio", HERE.parents[1])).resolve()   # the repository root (D:\Development\cord-labs); only files under it are served
+MT = STUDIO / "productions" / "monster-town"
 TOOLS = MT / "tools"
-FONTS = STUDIO / "animation-studio" / "assets" / "fonts"
-LOGS = STUDIO / "node" / "logs"
-POSTED = STUDIO / "animation-studio" / "docs" / "shortform" / "posted.json"   # [{"title", "url"}] of our TikTok posts
+FONTS = STUDIO / "assets" / "fonts"
+# render-node folder (Blender, venv, logs): STUDIO_NODE, else <repo>\node, else the old layout's <repo>\..\node
+NODE = Path(os.environ.get("STUDIO_NODE") or next((p for p in (STUDIO / "node", STUDIO.parent / "node") if p.is_dir()), STUDIO / "node"))
+LOGS = NODE / "logs"
+POSTED = STUDIO / "docs" / "shortform" / "posted.json"   # [{"title", "url"}] of our TikTok posts
 EPISODES = ["ep2_taker", "ep4_swapper", "ep5_listener", "ep3_looker", "ep1_shadows"]   # render order
 NUMBER = {"ep1_shadows": 1, "ep2_taker": 2, "ep3_looker": 3, "ep4_swapper": 4, "ep5_listener": 5}
 TITLES = {"ep1_shadows": "The Shadows", "ep2_taker": "The Taker", "ep3_looker": "The Looker", "ep4_swapper": "The Swapper", "ep5_listener": "The Listener"}
@@ -49,7 +52,7 @@ _cache = {"t": 0.0, "v": None}
 
 def load_totals():
     """Frames per shot per episode, computed in child processes (each episode module sets kit globals)."""
-    cache = STUDIO / "node" / "frame_totals.json"
+    cache = NODE / "frame_totals.json"
     if cache.exists():
         TOTALS.update(json.loads(cache.read_text()))
     code = "import json,sys,importlib; import kit as K; importlib.import_module(sys.argv[1]); print(json.dumps({s.id: s.n for s in K.SHOTS.values()}))"

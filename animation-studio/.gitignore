@@ -21,3 +21,6 @@ productions/*/previews/edit_r6/
 productions/*/previews/film_r7/
 productions/*/previews/music_r7/
 productions/monster-town/previews/
+
+# render node on the PC (Blender, ffmpeg, venv, temp, logs); never committed
+node/

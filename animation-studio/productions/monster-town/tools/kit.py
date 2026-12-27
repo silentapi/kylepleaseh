@@ -319,7 +319,7 @@ def profile(w, spp, exposure=0.0):
 
 def job(s, frames, w, spp, sub):
     spec = s.compile()
-    return RenderJob(job_id=f"{EP['id']}_{s.id}_{sub}", scene_module="shot3", scene_spec=spec, profile=profile(w, spp, s.exposure), frames=[f + 1 for f in frames],
+    return RenderJob(job_id=f"{EP['id']}_{s.id}_{sub}", scene_module=getattr(s, "scene", "shot3"), scene_spec=spec, profile=profile(w, spp, s.exposure), frames=[f + 1 for f in frames],
                      out_dir=str(OUT / sub / s.id), timeout_s=36000, retries=1, chunk_size=400)
 
 

@@ -1,7 +1,10 @@
 # Shared environment for the GPU node scripts (dot-sourced). Everything stays inside the studio folder.
-$root = Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent   # ...\studio
-$node = Join-Path $root "node"
-$tools = Join-Path $root "animation-studio\productions\monster-town\tools"
+$repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent        # repository root, e.g. D:\Development\cord-labs
+# render-node folder (Blender, ffmpeg, venv, temp, logs): STUDIO_NODE, else <repo>\node, else the old layout's <repo>\..\node
+$node = $env:STUDIO_NODE
+if (-not $node) { $node = Join-Path $repo "node"; if (-not (Test-Path $node) -and (Test-Path (Join-Path (Split-Path $repo -Parent) "node\venv"))) { $node = Join-Path (Split-Path $repo -Parent) "node" } }
+$root = $repo
+$tools = Join-Path $repo "productions\monster-town\tools"
 $logs = Join-Path $node "logs"
 New-Item -ItemType Directory -Force (Join-Path $node "tmp"), $logs | Out-Null
 $env:TEMP = Join-Path $node "tmp"; $env:TMP = $env:TEMP
